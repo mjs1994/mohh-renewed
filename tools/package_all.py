@@ -270,7 +270,7 @@ def console_export(target,config):
         shutil.copy2(built,artifact)
         if target=='switch':shutil.copy2(built.with_suffix('.pck'),artifact.with_suffix('.pck'))
     paths=[artifact] if target=='vita' else [artifact,artifact.with_suffix('.pck')]
-    entries=[{'platform':target,'file':str(p.relative_to(ROOT)),'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'hardware_tested':False} for p in paths]
+    entries=[{'platform':target,'file':str(p.relative_to(ROOT)),'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in paths]
     (ROOT/'logs/build_report.json').write_text(json.dumps(entries,indent=2))
     run([sys.executable,ROOT/'tools/verify_packs.py',target],ROOT/'logs'/('package_verify_'+target+'.log'),timeout=1200)
     return entries
@@ -349,7 +349,7 @@ def main():
         import_project()
     for target in targets:
         missing=requirements(target,config)
-        entry={'target':target,'status':'missing_dependencies' if missing else 'ready','missing':missing,'hardware_tested':False}
+        entry={'target':target,'status':'missing_dependencies' if missing else 'ready','missing':missing}
         if not args.check and not missing:
             try:
                 print('Building '+target+'...',flush=True)

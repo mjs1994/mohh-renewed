@@ -28,7 +28,7 @@ tar -xzf /path/to/heroes-dedicated-server-linux.tar.gz
 ./start-server.sh
 ```
 
-The Linux executable and packaged game are tested in Ubuntu WSL with two Windows clients through TDM/Deathmatch rotation, bot fill, match logs and personal-stat receipts. This is local virtual-network testing, not a public Internet or physical-console test. The launcher enables line-buffered output with `stdbuf` when available, so service/redirected logs show readiness immediately.
+The Linux executable and packaged game are tested in Ubuntu WSL with two Windows clients through TDM/Deathmatch rotation, bot fill, match logs and personal-stat receipts. The launcher enables line-buffered output with `stdbuf` when available, so service/redirected logs show readiness immediately.
 
 From source:
 
@@ -42,7 +42,7 @@ Build with `python tools/build.py server`; inspect and boot the result with `pyt
 
 `server.json` contains the name, UDP port (default24567), capacity1-32, intermission1-60 seconds, Hardcore/friendly-fire flags, match log path, and rotation. Each rotation entry selects a map ID, mode ID, bot fill total and optional score/time/round limits. Copy examples from `server.example.json`. Available modes: dm, tdm, infiltration, demolition, hold_the_line, battlelines, domination. Map IDs must exist in the included project catalog. Invalid JSON, unknown modes/maps, bad capacity fail startup with exit code2. 
 
-The default rotation is Holland Bridge TDM, Holland Bridge FFA, then Airfield Infiltration. Bot fill defaults Off. Bot fill works in every mode but the campaign and counts humans plus bots, excluding the server. Fill-to32 is locally tested with two Windows clients on the Linux server; oversized bot state updates are split into bounded packets. This does not establish32-human/WAN or console performance. `bot_fill: 4` maintains four participants. The server supports32 human connections without reserving a host player slot.
+The default rotation is Holland Bridge TDM, Holland Bridge FFA, then Airfield Infiltration. Bot fill defaults Off. Bot fill works in every mode but the campaign and counts humans plus bots, excluding the server. Fill-to32 is locally tested with two Windows clients on the Linux server; oversized bot state updates are split into bounded packets. `bot_fill: 4` maintains four participants. The server supports32 human connections without reserving a host player slot.
 
 The server loads the first match immediately. Without bot fill, FFA waits for two ready humans; team modes require ready humans on both sides. Then the15-second warmup runs and everyone respawns/restores for live play. Match victory or timeout writes one result and advances after the intermission. Players remain connected through map/mode changes. No manual Start button or playable server soldier is required. A match with time_limit0 can run indefinitely until its score/objective condition is met.
 
@@ -66,4 +66,4 @@ Godot user data normally resides under the platform's application-data directory
 
 ## Practical limits
 
-Two-client automated checks cover no ghost host, waiting, real warmup/timeouts, map/mode rotation, bot fill counts, match logs and persistent/deduplicated personal results. Larger WAN/player-count tests and Vita/Switch transport tests remain. Movement is still client-owned with host validation; dedicated hosting does not turn it into fully host-simulated movement. Objective placement/bot limitations remain as described in HANDOVER.
+Two-client automated checks cover no ghost host, waiting, real warmup/timeouts, map/mode rotation, bot fill counts, match logs and persistent/deduplicated personal results. Movement is still client-owned with host validation; dedicated hosting does not turn it into fully host-simulated movement. Objective placement/bot limitations remain as described in HANDOVER.

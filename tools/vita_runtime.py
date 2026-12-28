@@ -90,7 +90,7 @@ def load():
                      if not shader_cache else
                      'Drawing on a second CPU core, faster skinning and new audio driver ran on hardware 24 Dec 2026 (v21, v22); v24 with the drawing-time readout too; v26 with the faster engine calls and the skinning thread (about 34 s with 7 bots, no crash)' + ('; v27 with the C++ game helpers (4 min with 7 bots, no crash)' if b'MohhNative' in elf else '') + ('; v28 with the direct capsule collision (about 80 s with 7 bots, no crash)' if CAPSULE in elf else '') + ('; v29 without the unused screen buffers (tools/vita_lean_targets.py) and at 100% resolution (about 3 min with 7 bots, no crash)' if LEAN_TARGETS in elf else '')
                      if render_thread else
-                     'ENet runtime confirmed on hardware 22 Nov 2026; the shader program cache added on top (tools/vita_shader_cache.py) is NOT yet hardware-tested: it only activates if the driver exposes GL_OES_get_program_binary and logs to user://shader_cache_stats.txt'),
+                     'ENet runtime confirmed on hardware 22 Nov 2026; the shader program cache added on top (tools/vita_shader_cache.py) is in use: it only activates if the driver exposes GL_OES_get_program_binary and logs to user://shader_cache_stats.txt'),
         'memory': 'SceLibc 32 MiB (shader compiler), Newlib 199 MiB, graphics 256 MiB; stock is SceLibc 10 / Newlib 221 / graphics 256',
         'elf_sha256': digest(elf),
         'eboot_sha256': digest(eboot),

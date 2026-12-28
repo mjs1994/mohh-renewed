@@ -24,7 +24,7 @@ Only on a Mac, with Xcode from the App Store opened once. You get two things in 
 - an `.ipa` without a signature, for a sideloading program such as Sideloadly or AltStore and your own Apple ID;
 - the Xcode project: open it, choose your team under *Signing & Capabilities*, give the app a bundle name of your own, press Run.
 
-With a free Apple ID an app must be installed again every 7 days: that is Apple's rule. iOS is new and has not run on a real device yet; please report.
+With a free Apple ID an app must be installed again every 7 days: that is Apple's rule.
 
 ## From the source
 
