@@ -1,0 +1,45 @@
+[
+ {
+  "name": "Mills Bomb",
+  "path": "res://assets/weapons/grenade_mills_geo.glb",
+  "id": "grenade_mills_geo",
+  "arms_animations": "res://assets/animated/grenade_frag_gun_geo/arms.glb",
+  "gun_animations": "res://assets/animated/grenade_frag_gun_geo/gun.glb",
+  "arm_clips": [
+   "death",
+   "fire",
+   "fire_soft",
+   "idle",
+   "in",
+   "melee",
+   "out",
+   "prep",
+   "prime",
+   "primed_death",
+   "primed_idle",
+   "primed_melee",
+   "primed_prep",
+   "primed_run",
+   "run"
+  ],
+  "gun_clips": [
+   "idle",
+   "prime",
+   "primed_idle",
+   "run"
+  ],
+  "animation_status": "Shared grenade animations with authentic H2 mesh"
+ },
+ {
+  "name": "Mortar",
+  "path": "res://assets/weapons/mortar_geo.glb",
+  "id": "mortar_geo",
+  "animation_status": "Static emplacement model"
+ },
+ {
+  "name": "Artillery Gun",
+  "path": "res://assets/weapons/Artillery_gun_Geo.glb",
+  "id": "Artillery_gun_Geo",
+  "animation_status": "Static emplacement model"
+ }
+]

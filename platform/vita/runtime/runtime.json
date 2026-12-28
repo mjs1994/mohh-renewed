@@ -1,0 +1,17 @@
+{
+  "engine_commit": "f4cf737d9c7e7453f28cc1056f320f044df083fc",
+  "engine_build": "vita_enet_experimental",
+  "enet_compiled": true,
+  "shader_program_cache": true,
+  "render_profile": true,
+  "render_thread": true,
+  "draw_time": true,
+  "skin_worker": true,
+  "native_helpers": true,
+  "capsule_contacts": true,
+  "lean_targets": true,
+  "hardware": "Drawing on a second CPU core, faster skinning and new audio driver ran on hardware 24 Dec 2026 (v21, v22); v24 with the drawing-time readout too; v26 with the faster engine calls and the skinning thread (about 34 s with 7 bots, no crash); v27 with the C++ game helpers (4 min with 7 bots, no crash); v28 with the direct capsule collision (about 80 s with 7 bots, no crash); v29 without the unused screen buffers (tools/vita_lean_targets.py) and at 100% resolution (about 3 min with 7 bots, no crash)",
+  "memory": "SceLibc 32 MiB (shader compiler), Newlib 199 MiB, graphics 256 MiB; stock is SceLibc 10 / Newlib 221 / graphics 256",
+  "elf_sha256": "cff83bbb455e8408e7c820bce4d576f6965595d6325de42fdc01cb6dd6cf5f7b",
+  "eboot_sha256": "dd49473a174a0e32b58e404a1ac1597c714c937a51268e0b9677a439c86f8e66"
+}

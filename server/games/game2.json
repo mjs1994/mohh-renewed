@@ -1,0 +1,45 @@
+{
+  "name": "Renewed 2 - Objectives",
+  "port": 24569,
+  "max_players": 16,
+  "intermission": 10,
+  "hardcore": false,
+  "friendly_fire": false,
+  "finder": "127.0.0.1:24570",
+  "match_log": "user://matches.jsonl",
+  "rotation": [
+    {
+      "map": "2_182",
+      "mode": "infiltration",
+      "bot_fill": 8,
+      "rules": {
+        "score_limit": 3,
+        "time_limit": 720
+      }
+    },
+    {
+      "map": "2_285",
+      "mode": "battlelines",
+      "bot_fill": 8,
+      "rules": {
+        "time_limit": 720
+      }
+    },
+    {
+      "map": "2_183",
+      "mode": "domination",
+      "bot_fill": 8,
+      "rules": {
+        "time_limit": 720
+      }
+    },
+    {
+      "map": "2_181",
+      "mode": "hold_the_line",
+      "bot_fill": 8,
+      "rules": {
+        "time_limit": 720
+      }
+    }
+  ]
+}

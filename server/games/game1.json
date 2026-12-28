@@ -1,0 +1,48 @@
+{
+  "name": "Renewed 1 - Deathmatch",
+  "port": 24567,
+  "max_players": 16,
+  "intermission": 10,
+  "hardcore": false,
+  "friendly_fire": false,
+  "finder": "127.0.0.1:24570",
+  "match_log": "user://matches.jsonl",
+  "rotation": [
+    {
+      "map": "2_285",
+      "mode": "tdm",
+      "bot_fill": 8,
+      "rules": {
+        "score_limit": 50,
+        "time_limit": 600
+      }
+    },
+    {
+      "map": "2_182",
+      "mode": "dm",
+      "bot_fill": 8,
+      "rules": {
+        "score_limit": 30,
+        "time_limit": 600
+      }
+    },
+    {
+      "map": "2_183",
+      "mode": "tdm",
+      "bot_fill": 8,
+      "rules": {
+        "score_limit": 50,
+        "time_limit": 600
+      }
+    },
+    {
+      "map": "2_181",
+      "mode": "dm",
+      "bot_fill": 8,
+      "rules": {
+        "score_limit": 30,
+        "time_limit": 600
+      }
+    }
+  ]
+}

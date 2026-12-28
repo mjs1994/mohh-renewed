@@ -1,0 +1,832 @@
+{
+  "0": {
+    "weapon": "Movement / Footsteps",
+    "action": "Foley / Cloth",
+    "notes": "Crouching noise to play when crouching or standing up?"
+  },
+  "1": {
+    "weapon": "Movement / Footsteps",
+    "action": "Foley / Cloth",
+    "notes": "Crouching noise to play when crouching or standing up?"
+  },
+  "4": {
+    "weapon": "Thompson",
+    "action": "reload",
+    "notes": "WpnReload_NPC_Thompson_2"
+  },
+  "5": {
+    "weapon": "MP40",
+    "action": "reload",
+    "notes": "WpnReload_PC_MP40_3"
+  },
+  "6": {
+    "weapon": "Thompson",
+    "action": "reload",
+    "notes": "WpnReload_PC_Thompson_0"
+  },
+  "7": {
+    "weapon": "Enfield",
+    "action": "reload",
+    "notes": "WpnReload_NPC_Enfield_2"
+  },
+  "8": {
+    "weapon": "Enfield",
+    "action": "reload",
+    "notes": "WpnReload_NPC_Enfield_2"
+  },
+  "9": {
+    "weapon": "Enfield",
+    "action": "reload",
+    "notes": "WpnReload_NPC_Enfield_1"
+  },
+  "11": {
+    "weapon": "BAR",
+    "action": "foley",
+    "notes": "WpnIronSitesOut_PC_BAR_2"
+  },
+  "12": {
+    "weapon": "Shotgun",
+    "action": "reload",
+    "notes": "WpnReload_NPC_Shotgun_1"
+  },
+  "13": {
+    "weapon": "BAR",
+    "action": "reload",
+    "notes": "WpnReload_NPC_BAR_1"
+  },
+  "14": {
+    "weapon": "Colt .45",
+    "action": "foley",
+    "notes": "WpnFidget_PC_Colt_45_01"
+  },
+  "15": {
+    "weapon": "BAR",
+    "action": "foley",
+    "notes": "WpnDrop_BAR"
+  },
+  "16": {
+    "weapon": "BAR",
+    "action": "foley",
+    "notes": "WpnDrop_BAR"
+  },
+  "17": {
+    "weapon": "BAR",
+    "action": "dryfire",
+    "notes": "WpnDryFire_NPC_BAR"
+  },
+  "18": {
+    "weapon": "Grenade",
+    "action": "foley",
+    "notes": "Wpn_PC_Grenade_Timer_Start"
+  },
+  "19": {
+    "weapon": "Enfield",
+    "action": "reload",
+    "notes": "WpnReload_NPC_Enfield_1"
+  },
+  "21": {
+    "weapon": "Colt .45",
+    "action": "foley",
+    "notes": "WpnFidget_PC_Colt_45_01"
+  },
+  "24": {
+    "weapon": "Frag Grenade",
+    "action": "fire",
+    "notes": "Wpn_NPC_FragGrenade_Prime_01"
+  },
+  "25": {
+    "weapon": "MG42",
+    "action": "fire",
+    "notes": "WpnFire_PC_MG42_END"
+  },
+  "26": {
+    "weapon": "MG42",
+    "action": "fire",
+    "notes": "WpnFire_NPC_MG42_B_END"
+  },
+  "27": {
+    "weapon": "MG42",
+    "action": "fire",
+    "notes": "WpnFire_NPC_MG42_B_END"
+  },
+  "28": {
+    "weapon": "Enfield",
+    "action": "fire",
+    "notes": "WpnFire_NPC_Enfield_Sniper"
+  },
+  "29": {
+    "weapon": "",
+    "action": "",
+    "notes": "sounds liek a bandage?"
+  },
+  "30": {
+    "weapon": "Enfield",
+    "action": "foley",
+    "notes": "WpnDrop_Enfield"
+  },
+  "31": {
+    "weapon": "Enfield",
+    "action": "foley",
+    "notes": "WpnDrop_Enfield"
+  },
+  "32": {
+    "weapon": "",
+    "action": "",
+    "notes": "This is not healing - it's automatic gun fire, not sure which one"
+  },
+  "33": {
+    "weapon": "BAR",
+    "action": "fire",
+    "notes": "WpnFire_NPC_BAR_END"
+  },
+  "34": {
+    "weapon": "Colt .45",
+    "action": "reload",
+    "notes": "Not colt - automatic gun fire again"
+  },
+  "35": {
+    "weapon": "MP40",
+    "action": "reload",
+    "notes": "WpnReload_NPC_MP40_2"
+  },
+  "36": {
+    "weapon": "Thompson",
+    "action": "fire",
+    "notes": "WpnFire_NPC_Thompson_LP"
+  },
+  "37": {
+    "weapon": "Thompson",
+    "action": "fire",
+    "notes": "WpnFire_PC_Thompson_IRON_LP"
+  },
+  "38": {
+    "weapon": "Kar98",
+    "action": "fire",
+    "notes": "WpnFire_PC_Kar98 - This is the tail of the shot"
+  },
+  "39": {
+    "weapon": "Kar98",
+    "action": "fire",
+    "notes": "WpnFire_PC_Kar98 - Sounds like another tail, or perhaps the incoming rounds sound?"
+  },
+  "40": {
+    "weapon": "Kar98",
+    "action": "fire",
+    "notes": "WpnFire_PC_Kar98 - Kar98 fire sound"
+  },
+  "41": {
+    "weapon": "Kar98",
+    "action": "fire",
+    "notes": "WpnFire_PC_Kar98 - Kar98 fire sound"
+  },
+  "42": {
+    "weapon": "Colt .45",
+    "action": "fire",
+    "notes": "WpnFire_NPC_Colt_47"
+  },
+  "43": {
+    "weapon": "",
+    "action": "",
+    "notes": "sounds thge same as colt_45"
+  },
+  "44": {
+    "weapon": "Shotgun",
+    "action": "foley",
+    "notes": "WpnSwap_PC_Shotgun"
+  },
+  "45": {
+    "weapon": "MP40",
+    "action": "dryfire",
+    "notes": "Sounds like the UI click/select sound"
+  },
+  "46": {
+    "weapon": "Thompson",
+    "action": "fire",
+    "notes": "Sounds like the UI click/accept"
+  },
+  "47": {
+    "weapon": "Thompson",
+    "action": "fire",
+    "notes": "Thompson fire "
+  },
+  "48": {
+    "weapon": "",
+    "action": "",
+    "notes": "Bullets hitting wood?"
+  },
+  "49": {
+    "weapon": "",
+    "action": "",
+    "notes": "Agaiun not sure, bullets hitting wood perhaps?"
+  },
+  "50": {
+    "weapon": "",
+    "action": "",
+    "notes": "UI navigation sound"
+  },
+  "51": {
+    "weapon": "",
+    "action": "",
+    "notes": "UI nav sound"
+  },
+  "52": {
+    "weapon": "",
+    "action": "",
+    "notes": "footsteps"
+  },
+  "53": {
+    "weapon": "Frag Grenade",
+    "action": "fire",
+    "notes": "this says prime but does not sound like priming?"
+  },
+  "54": {
+    "weapon": "",
+    "action": "",
+    "notes": "this could be the scope zoom noise, not sure?"
+  },
+  "59": {
+    "weapon": "MG42",
+    "action": "fire",
+    "notes": "WpnFire_NPC_MG42_B_LP"
+  },
+  "60": {
+    "weapon": "",
+    "action": "",
+    "notes": "ricochet metal sound"
+  },
+  "61": {
+    "weapon": "",
+    "action": "",
+    "notes": "ricochet metal sound"
+  },
+  "62": {
+    "weapon": "Enfield",
+    "action": "fire",
+    "notes": "incoming round sound"
+  },
+  "63": {
+    "weapon": "Enfield",
+    "action": "fire",
+    "notes": "incoming ricochet"
+  },
+  "64": {
+    "weapon": "Enfield",
+    "action": "fire",
+    "notes": "automatic fire, BAR perhaps"
+  },
+  "65": {
+    "weapon": "Enfield",
+    "action": "fire",
+    "notes": "WpnFire_NPC_Enfield_Sniper"
+  },
+  "66": {
+    "weapon": "Colt .45",
+    "action": "reload",
+    "notes": "WpnReload_NPC_Colt_45_02"
+  },
+  "68": {
+    "weapon": "Kar98",
+    "action": "reload",
+    "notes": "not bolt open but 98k shoot  start?"
+  },
+  "69": {
+    "weapon": "Kar98",
+    "action": "reload",
+    "notes": "kar98k shoot start"
+  },
+  "72": {
+    "weapon": "",
+    "action": "",
+    "notes": "kar98k tail?"
+  },
+  "73": {
+    "weapon": "StG44",
+    "action": "fire",
+    "notes": "does not sound like STG"
+  },
+  "76": {
+    "weapon": "Stick Grenade",
+    "action": "fire",
+    "notes": "Wpn_NPC_StickGrenade_Prime_03"
+  },
+  "78": {
+    "weapon": "StG44",
+    "action": "fire",
+    "notes": "WpnFire_PC_StG44_IRON_LP"
+  },
+  "80": {
+    "weapon": "Thompson",
+    "action": "reload",
+    "notes": "WpnReload_NPC_Thompson_1"
+  },
+  "81": {
+    "weapon": "Colt .45",
+    "action": "foley",
+    "notes": "WpnIronSites_PC_Colt_45_1"
+  },
+  "82": {
+    "weapon": "MP40",
+    "action": "reload",
+    "notes": "WpnReload_PC_MP40_1"
+  },
+  "84": {
+    "weapon": "Gewehr",
+    "action": "fire",
+    "notes": "WpnFire_NPC_Gewehr_Sniper"
+  },
+  "85": {
+    "weapon": "Gewehr",
+    "action": "fire",
+    "notes": "WpnFire_NPC_Gewehr_Sniper"
+  },
+  "86": {
+    "weapon": "Gewehr",
+    "action": "fire",
+    "notes": "WpnFire_NPC_Gewehr_Sniper"
+  },
+  "87": {
+    "weapon": "Gewehr",
+    "action": "fire",
+    "notes": "WpnFire_NPC_Gewehr_Sniper"
+  },
+  "88": {
+    "weapon": "Gewehr",
+    "action": "fire",
+    "notes": "WpnFire_NPC_Gewehr_Sniper"
+  },
+  "89": {
+    "weapon": "Gewehr",
+    "action": "fire",
+    "notes": "WpnFire_NPC_Gewehr_Sniper"
+  },
+  "90": {
+    "weapon": "MG42",
+    "action": "foley",
+    "notes": "WpnMount_PC_MG42"
+  },
+  "91": {
+    "weapon": "BAR",
+    "action": "reload",
+    "notes": "WpnReload_NPC_BAR_4"
+  },
+  "93": {
+    "weapon": "Stick Grenade",
+    "action": "foley",
+    "notes": "Wpn_NPC_StickGrenade_Prep"
+  },
+  "94": {
+    "weapon": "Enfield",
+    "action": "foley",
+    "notes": "WpnIronSites_PC_Enfield_3"
+  },
+  "96": {
+    "weapon": "MP40",
+    "action": "fire",
+    "notes": "gewehr shot? doesn't sound MP40"
+  },
+  "97": {
+    "weapon": "BAR",
+    "action": "reload",
+    "notes": "gewehr shot?"
+  },
+  "100": {
+    "weapon": "Gewehr",
+    "action": "reload",
+    "notes": "distant heavy gunshot"
+  },
+  "101": {
+    "weapon": "",
+    "action": "",
+    "notes": "distant heavy gunshot"
+  },
+  "102": {
+    "weapon": "Enfield",
+    "action": "reload",
+    "notes": "sounds like a hollow explosion??"
+  },
+  "104": {
+    "weapon": "StG44",
+    "action": "fire",
+    "notes": "WpnFire_PC_StG44"
+  },
+  "105": {
+    "weapon": "StG44",
+    "action": "fire",
+    "notes": "WpnFire_PC_StG44"
+  },
+  "106": {
+    "weapon": "Colt .45",
+    "action": "reload",
+    "notes": "WpnReload_NPC_Colt_45_01"
+  },
+  "107": {
+    "weapon": "Colt .45",
+    "action": "reload",
+    "notes": "not colt- automatic fire, bar perhaps"
+  },
+  "109": {
+    "weapon": "Shotgun",
+    "action": "fire",
+    "notes": "not shotgun- automatic fire, bar perhaps"
+  },
+  "112": {
+    "weapon": "Kar98",
+    "action": "reload",
+    "notes": "WpnReload_PC_K98_Bullet_Lock"
+  },
+  "113": {
+    "weapon": "Kar98",
+    "action": "reload",
+    "notes": "WpnReload_NPC_K98_Bullet_Lock"
+  },
+  "116": {
+    "weapon": "StG44",
+    "action": "reload",
+    "notes": "WpnReload_PC_Stg44_clipout"
+  },
+  "119": {
+    "weapon": "Bazooka",
+    "action": "fire",
+    "notes": "not bazooka, too hollow, M1 pehaps?"
+  },
+  "120": {
+    "weapon": "Bazooka",
+    "action": "fire",
+    "notes": "not bazooka, M1 perhaps?"
+  },
+  "121": {
+    "weapon": "Bazooka",
+    "action": "fire",
+    "notes": "WpnFire_NPC_Bazooka"
+  },
+  "122": {
+    "weapon": "Bazooka",
+    "action": "fire",
+    "notes": "WpnFire_NPC_Bazooka"
+  },
+  "123": {
+    "weapon": "Bazooka",
+    "action": "fire",
+    "notes": "WpnFire_NPC_Bazooka"
+  },
+  "124": {
+    "weapon": "Bazooka",
+    "action": "fire",
+    "notes": "WpnFire_NPC_Bazooka"
+  },
+  "125": {
+    "weapon": "",
+    "action": "",
+    "notes": "some kind of foley"
+  },
+  "126": {
+    "weapon": "",
+    "action": "",
+    "notes": "bolt back / cock sound"
+  },
+  "127": {
+    "weapon": "Colt .45",
+    "action": "fire",
+    "notes": "WpnFire_NPC_Colt_45"
+  },
+  "128": {
+    "weapon": "Colt .45",
+    "action": "fire",
+    "notes": "WpnFire_NPC_Colt_46"
+  },
+  "129": {
+    "weapon": "Shotgun",
+    "action": "fire",
+    "notes": "WpnFire_NPC_Shotgun"
+  },
+  "132": {
+    "weapon": "Colt .45",
+    "action": "reload",
+    "notes": "ricochet sound"
+  },
+  "133": {
+    "weapon": "Shotgun",
+    "action": "fire",
+    "notes": "ricochet sound"
+  },
+  "134": {
+    "weapon": "Shotgun",
+    "action": "fire",
+    "notes": "WpnFire_NPC_Shotgun"
+  },
+  "135": {
+    "weapon": "Shotgun",
+    "action": "fire",
+    "notes": "not firing, perhaps loading shell?"
+  },
+  "136": {
+    "weapon": "Shotgun",
+    "action": "fire",
+    "notes": "not firing, perhaps loading shell?"
+  },
+  "137": {
+    "weapon": "",
+    "action": "",
+    "notes": "same as abelow?"
+  },
+  "138": {
+    "weapon": "Gewehr",
+    "action": "reload",
+    "notes": "not sure but not gewehr related"
+  },
+  "139": {
+    "weapon": "Kar98",
+    "action": "reload",
+    "notes": "distant explosion?"
+  },
+  "144": {
+    "weapon": "",
+    "action": "",
+    "notes": "shot fire, not sure which gun"
+  },
+  "145": {
+    "weapon": "",
+    "action": "",
+    "notes": "shot fire, not sure which gun"
+  },
+  "146": {
+    "weapon": "Enfield",
+    "action": "foley",
+    "notes": "WpnFidget_PC_Enfield_Sniper_01"
+  },
+  "147": {
+    "weapon": "Enfield",
+    "action": "reload",
+    "notes": "WpnReload_NPC_Enfield_0"
+  },
+  "148": {
+    "weapon": "Thompson",
+    "action": "reload",
+    "notes": "WpnReload_NPC_Thompson_4"
+  },
+  "149": {
+    "weapon": "Stick Grenade",
+    "action": "fire",
+    "notes": "Wpn_NPC_StickGrenade_Prime_05"
+  },
+  "150": {
+    "weapon": "MP40",
+    "action": "reload",
+    "notes": "WpnReload_NPC_MP40_4"
+  },
+  "151": {
+    "weapon": "BAR",
+    "action": "fire",
+    "notes": "WpnFire_NPC_BAR_LP"
+  },
+  "152": {
+    "weapon": "Kar98",
+    "action": "fire",
+    "notes": "WpnFire_NPC_Kar98"
+  },
+  "153": {
+    "weapon": "Kar98",
+    "action": "fire",
+    "notes": "WpnFire_NPC_Kar98"
+  },
+  "154": {
+    "weapon": "BAR",
+    "action": "reload",
+    "notes": "WpnReload_NPC_BAR_1"
+  },
+  "156": {
+    "weapon": "Enfield",
+    "action": "reload",
+    "notes": "WpnReload_NPC_Enfield_4"
+  },
+  "157": {
+    "weapon": "BAR",
+    "action": "fire",
+    "notes": "WpnFire_NPC_BAR_END"
+  },
+  "158": {
+    "weapon": "BAR",
+    "action": "foley",
+    "notes": "WpnIronSites_PC_BAR_1"
+  },
+  "159": {
+    "weapon": "BAR",
+    "action": "reload",
+    "notes": "WpnReload_NPC_BAR_3"
+  },
+  "161": {
+    "weapon": "Colt .45",
+    "action": "foley",
+    "notes": "WpnIronSitesOut_PC_Colt_45_1"
+  },
+  "162": {
+    "weapon": "Frag Grenade",
+    "action": "impact",
+    "notes": "Wpn_Grenade_Bounce_Frag"
+  },
+  "164": {
+    "weapon": "Gewehr",
+    "action": "reload",
+    "notes": "WpnReload_NPC_Gewehr_Clip_Out"
+  },
+  "165": {
+    "weapon": "Frag Grenade",
+    "action": "fire",
+    "notes": "Wpn_NPC_FragGrenade_Prime_02"
+  },
+  "170": {
+    "weapon": "StG44",
+    "action": "reload",
+    "notes": "WpnReload_PC_Stg44_clipin"
+  },
+  "171": {
+    "weapon": "Stick Grenade",
+    "action": "foley",
+    "notes": "Wpn_NPC_StickGrenade_Prep"
+  },
+  "174": {
+    "weapon": "StG44",
+    "action": "reload",
+    "notes": "WpnReload_PC_Stg44_Bolt"
+  },
+  "176": {
+    "weapon": "Shotgun",
+    "action": "reload",
+    "notes": "WpnReload_NPC_Shotgun_2"
+  },
+  "177": {
+    "weapon": "Stick Grenade",
+    "action": "fire",
+    "notes": "Wpn_NPC_StickGrenade_Prime_02"
+  },
+  "179": {
+    "weapon": "Grenade",
+    "action": "foley",
+    "notes": "Wpn_PC_Grenade_Timer_Start"
+  },
+  "181": {
+    "weapon": "Kar98",
+    "action": "reload",
+    "notes": "WpnReload_NPC_K98_Bullet_Mvmt"
+  },
+  "186": {
+    "weapon": "Thompson",
+    "action": "reload",
+    "notes": "WpnReload_NPC_Thompson_3"
+  },
+  "192": {
+    "weapon": "Frag Grenade",
+    "action": "fire",
+    "notes": "Wpn_NPC_FragGrenade_Prime_04"
+  },
+  "193": {
+    "weapon": "MP40",
+    "action": "reload",
+    "notes": "WpnReload_NPC_MP40_3"
+  },
+  "196": {
+    "weapon": "Stick Grenade",
+    "action": "fire",
+    "notes": "WpnFire_NPC_StickGrenadeThrow"
+  },
+  "200": {
+    "weapon": "Gewehr",
+    "action": "reload",
+    "notes": "WpnReload_NPC_Gewehr_Bolt_Forward"
+  },
+  "202": {
+    "weapon": "Enfield",
+    "action": "dryfire",
+    "notes": "WpnDryFire_PC_Enfield"
+  },
+  "203": {
+    "weapon": "Bazooka",
+    "action": "reload",
+    "notes": "WpnReload_NPC_M1Bazooka_01"
+  },
+  "205": {
+    "weapon": "Grenade",
+    "action": "foley",
+    "notes": "WpnSwap_PC_Grenade"
+  },
+  "206": {
+    "weapon": "StG44",
+    "action": "fire",
+    "notes": "WpnFire_NPC_StG45"
+  },
+  "207": {
+    "weapon": "MP40",
+    "action": "fire",
+    "notes": "WpnFire_PC_MP40_END"
+  },
+  "209": {
+    "weapon": "Enfield",
+    "action": "foley",
+    "notes": "WpnIronSites_PC_Enfield_1"
+  },
+  "212": {
+    "weapon": "Thompson",
+    "action": "fire",
+    "notes": "WpnFire_NPC_Thompson_END"
+  },
+  "213": {
+    "weapon": "Thompson",
+    "action": "fire",
+    "notes": "WpnFire_NPC_Thompson_END"
+  },
+  "216": {
+    "weapon": "MP40",
+    "action": "reload",
+    "notes": "WpnReload_NPC_MP40_1"
+  },
+  "217": {
+    "weapon": "BAR",
+    "action": "fire",
+    "notes": "WpnFire_NPC_BAR"
+  },
+  "218": {
+    "weapon": "BAR",
+    "action": "fire",
+    "notes": "WpnFire_NPC_BAR"
+  },
+  "219": {
+    "weapon": "BAR",
+    "action": "fire",
+    "notes": "WpnFire_NPC_BAR"
+  },
+  "225": {
+    "weapon": "MG42",
+    "action": "fire",
+    "notes": "WpnFire_PC_MG42_LP"
+  },
+  "226": {
+    "weapon": "Gewehr",
+    "action": "foley",
+    "notes": "WpnFidget_PC_Gewehr_Fidget_1"
+  },
+  "228": {
+    "weapon": "MG42",
+    "action": "fire",
+    "notes": "WpnFire_NPC_MG42_B_END"
+  },
+  "230": {
+    "weapon": "MP40",
+    "action": "fire",
+    "notes": "WpnFire_NPC_MP40"
+  },
+  "231": {
+    "weapon": "MP40",
+    "action": "fire",
+    "notes": "WpnFire_NPC_MP40"
+  },
+  "232": {
+    "weapon": "MP40",
+    "action": "fire",
+    "notes": "WpnFire_NPC_MP40"
+  },
+  "233": {
+    "weapon": "MP40",
+    "action": "fire",
+    "notes": "WpnFire_NPC_MP40"
+  },
+  "235": {
+    "weapon": "Bazooka",
+    "action": "foley",
+    "notes": "WpnIronSitesOut_PC_M1Bazooka"
+  },
+  "243": {
+    "weapon": "Enfield",
+    "action": "foley",
+    "notes": "WpnFidget_PC_Enfield_Sniper_02"
+  },
+  "245": {
+    "weapon": "MP40",
+    "action": "fire",
+    "notes": "WpnFire_PC_MP40"
+  },
+  "1000": {
+    "weapon": "Grenade",
+    "action": "foley",
+    "notes": "explo_grenade"
+  },
+  "1001": {
+    "weapon": "Grenade",
+    "action": "foley",
+    "notes": "explo_grenade"
+  },
+  "1002": {
+    "weapon": "Grenade",
+    "action": "foley",
+    "notes": "explo_grenade"
+  },
+  "1003": {
+    "weapon": "Grenade",
+    "action": "foley",
+    "notes": "explo_grenade"
+  },
+  "1004": {
+    "weapon": "Grenade",
+    "action": "foley",
+    "notes": "explo_grenade"
+  }
+}

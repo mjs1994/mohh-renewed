@@ -1,0 +1,14 @@
+{
+  "name": "Heroes Dedicated",
+  "port": 24567,
+  "max_players": 32,
+  "intermission": 10,
+  "hardcore": false,
+  "friendly_fire": false,
+  "match_log": "user://server/matches.jsonl",
+  "rotation": [
+    {"map": "2_285", "mode": "tdm", "bot_fill": 0, "rules": {"score_limit": 50, "time_limit": 600}},
+    {"map": "2_285", "mode": "dm", "bot_fill": 0, "rules": {"score_limit": 30, "time_limit": 600}},
+    {"map": "2_182", "mode": "infiltration", "bot_fill": 0, "rules": {"score_limit": 3, "time_limit": 720}}
+  ]
+}

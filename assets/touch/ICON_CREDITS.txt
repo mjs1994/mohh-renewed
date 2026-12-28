@@ -1,0 +1,6 @@
+Touch button icons (button_*.png), recoloured white and resized.
+
+button_melee: "Punch blast" by Lorc, https://game-icons.net/1x1/lorc/punch-blast.html
+              CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+All others:   SVG Repo, https://www.svgrepo.com
+              (reload combines two icons; stand is an edit of the crouch icon)

@@ -1,0 +1,165 @@
+[
+ {
+  "name": "engine",
+  "url": "https://github.com/Homebrodot/Godot/releases/download/3.5.3%2Bswitch%2Bvita/windows-editor.zip",
+  "bytes": 36211700,
+  "sha256": "75c29b8c95e0cef3d424b709b25b0653c44cfbf3ea9ad4a1f2ac82df6192b015",
+  "folder": "engine",
+  "program": "godot*.exe",
+  "system": "win32"
+ },
+ {
+  "name": "templates",
+  "url": "https://github.com/godotengine/godot/releases/download/3.5.3-stable/Godot_v3.5.3-stable_export_templates.tpz",
+  "bytes": 575689292,
+  "sha256": "ae3c1f6fbd431b9e3b67c1f9e42539a6d270a0ccc35558f13072f04b968312d1",
+  "folder": "templates/3.5.3.stable",
+  "program": ".",
+  "only": [
+   "windows_64_release.exe",
+   "linux_x11_64_release",
+   "osx.zip",
+   "iphone.zip",
+   "android_debug.apk",
+   "version.txt"
+  ]
+ },
+ {
+  "name": "switch",
+  "url": "https://github.com/Homebrodot/Godot/releases/download/3.5.3%2Bswitch%2Bvita/switch-template.tpz",
+  "bytes": 17462261,
+  "sha256": "1445e0f0c068fb3e8234e16d790fff958ec0fbfbc2fa65efc8049fa449cf4ff0",
+  "folder": "templates/3.5.3.stable",
+  "program": ".",
+  "only": [
+   "switch_release.nro",
+   "switch_applet_splash.rgba.gz"
+  ]
+ },
+ {
+  "name": "vita",
+  "url": "https://github.com/Homebrodot/Godot/releases/download/3.5.3%2Bswitch%2Bvita/vita-template.tpz",
+  "bytes": 17623277,
+  "sha256": "ecbf518054b476555f7b74e631e65064de95416ba05e7ad958755ca425592d3d",
+  "folder": "templates/3.5.3.stable",
+  "program": ".",
+  "only": [
+   "vita_release.zip"
+  ]
+ },
+ {
+  "name": "server",
+  "url": "https://github.com/godotengine/godot/releases/download/3.5.3-stable/Godot_v3.5.3-stable_linux_server.64.zip",
+  "bytes": 14571130,
+  "sha256": "3b318789b93e96f9cc2815c40e4d8749a842e6adc2b84538bca1015977335013",
+  "folder": "server",
+  "program": "*server*64"
+ },
+ {
+  "name": "vgmstream",
+  "url": "https://github.com/vgmstream/vgmstream/releases/download/r2168/vgmstream-win64.zip",
+  "bytes": 4574355,
+  "sha256": "692d45070852a35c1fa42726aa3c9de528e44eec925d37d99b1074256b99a229",
+  "folder": "vgmstream",
+  "program": "vgmstream-cli.exe",
+  "system": "win32"
+ },
+ {
+  "name": "blender",
+  "url": "https://download.blender.org/release/Blender5.3/blender-5.3.0-windows-x64.zip",
+  "bytes": 425299259,
+  "sha256": "3ac567a63d59d9934f7b9213bfb27ba05760e1fb366f8f55c381573ec3eabfa8",
+  "folder": "blender",
+  "program": "blender.exe",
+  "system": "win32"
+ },
+ {
+  "name": "windows_engine",
+  "url": "https://github.com/Homebrodot/Godot/releases/download/3.5.3%2Bswitch%2Bvita/windows-editor.zip",
+  "bytes": 36211700,
+  "sha256": "75c29b8c95e0cef3d424b709b25b0653c44cfbf3ea9ad4a1f2ac82df6192b015",
+  "folder": "windows_engine",
+  "program": "godot*.exe"
+ },
+ {
+  "name": "engine",
+  "system": "linux",
+  "url": "https://github.com/Homebrodot/Godot/releases/download/3.5.3%2Bswitch%2Bvita/linux-editor.zip",
+  "bytes": 45730606,
+  "sha256": "3672b3f40cfeddc062f8fac9840c1f985645fec6dff2eacc75e5a294bd0c45c4",
+  "folder": "engine",
+  "program": "godot.x11.opt.tools.64"
+ },
+ {
+  "name": "engine",
+  "system": "darwin",
+  "url": "https://github.com/Homebrodot/Godot/releases/download/3.5.3%2Bswitch%2Bvita/macos-editor.zip",
+  "bytes": 40119243,
+  "sha256": "ade8d1b725a4f3cc3a91431d015696cfb6f108057c0e783a260a3dc5c1f5ae05",
+  "folder": "engine",
+  "program": "godot.osx.opt.tools.64"
+ },
+ {
+  "name": "vgmstream",
+  "system": "linux",
+  "url": "https://github.com/vgmstream/vgmstream/releases/download/r2168/vgmstream-linux.zip",
+  "bytes": 3545186,
+  "sha256": "2dfdfddda68e0e36e62f20dc050a4e45f4bc3318c7efeadf8a063df646d57c84",
+  "folder": "vgmstream",
+  "program": "vgmstream-cli"
+ },
+ {
+  "name": "vgmstream",
+  "system": "darwin",
+  "url": "https://github.com/vgmstream/vgmstream/releases/download/r2168/vgmstream-mac.zip",
+  "bytes": 1387666,
+  "sha256": "91fb9da354211acf41c3ea5626c003df1562900be90cb84ad3db278165b43dcb",
+  "folder": "vgmstream",
+  "program": "vgmstream-cli"
+ },
+ {
+  "name": "blender",
+  "system": "linux",
+  "url": "https://download.blender.org/release/Blender5.3/blender-5.3.0-linux-x64.tar.xz",
+  "bytes": 406944100,
+  "sha256": "dacb8264197a3f7fda6001285a5a506fc97ee943881261c2c3bd63c882f22e05",
+  "folder": "blender",
+  "program": "blender-5.3.0-linux-x64/blender"
+ },
+ {
+  "name": "blender",
+  "system": "darwin",
+  "url": "https://download.blender.org/release/Blender5.3/blender-5.3.0-macos-arm64.dmg",
+  "bytes": 359893873,
+  "sha256": "2d802b54766741e612cead50b03ebbc8eb64dadc71eda932573d256b8a784720",
+  "folder": "blender",
+  "program": "Blender.app/Contents/MacOS/Blender"
+ },
+ {
+  "name": "ffmpeg",
+  "system": "win32",
+  "url": "https://files.pythonhosted.org/packages/d9/07/73b19acba7237928a8199c5526d9370b842bf51db457c4cbe835d7d2b9cd/imageio_ffmpeg-0.8.2-py3-none-win_amd64.whl",
+  "bytes": 38893844,
+  "sha256": "c5d528e1daa9c17c71d7a600c31e1a0983ca739a20dd014159b2b7431b0b1ea7",
+  "folder": "ffmpeg",
+  "program": "ffmpeg-*"
+ },
+ {
+  "name": "ffmpeg",
+  "system": "linux",
+  "url": "https://files.pythonhosted.org/packages/5d/14/3b70aad546d18016d41ab45f41046ea0ab857a9b353fdf12f3f07a7a6f15/imageio_ffmpeg-0.8.2-py3-none-manylinux_2_28_x86_64.whl",
+  "bytes": 67998765,
+  "sha256": "4749aa8d7c46c0c194373e97d0dba0b8cee66cd1c4fcea84a91ac37d46f79dc1",
+  "folder": "ffmpeg",
+  "program": "ffmpeg-*"
+ },
+ {
+  "name": "ffmpeg",
+  "system": "darwin",
+  "url": "https://files.pythonhosted.org/packages/dc/4d/6dd3d55215c69761ffcdd5042ac761cc8b70f2777f363e0e7850336523d0/imageio_ffmpeg-0.8.2-py3-none-macosx_12_0_arm64.whl",
+  "bytes": 22625837,
+  "sha256": "113f7c0b6ea4bbc67005ddb0d8b63ed27a35b01c13c79ea9c459442f627aa4f3",
+  "folder": "ffmpeg",
+  "program": "ffmpeg-*"
+ }
+]

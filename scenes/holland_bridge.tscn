@@ -1,0 +1,24 @@
+[gd_scene load_steps=6 format=2]
+
+[ext_resource path="res://assets/maps/2_285/scenery.glb" type="PackedScene" id=1]
+[ext_resource path="res://assets/maps/2_285/collision_editable.glb" type="PackedScene" id=2]
+[ext_resource path="res://scripts/editable_collision.gd" type="Script" id=3]
+[ext_resource path="res://assets/maps/2_285/sky_verified.glb" type="PackedScene" id=4]
+[ext_resource path="res://assets/maps/2_285/recovered_foliage.glb" type="PackedScene" id=5]
+
+[node name="HollandBridge" type="Spatial"]
+
+[node name="Scenery" parent="." instance=ExtResource( 1 )]
+
+[node name="OriginalSky" parent="Scenery" instance=ExtResource( 4 )]
+__meta__ = {
+"source_sky_path": "res://assets/maps/2_285/sky_verified.glb"
+}
+
+[node name="RecoveredFoliage" parent="Scenery" instance=ExtResource( 5 )]
+
+[node name="OriginalCollision" type="StaticBody" parent="."]
+script = ExtResource( 3 )
+
+[node name="CollisionSource" parent="OriginalCollision" instance=ExtResource( 2 )]
+visible = false

@@ -1,0 +1,74 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=4
+
+[application]
+
+config/name="Medal of Honor: Heroes Renewed"
+run/main_scene="res://scenes/main.tscn"
+boot_splash/show_image=false
+boot_splash/image="res://platform/artwork/vita-splash.png"
+boot_splash/bg_color=Color( 0.04, 0.05, 0.04, 1 )
+config/icon="res://platform/artwork/application.png"
+config/macos_native_icon="res://platform/artwork/generated/macos.icns"
+config/windows_native_icon="res://platform/artwork/generated/windows.ico"
+config/version="0.1.0"
+config/features=PoolStringArray( "3.5", "GLES2" )
+
+[autoload]
+
+MenuFonts="*res://scripts/menu_font.gd"
+DebugLogger="*res://scripts/debug_logger.gd"
+AssetLibrary="*res://scripts/asset_library.gd"
+GameplayEdits="*res://scripts/gameplay_edits.gd"
+RuntimeProfiler="*res://scripts/runtime_profiler.gd"
+
+[display]
+
+window/size/width=960
+window/size/height=544
+window/stretch/mode="2d"
+window/stretch/aspect="expand"
+
+[importer_defaults]
+
+scene={
+"animation/fps": 30,
+"animation/optimizer/enabled": false,
+"materials/keep_on_reimport": false,
+"materials/storage": 0
+}
+texture={
+"flags/anisotropic": false,
+"flags/filter": false
+}
+
+[input_devices]
+
+pointing/emulate_mouse_from_touch=false
+
+[logging]
+
+file_logging/enable_file_logging=true
+file_logging/log_path="user://godot.log"
+
+[physics]
+
+3d/default_gravity=24.0
+
+[rendering]
+
+quality/driver/driver_name="GLES2"
+quality/driver/fallback_to_gles2=true
+vram_compression/import_etc=true
+quality/shadows/filter_mode=0
+quality/shading/force_vertex_shading.mobile=false
+environment/default_clear_color=Color( 0.2, 0.24, 0.28, 1 )
+quality/skinning/force_software_skinning.mobile=true
+textures/default_filters/use_nearest_mipmap_filter=true

@@ -1,0 +1,574 @@
+{
+ "2_181": {
+  "label": "The Beachhead [MOH:H1]",
+  "footstep_surface": "sand",
+  "sky_profile": {
+   "ambient": "9ca59b",
+   "ambient_energy": 0.48,
+   "sun": "f5dfad",
+   "sun_energy": 0.58,
+   "sun_rotation": [
+    -35,
+    -20,
+    0
+   ]
+  }
+ },
+ "2_182": {
+  "label": "The Airfield [MOH:H1]",
+  "footstep_surface": "concrete",
+  "sky_profile": {
+   "ambient": "aeb1a6",
+   "ambient_energy": 0.56,
+   "sun": "f5e2be",
+   "sun_energy": 0.64,
+   "sun_rotation": [
+    -30,
+    25,
+    0
+   ],
+   "background": "494e5b"
+  }
+ },
+ "2_183": {
+  "label": "Mountain Village Night [MOH:H1]",
+  "footstep_surface": "dirt",
+  "sky_profile": {
+   "ambient": "626779",
+   "ambient_energy": 0.25,
+   "sun": "8790b0",
+   "sun_energy": 0.2,
+   "sun_rotation": [
+    -12,
+    145,
+    0
+   ]
+  }
+ },
+ "2_184": {
+  "label": "Mountain Village Day [MOH:H1]",
+  "footstep_surface": "dirt",
+  "sky_profile": {
+   "ambient": "a8aaa0",
+   "ambient_energy": 0.53,
+   "sun": "e8dfc8",
+   "sun_energy": 0.58,
+   "sun_rotation": [
+    -42,
+    115,
+    0
+   ]
+  }
+ },
+ "2_185": {
+  "label": "Italy City [MOH:H1]",
+  "footstep_surface": "concrete",
+  "sky_profile": {
+   "ambient": "aaa399",
+   "ambient_energy": 0.52,
+   "sun": "f0d3a3",
+   "sun_energy": 0.61,
+   "sun_rotation": [
+    -34,
+    70,
+    0
+   ]
+  }
+ },
+ "2_281": {
+  "label": "Netherlands City [MOH:H1]",
+  "footstep_surface": "concrete",
+  "sky_profile": {
+   "ambient": "929894",
+   "ambient_energy": 0.42,
+   "sun": "c6c8c1",
+   "sun_energy": 0.46,
+   "sun_rotation": [
+    -38,
+    -35,
+    0
+   ]
+  }
+ },
+ "2_282": {
+  "label": "Netherlands Street [MOH:H1]",
+  "footstep_surface": "concrete",
+  "sky_profile": {
+   "ambient": "8d928f",
+   "ambient_energy": 0.39,
+   "sun": "c1c2bb",
+   "sun_energy": 0.42,
+   "sun_rotation": [
+    -28,
+    150,
+    0
+   ]
+  }
+ },
+ "2_283": {
+  "label": "Netherlands Church [MOH:H1]",
+  "footstep_surface": "concrete",
+  "sky_profile": {
+   "ambient": "898b89",
+   "ambient_energy": 0.37,
+   "sun": "c0c0b7",
+   "sun_energy": 0.39,
+   "sun_rotation": [
+    -22,
+    45,
+    0
+   ]
+  }
+ },
+ "2_285": {
+  "label": "Holland Bridge Rain [MOH:H1]",
+  "footstep_surface": "concrete",
+  "sky_profile": {
+   "background": "303b43",
+   "ambient": "969b98",
+   "ambient_energy": 0.43,
+   "sun": "c3cbd0",
+   "sun_energy": 0.45,
+   "sun_rotation": [
+    -22,
+    -55,
+    0
+   ],
+   "fog": {
+    "color": "92998f",
+    "begin": 12.0,
+    "end": 125.0,
+    "curve": 0.85,
+    "status": "Provisional visual match to 6 November PPSSPP capture; original fog parameters not decoded."
+   }
+  }
+ },
+ "2_286": {
+  "label": "Holland Bridge Dusk [MOH:H1]",
+  "footstep_surface": "concrete",
+  "sky_profile": {
+   "ambient": "9c7771",
+   "ambient_energy": 0.38,
+   "sun": "ecaa78",
+   "sun_energy": 0.54,
+   "sun_rotation": [
+    -8,
+    105,
+    0
+   ]
+  }
+ },
+ "2_381": {
+  "label": "Belgium River Night [MOH:H1]",
+  "footstep_surface": "snow",
+  "sky_profile": {
+   "ambient": "78848e",
+   "ambient_energy": 0.31,
+   "sun": "aab7c3",
+   "sun_energy": 0.27,
+   "sun_rotation": [
+    -10,
+    -85,
+    0
+   ]
+  }
+ },
+ "2_382": {
+  "label": "Belgium Ranch [MOH:H1]",
+  "footstep_surface": "snow",
+  "sky_profile": {
+   "background": "62616a",
+   "ambient": "a4a8a9",
+   "ambient_energy": 0.52,
+   "sun": "d6d5d0",
+   "sun_energy": 0.55,
+   "sun_rotation": [
+    -30,
+    25,
+    0
+   ]
+  }
+ },
+ "2_383": {
+  "label": "Belgium River Day [MOH:H1]",
+  "footstep_surface": "snow",
+  "sky_profile": {
+   "ambient": "a0abb0",
+   "ambient_energy": 0.52,
+   "sun": "dae1dc",
+   "sun_energy": 0.55,
+   "sun_rotation": [
+    -38,
+    12,
+    0
+   ]
+  }
+ },
+ "2_384": {
+  "label": "Belgium Forest [MOH:H1]",
+  "footstep_surface": "snow",
+  "sky_profile": {
+   "background": "26323a"
+  }
+ },
+ "2_386": {
+  "label": "Belgium Castle [MOH:H1]",
+  "footstep_surface": "concrete",
+  "sky_profile": {
+   "ambient": "85848a",
+   "ambient_energy": 0.36,
+   "sun": "c6bcaa",
+   "sun_energy": 0.41,
+   "sun_rotation": [
+    -19,
+    35,
+    0
+   ]
+  }
+ },
+ "h2_1_101": {
+  "label": "Sink U-boats 1/3 [MOH:H2]",
+  "sky_profile": {
+   "background": "22282d",
+   "ambient": "889094",
+   "ambient_energy": 0.4,
+   "sun": "bcc2b8",
+   "sun_energy": 0.42,
+   "sun_rotation": [
+    -32,
+    40,
+    0
+   ]
+  }
+ },
+ "h2_1_102": {
+  "label": "Sink U-boats 2/3 [MOH:H2]",
+  "sky_profile": {
+   "background": "22282d",
+   "ambient": "889094",
+   "ambient_energy": 0.4,
+   "sun": "bcc2b8",
+   "sun_energy": 0.42,
+   "sun_rotation": [
+    -32,
+    40,
+    0
+   ]
+  }
+ },
+ "h2_1_103": {
+  "label": "Sink U-boats 3/3 [MOH:H2]",
+  "sky_profile": {
+   "background": "22282d",
+   "ambient": "889094",
+   "ambient_energy": 0.4,
+   "sun": "bcc2b8",
+   "sun_energy": 0.42,
+   "sun_rotation": [
+    -32,
+    40,
+    0
+   ]
+  }
+ },
+ "h2_1_201": {
+  "label": "Destroy the Guns 1/2 [MOH:H2]",
+  "sky_profile": {
+   "background": "2f2f2c",
+   "ambient": "969082",
+   "ambient_energy": 0.42,
+   "sun": "cfc4a6",
+   "sun_energy": 0.44,
+   "sun_rotation": [
+    -25,
+    15,
+    0
+   ]
+  }
+ },
+ "h2_1_202": {
+  "label": "Destroy the Guns 2/2 [MOH:H2]",
+  "sky_profile": {
+   "background": "2f2f2c",
+   "ambient": "969082",
+   "ambient_energy": 0.42,
+   "sun": "cfc4a6",
+   "sun_energy": 0.44,
+   "sun_rotation": [
+    -25,
+    15,
+    0
+   ]
+  }
+ },
+ "h2_1_301": {
+  "label": "Through the Sewers 1/3 [MOH:H2]",
+  "sky_profile": {
+   "background": "121516",
+   "ambient": "444c4e",
+   "ambient_energy": 0.32,
+   "sun": "667274",
+   "sun_energy": 0.2,
+   "sun_rotation": [
+    -60,
+    0,
+    0
+   ]
+  }
+ },
+ "h2_1_302": {
+  "label": "Through the Sewers 2/3 [MOH:H2]",
+  "sky_profile": {
+   "background": "121516",
+   "ambient": "444c4e",
+   "ambient_energy": 0.32,
+   "sun": "667274",
+   "sun_energy": 0.2,
+   "sun_rotation": [
+    -60,
+    0,
+    0
+   ]
+  }
+ },
+ "h2_1_303": {
+  "label": "Through the Sewers 3/3 [MOH:H2]",
+  "sky_profile": {
+   "background": "121516",
+   "ambient": "444c4e",
+   "ambient_energy": 0.32,
+   "sun": "667274",
+   "sun_energy": 0.2,
+   "sun_rotation": [
+    -60,
+    0,
+    0
+   ]
+  }
+ },
+ "h2_1_401": {
+  "label": "Destroy Train 1/3 [MOH:H2]",
+  "sky_profile": {
+   "background": "2e3a35",
+   "ambient": "92a294",
+   "ambient_energy": 0.44,
+   "sun": "c6d0c2",
+   "sun_energy": 0.46,
+   "sun_rotation": [
+    -30,
+    30,
+    0
+   ]
+  }
+ },
+ "h2_1_402": {
+  "label": "Destroy Train 2/3 [MOH:H2]",
+  "sky_profile": {
+   "background": "2e3a35",
+   "ambient": "92a294",
+   "ambient_energy": 0.44,
+   "sun": "c6d0c2",
+   "sun_energy": 0.46,
+   "sun_rotation": [
+    -30,
+    30,
+    0
+   ]
+  }
+ },
+ "h2_1_403": {
+  "label": "Destroy Train 3/3 [MOH:H2]",
+  "sky_profile": {
+   "background": "2e3a35",
+   "ambient": "92a294",
+   "ambient_energy": 0.44,
+   "sun": "c6d0c2",
+   "sun_energy": 0.46,
+   "sun_rotation": [
+    -30,
+    30,
+    0
+   ]
+  }
+ },
+ "h2_1_501": {
+  "label": "Monastery Assault 1/2 [MOH:H2]",
+  "sky_profile": {
+   "background": "323e4a",
+   "ambient": "98a8b8",
+   "ambient_energy": 0.48,
+   "sun": "d2dbe6",
+   "sun_energy": 0.5,
+   "sun_rotation": [
+    -22,
+    50,
+    0
+   ]
+  }
+ },
+ "h2_1_502": {
+  "label": "Monastery Assault 2/2 [MOH:H2]",
+  "sky_profile": {
+   "background": "323e4a",
+   "ambient": "98a8b8",
+   "ambient_energy": 0.48,
+   "sun": "d2dbe6",
+   "sun_energy": 0.5,
+   "sun_rotation": [
+    -22,
+    50,
+    0
+   ]
+  }
+ },
+ "h2_1_601": {
+  "label": "Base Demolition 1/3 [MOH:H2]",
+  "sky_profile": {
+   "background": "181c20",
+   "ambient": "525a62",
+   "ambient_energy": 0.35,
+   "sun": "7a8896",
+   "sun_energy": 0.3,
+   "sun_rotation": [
+    -45,
+    10,
+    0
+   ]
+  }
+ },
+ "h2_1_602": {
+  "label": "Base Demolition 2/3 [MOH:H2]",
+  "sky_profile": {
+   "background": "181c20",
+   "ambient": "525a62",
+   "ambient_energy": 0.35,
+   "sun": "7a8896",
+   "sun_energy": 0.3,
+   "sun_rotation": [
+    -45,
+    10,
+    0
+   ]
+  }
+ },
+ "h2_1_603": {
+  "label": "Base Demolition 3/3 [MOH:H2]",
+  "sky_profile": {
+   "background": "181c20",
+   "ambient": "525a62",
+   "ambient_energy": 0.35,
+   "sun": "7a8896",
+   "sun_energy": 0.3,
+   "sun_rotation": [
+    -45,
+    10,
+    0
+   ]
+  }
+ },
+ "h2_1_701": {
+  "label": "Beach Attack [MOH:H2]",
+  "sky_profile": {
+   "background": "28353b",
+   "ambient": "98a09e",
+   "ambient_energy": 0.45,
+   "sun": "c8cbbf",
+   "sun_energy": 0.46,
+   "sun_rotation": [
+    -28,
+    25,
+    0
+   ]
+  }
+ },
+ "h2_2_181": {
+  "label": "Port [MOH:H2]",
+  "sky_profile": {
+   "background": "28353b",
+   "ambient": "98a09e",
+   "ambient_energy": 0.45,
+   "sun": "c8cbbf",
+   "sun_energy": 0.46,
+   "sun_rotation": [
+    -28,
+    25,
+    0
+   ]
+  }
+ },
+ "h2_2_281": {
+  "label": "City [MOH:H2]",
+  "sky_profile": {
+   "background": "22282d",
+   "ambient": "889094",
+   "ambient_energy": 0.4,
+   "sun": "bcc2b8",
+   "sun_energy": 0.42,
+   "sun_rotation": [
+    -32,
+    40,
+    0
+   ]
+  }
+ },
+ "h2_2_381": {
+  "label": "Sewers [MOH:H2]",
+  "sky_profile": {
+   "background": "2f2f2c",
+   "ambient": "969082",
+   "ambient_energy": 0.42,
+   "sun": "cfc4a6",
+   "sun_energy": 0.44,
+   "sun_rotation": [
+    -25,
+    15,
+    0
+   ]
+  }
+ },
+ "h2_2_481": {
+  "label": "Village [MOH:H2]",
+  "sky_profile": {
+   "background": "121516",
+   "ambient": "444c4e",
+   "ambient_energy": 0.32,
+   "sun": "667274",
+   "sun_energy": 0.2,
+   "sun_rotation": [
+    -60,
+    0,
+    0
+   ]
+  }
+ },
+ "h2_2_581": {
+  "label": "Monastery [MOH:H2]",
+  "sky_profile": {
+   "background": "323e4a",
+   "ambient": "98a8b8",
+   "ambient_energy": 0.48,
+   "sun": "d2dbe6",
+   "sun_energy": 0.5,
+   "sun_rotation": [
+    -22,
+    50,
+    0
+   ]
+  }
+ },
+ "h2_2_681": {
+  "label": "Base [MOH:H2]",
+  "sky_profile": {
+   "background": "2e3a35",
+   "ambient": "92a294",
+   "ambient_energy": 0.44,
+   "sun": "c6d0c2",
+   "sun_energy": 0.46,
+   "sun_rotation": [
+    -30,
+    30,
+    0
+   ]
+  }
+ }
+}

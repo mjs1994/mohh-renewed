@@ -1,0 +1,20 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Medal of Honor: Heroes Renewed",
+  "inputs": [
+    {"id": "disc1", "label": "Medal of Honor: Heroes (ULUS-10141)", "help": "Your own US disc as an unchanged .iso file.", "role": "disc", "formats": [{"type": "file", "extensions": ["iso"]}]},
+    {"id": "disc2", "label": "Medal of Honor: Heroes 2 (ULUS-10310)", "help": "Your own US disc as an unchanged .iso file.", "role": "disc", "formats": [{"type": "file", "extensions": ["iso"]}]}
+  ],
+  "prepare": {
+    "program": ["HeroesRenewed.exe"],
+    "args": ["--prepare", "--disc1={input:disc1}", "--disc2={input:disc2}", "--out={data}"],
+    "label": "Making the game from your discs",
+    "done": ["{data}/Heroes Renewed Game/Windows/medal-of-honor-heroes-renewed.exe"]
+  },
+  "start": {
+    "program": ["HeroesRenewed.exe"],
+    "args": ["--play", "--out={data}"],
+    "opens": "game"
+  }
+}

@@ -1,0 +1,48 @@
+# Heroes Renewed
+
+A fan-made engine and installer. It contains **no files of the original games**. To play, you need your own copies of both games as `.iso` files:
+
+- Medal of Honor: Heroes, US, ULUS-10141
+- Medal of Honor: Heroes 2, US, ULUS-10310
+
+The installer checks both discs, then makes the game from them on your computer. With only one of them it does not build, because the maps, weapons and menus of the two games are used together.
+
+## The easy way
+
+Take the download for your computer, unpack it and start it.
+
+- **Windows** (64-bit): double-click `HeroesRenewed.exe`. The release zip with the same program also works in [RecompLauncher](https://recomplauncher.com).
+- **Linux** (64-bit PC with a desktop): unpack, double-click `Heroes Renewed Installer` (allow it if asked), or run `./start-installer.sh`.
+- **Mac** (Apple silicon only): unpack, double-click `Heroes Renewed Installer`. macOS refuses the first time: open System Settings, Privacy & Security, and press *Open Anyway*. If Rosetta or sound libraries are missing, the window offers to install them.
+
+The window shows what it will download and how much room it needs before it starts. When it is done, the **Build** button becomes **Play**, which starts the game for your computer and **Show the game files** opens the builds for other devices. **Remove what the launcher added** deletes the downloaded tools and working files; your game stays.
+
+## iPhone and iPad
+
+Only on a Mac, with Xcode from the App Store opened once. You get two things in `builds/ios`:
+
+- an `.ipa` without a signature, for a sideloading program such as Sideloadly or AltStore and your own Apple ID;
+- the Xcode project: open it, choose your team under *Signing & Capabilities*, give the app a bundle name of your own, press Run.
+
+With a free Apple ID an app must be installed again every 7 days: that is Apple's rule. iOS is new and has not run on a real device yet; please report.
+
+## From the source
+
+Python 3.11 or newer with `numpy` and `pillow` (and Tk for the window; on Linux and Mac use a virtual environment):
+
+    python -m pip install numpy pillow
+    python installer/window.py
+
+Without a window:
+
+    python installer/build.py HEROES.iso HEROES2.iso --targets windows,linux,macos,vita,switch,server
+
+(`ios` can be added on a Mac.) A Windows game made on Linux or a Mac works the same but has the engine's icon.
+
+Please do not share the finished game: it contains the original's files. Share this installer instead.
+
+## Licence
+
+Our own code: [MIT](LICENSE). Exceptions, with their licences beside them: `platform/vita/runtime` (Godot and Homebrodot), `assets/touch` (Kenney, CC0; button icons from [SVG Repo](https://www.svgrepo.com), and "Punch blast" by Lorc from [game-icons.net](https://game-icons.net) under CC BY 3.0; see `assets/touch/ICON_CREDITS.txt`), the Cinzel font and the word set in it (`installer/own`, SIL Open Font License). The licence does not cover the original games or anything made from their discs.
+
+Not made, supported or approved by Electronic Arts. Medal of Honor is a trademark of Electronic Arts.

@@ -1,0 +1,28 @@
+# Godot ignores
+.import/
+.godot/
+export.cfg
+export_credentials.cfg
+*.translation
+*.tmp
+~*.dll
+.mono/
+*.exe
+
+# Project build & export outputs
+builds/*
+!builds/.gdignore
+logs/*
+!logs/.gdignore
+tools/engine.local.json
+tools/packager.local.json
+tools/deck.local.json
+installer/programs.local.json
+
+# Development & tools
+__pycache__/
+*.pyc
+*.lnk
+
+# Isolated native runtime source/toolchain/build workspace
+research/vita_native_*/

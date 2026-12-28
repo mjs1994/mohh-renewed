@@ -1,0 +1,1943 @@
+{
+  "version": 1,
+  "map_id": "2_285",
+  "navigation": [
+    {
+      "id": "nav_0",
+      "position": [
+        -13.019,
+        4.136619,
+        76.125999
+      ]
+    },
+    {
+      "id": "nav_1",
+      "position": [
+        -18.145,
+        3.877417,
+        68.027
+      ]
+    },
+    {
+      "id": "nav_2",
+      "position": [
+        -15.663,
+        -1.025689,
+        14.155
+      ]
+    },
+    {
+      "id": "nav_3",
+      "position": [
+        2.487241,
+        4.1103,
+        36.226532
+      ]
+    },
+    {
+      "id": "nav_4",
+      "position": [
+        17.436464,
+        4.1103,
+        57.389431
+      ]
+    },
+    {
+      "id": "nav_5",
+      "position": [
+        -7.823357,
+        5.1099,
+        31.334661
+      ]
+    },
+    {
+      "id": "nav_6",
+      "position": [
+        44.049999,
+        -1.0608,
+        37.365002
+      ]
+    },
+    {
+      "id": "nav_7",
+      "position": [
+        33.205002,
+        -1.138207,
+        15.059
+      ]
+    },
+    {
+      "id": "nav_8",
+      "position": [
+        -6.59868,
+        -0.779513,
+        12.357858
+      ]
+    },
+    {
+      "id": "nav_9",
+      "position": [
+        -16.195997,
+        4.125023,
+        44.334373
+      ]
+    },
+    {
+      "id": "nav_10",
+      "position": [
+        -21.815506,
+        4.3525,
+        -5.758733
+      ]
+    },
+    {
+      "id": "nav_11",
+      "position": [
+        -25.055126,
+        4.3525,
+        11.84091
+      ]
+    },
+    {
+      "id": "nav_12",
+      "position": [
+        -16.6026,
+        -0.1166,
+        -23.660936
+      ]
+    },
+    {
+      "id": "nav_13",
+      "position": [
+        -51.31559,
+        4.108317,
+        -33.113991
+      ]
+    },
+    {
+      "id": "nav_14",
+      "position": [
+        -53.018894,
+        4.1104,
+        -44.877632
+      ]
+    },
+    {
+      "id": "nav_15",
+      "position": [
+        -34.853603,
+        5.0318,
+        -46.651958
+      ]
+    },
+    {
+      "id": "nav_16",
+      "position": [
+        -22.121,
+        3.965053,
+        -51.893002
+      ]
+    },
+    {
+      "id": "nav_17",
+      "position": [
+        -11.611,
+        4.194611,
+        -58.474998
+      ]
+    },
+    {
+      "id": "nav_18",
+      "position": [
+        -32.244999,
+        4.199948,
+        -68.021004
+      ]
+    },
+    {
+      "id": "nav_19",
+      "position": [
+        12.969944,
+        -1.0607,
+        -87.197189
+      ]
+    },
+    {
+      "id": "nav_20",
+      "position": [
+        11.908,
+        -1.0608,
+        -60.201
+      ]
+    },
+    {
+      "id": "nav_21",
+      "position": [
+        25.142,
+        -1.0608,
+        -55.688
+      ]
+    },
+    {
+      "id": "nav_22",
+      "position": [
+        43.966,
+        -0.791,
+        -46.416
+      ]
+    },
+    {
+      "id": "nav_23",
+      "position": [
+        44.105999,
+        -1.075857,
+        -33.444
+      ]
+    },
+    {
+      "id": "nav_24",
+      "position": [
+        18.254999,
+        4.276653,
+        35.175999
+      ]
+    },
+    {
+      "id": "nav_25",
+      "position": [
+        -24.295782,
+        4.3525,
+        -32.092201
+      ]
+    },
+    {
+      "id": "nav_26",
+      "position": [
+        -4.191,
+        4.233397,
+        53.868
+      ]
+    },
+    {
+      "id": "nav_27",
+      "position": [
+        35.558998,
+        -0.9781,
+        55.695999
+      ]
+    },
+    {
+      "id": "nav_28",
+      "position": [
+        24.466999,
+        -1.060791,
+        -71.707001
+      ]
+    },
+    {
+      "id": "nav_29",
+      "position": [
+        16.85,
+        4.196251,
+        27.370001
+      ]
+    },
+    {
+      "id": "nav_30",
+      "position": [
+        16.659,
+        4.1103,
+        50.042999
+      ]
+    },
+    {
+      "id": "nav_31",
+      "position": [
+        44.993999,
+        -1.0608,
+        27.693001
+      ]
+    },
+    {
+      "id": "nav_32",
+      "position": [
+        9.591,
+        -1.0608,
+        -69.253998
+      ]
+    },
+    {
+      "id": "nav_33",
+      "position": [
+        19.745001,
+        -1.0607,
+        -90.579002
+      ]
+    },
+    {
+      "id": "nav_34",
+      "position": [
+        32.536999,
+        -1.0607,
+        -90.705002
+      ]
+    },
+    {
+      "id": "nav_35",
+      "position": [
+        -4.498,
+        5.1099,
+        38.755001
+      ]
+    },
+    {
+      "id": "nav_36",
+      "position": [
+        -14.44,
+        4.053944,
+        77.121002
+      ]
+    },
+    {
+      "id": "nav_37",
+      "position": [
+        3.6313,
+        4.176895,
+        26.190052
+      ]
+    },
+    {
+      "id": "nav_38",
+      "position": [
+        4.006597,
+        -0.478767,
+        13.59479
+      ]
+    },
+    {
+      "id": "nav_39",
+      "position": [
+        -37.491386,
+        5.030657,
+        -49.583332
+      ]
+    },
+    {
+      "id": "nav_40",
+      "position": [
+        -26.068176,
+        3.884832,
+        74.644333
+      ]
+    },
+    {
+      "id": "nav_41",
+      "position": [
+        9.437,
+        4.1103,
+        50.359001
+      ]
+    },
+    {
+      "id": "nav_42",
+      "position": [
+        -49.318001,
+        4.1104,
+        -58.896
+      ]
+    },
+    {
+      "id": "nav_43",
+      "position": [
+        -47.660999,
+        3.971037,
+        -22.438
+      ]
+    },
+    {
+      "id": "nav_44",
+      "position": [
+        43.625,
+        -1.0608,
+        62.486
+      ]
+    },
+    {
+      "id": "nav_45",
+      "position": [
+        -42.879002,
+        4.1103,
+        78.136002
+      ]
+    },
+    {
+      "id": "nav_46",
+      "position": [
+        -31.393,
+        4.028665,
+        78.184998
+      ]
+    },
+    {
+      "id": "nav_47",
+      "position": [
+        -24.249144,
+        3.970629,
+        -60.642895
+      ]
+    },
+    {
+      "id": "nav_48",
+      "position": [
+        -19.356396,
+        4.126556,
+        -45.66782
+      ]
+    },
+    {
+      "id": "nav_49",
+      "position": [
+        -17.128227,
+        4.352499,
+        -32.072857
+      ]
+    },
+    {
+      "id": "nav_50",
+      "position": [
+        -16.768499,
+        4.3525,
+        -22.492382
+      ]
+    },
+    {
+      "id": "nav_51",
+      "position": [
+        -20.078802,
+        4.3525,
+        5.36001
+      ]
+    },
+    {
+      "id": "nav_52",
+      "position": [
+        -16.315004,
+        4.352499,
+        20.595182
+      ]
+    },
+    {
+      "id": "nav_53",
+      "position": [
+        -17.729,
+        4.048328,
+        29.03558
+      ]
+    },
+    {
+      "id": "nav_54",
+      "position": [
+        -23.826616,
+        3.946814,
+        36.546848
+      ]
+    },
+    {
+      "id": "nav_55",
+      "position": [
+        -20,
+        3.45,
+        60
+      ]
+    },
+    {
+      "id": "nav_56",
+      "position": [
+        -26.575094,
+        4.148653,
+        -56.465267
+      ]
+    },
+    {
+      "id": "nav_57",
+      "position": [
+        -29.090479,
+        4.140153,
+        -43.891159
+      ]
+    },
+    {
+      "id": "nav_58",
+      "position": [
+        -25.007448,
+        4.352499,
+        -21.695992
+      ]
+    },
+    {
+      "id": "nav_59",
+      "position": [
+        -22.24058,
+        4.3525,
+        -12.044616
+      ]
+    },
+    {
+      "id": "nav_60",
+      "position": [
+        -24.663116,
+        4.352499,
+        4.725696
+      ]
+    },
+    {
+      "id": "nav_61",
+      "position": [
+        -23.889046,
+        4.3525,
+        19.579756
+      ]
+    },
+    {
+      "id": "nav_62",
+      "position": [
+        -23.550934,
+        3.833751,
+        31.267879
+      ]
+    },
+    {
+      "id": "nav_63",
+      "position": [
+        -24.089588,
+        4.160527,
+        50.834534
+      ]
+    },
+    {
+      "id": "nav_64",
+      "position": [
+        -27.664095,
+        4.042428,
+        62.564068
+      ]
+    },
+    {
+      "id": "nav_65",
+      "position": [
+        -16.599167,
+        0.313472,
+        -19.749851
+      ]
+    },
+    {
+      "id": "nav_66",
+      "position": [
+        -16.890299,
+        0.310206,
+        -14.421825
+      ]
+    },
+    {
+      "id": "nav_67",
+      "position": [
+        -16.74493,
+        0.305223,
+        -6.2922
+      ]
+    },
+    {
+      "id": "nav_68",
+      "position": [
+        -16.770039,
+        0.298958,
+        3.92725
+      ]
+    },
+    {
+      "id": "nav_69",
+      "position": [
+        -16.7241,
+        -0.935547,
+        10.459627
+      ]
+    },
+    {
+      "id": "nav_70",
+      "position": [
+        -18.066551,
+        -1.185721,
+        12.593683
+      ]
+    },
+    {
+      "id": "nav_71",
+      "position": [
+        -12.255983,
+        -1.333685,
+        -28.735367
+      ]
+    },
+    {
+      "id": "nav_72",
+      "position": [
+        0.609792,
+        -0.4197,
+        -59.04377
+      ]
+    },
+    {
+      "id": "nav_73",
+      "position": [
+        8.317763,
+        -1.0607,
+        -77.659439
+      ]
+    },
+    {
+      "id": "nav_74",
+      "position": [
+        -11.877262,
+        4.056464,
+        29.707842
+      ]
+    },
+    {
+      "id": "nav_75",
+      "position": [
+        15.985261,
+        4.063054,
+        39.291721
+      ]
+    },
+    {
+      "id": "nav_76",
+      "position": [
+        33,
+        -0.8,
+        50
+      ]
+    },
+    {
+      "id": "nav_77",
+      "position": [
+        33,
+        -0.8,
+        50
+      ]
+    },
+    {
+      "id": "nav_78",
+      "position": [
+        27.702583,
+        -1.0608,
+        54.551285
+      ]
+    },
+    {
+      "id": "nav_79",
+      "position": [
+        21.001261,
+        1.663546,
+        56.288334
+      ]
+    },
+    {
+      "id": "nav_80",
+      "position": [
+        12.245421,
+        4.110301,
+        57.470596
+      ]
+    },
+    {
+      "id": "nav_81",
+      "position": [
+        11.843617,
+        4.1103,
+        39.831097
+      ]
+    },
+    {
+      "id": "nav_82",
+      "position": [
+        0.511683,
+        4.1103,
+        46.707546
+      ]
+    },
+    {
+      "id": "nav_83",
+      "position": [
+        -19.922031,
+        3.971848,
+        50.301624
+      ]
+    },
+    {
+      "id": "nav_84",
+      "position": [
+        -20,
+        3.45,
+        50
+      ]
+    },
+    {
+      "id": "nav_85",
+      "position": [
+        -27.058786,
+        4.058454,
+        56.208233
+      ]
+    },
+    {
+      "id": "custom_1793899141_0",
+      "position": [
+        -16.646252,
+        -1.078571,
+        -27.212635
+      ]
+    },
+    {
+      "id": "custom_1793899195_0",
+      "position": [
+        26.875626,
+        -0.973037,
+        17.187927
+      ]
+    },
+    {
+      "id": "custom_1793899274_0",
+      "position": [
+        -41.961231,
+        5.026218,
+        -45.89904
+      ]
+    },
+    {
+      "id": "custom_1793899277_0",
+      "position": [
+        -45.837784,
+        4.1104,
+        -50.526901
+      ]
+    },
+    {
+      "id": "custom_1793899281_0",
+      "position": [
+        -44.054703,
+        4.991774,
+        -48.377075
+      ]
+    },
+    {
+      "id": "custom_1793899283_0",
+      "position": [
+        -37.761902,
+        5.032103,
+        -41.762337
+      ]
+    },
+    {
+      "id": "custom_1793899300_0",
+      "position": [
+        -3.399373,
+        1.7363,
+        -59.075268
+      ]
+    },
+    {
+      "id": "custom_1793899301_0",
+      "position": [
+        -5.97754,
+        3.0186,
+        -59.193764
+      ]
+    },
+    {
+      "id": "custom_1793899302_0",
+      "position": [
+        -8.42804,
+        4.1104,
+        -59.316479
+      ]
+    },
+    {
+      "id": "custom_1793899305_0",
+      "position": [
+        7.725639,
+        -1.0608,
+        -60.916008
+      ]
+    },
+    {
+      "id": "custom_1793899314_0",
+      "position": [
+        1.656605,
+        -0.8463,
+        -77.981354
+      ]
+    },
+    {
+      "id": "custom_1793899316_0",
+      "position": [
+        -3.621858,
+        1.736299,
+        -78.253914
+      ]
+    },
+    {
+      "id": "custom_1793899316_1",
+      "position": [
+        -7.595006,
+        3.8648,
+        -78.462402
+      ]
+    },
+    {
+      "id": "custom_1793899319_0",
+      "position": [
+        -19.312559,
+        4.299995,
+        -79.023071
+      ]
+    },
+    {
+      "id": "custom_1793899323_0",
+      "position": [
+        -29.33563,
+        3.958394,
+        -75.906044
+      ]
+    },
+    {
+      "id": "custom_1793899324_0",
+      "position": [
+        -37.292328,
+        4.110398,
+        -75.425743
+      ]
+    },
+    {
+      "id": "custom_1793899328_0",
+      "position": [
+        -41.489697,
+        4.1104,
+        -75.390816
+      ]
+    },
+    {
+      "id": "custom_1793899330_0",
+      "position": [
+        -41.313812,
+        4.1104,
+        -61.967094
+      ]
+    },
+    {
+      "id": "custom_1793899340_0",
+      "position": [
+        37.763268,
+        -0.917801,
+        -86.53952
+      ]
+    },
+    {
+      "id": "custom_1793899342_0",
+      "position": [
+        37.698326,
+        -1.0525,
+        -60.749176
+      ]
+    },
+    {
+      "id": "custom_1793899344_0",
+      "position": [
+        38.380459,
+        -0.917799,
+        -76.558456
+      ]
+    },
+    {
+      "id": "custom_1793899349_0",
+      "position": [
+        37.742138,
+        -1.055126,
+        -41.11047
+      ]
+    },
+    {
+      "id": "custom_1793899356_0",
+      "position": [
+        46.907593,
+        -0.792363,
+        -50.435314
+      ]
+    },
+    {
+      "id": "custom_1793899359_0",
+      "position": [
+        46.854397,
+        -0.9812,
+        -61.811977
+      ]
+    },
+    {
+      "id": "custom_1793899362_0",
+      "position": [
+        38.732483,
+        -1.0525,
+        -61.536091
+      ]
+    },
+    {
+      "id": "custom_1793899367_0",
+      "position": [
+        32.09951,
+        -1.056338,
+        -40.515999
+      ]
+    },
+    {
+      "id": "custom_1793899370_0",
+      "position": [
+        30.764164,
+        -1.412816,
+        -32.919624
+      ]
+    },
+    {
+      "id": "custom_1793899371_0",
+      "position": [
+        20.281057,
+        -3.602232,
+        -33.284985
+      ]
+    },
+    {
+      "id": "custom_1793899373_0",
+      "position": [
+        24.862867,
+        -1.780367,
+        -33.211987
+      ]
+    },
+    {
+      "id": "custom_1793899375_0",
+      "position": [
+        27.727245,
+        -1.124494,
+        -33.224312
+      ]
+    },
+    {
+      "id": "custom_1793899377_0",
+      "position": [
+        10.114389,
+        -4.471213,
+        -35.014977
+      ]
+    },
+    {
+      "id": "custom_1793899380_0",
+      "position": [
+        0.370455,
+        -5.143054,
+        -32.638699
+      ]
+    },
+    {
+      "id": "custom_1793899380_1",
+      "position": [
+        -8.935741,
+        -2.149135,
+        -28.945589
+      ]
+    },
+    {
+      "id": "custom_1793899381_0",
+      "position": [
+        -18.142878,
+        -1.273884,
+        -30.246593
+      ]
+    },
+    {
+      "id": "custom_1793899387_0",
+      "position": [
+        -25.432411,
+        -1.482394,
+        -30.778183
+      ]
+    },
+    {
+      "id": "custom_1793899387_1",
+      "position": [
+        -34.246933,
+        -0.831828,
+        -28.217239
+      ]
+    },
+    {
+      "id": "custom_1793899389_0",
+      "position": [
+        -39.291485,
+        0.376983,
+        -27.329483
+      ]
+    },
+    {
+      "id": "custom_1793899390_0",
+      "position": [
+        -44.417351,
+        3.082911,
+        -26.183855
+      ]
+    },
+    {
+      "id": "custom_1793899399_0",
+      "position": [
+        -44.824841,
+        5.031815,
+        -49.570732
+      ]
+    },
+    {
+      "id": "custom_1793899410_0",
+      "position": [
+        -27.103985,
+        3.822987,
+        34.813881
+      ]
+    },
+    {
+      "id": "custom_1793899411_0",
+      "position": [
+        -29.017572,
+        3.980273,
+        41.072571
+      ]
+    },
+    {
+      "id": "custom_1793899416_0",
+      "position": [
+        -30.874271,
+        4.075028,
+        64.069366
+      ]
+    },
+    {
+      "id": "custom_1793899417_0",
+      "position": [
+        -41.476513,
+        4.110297,
+        59.90675
+      ]
+    },
+    {
+      "id": "custom_1793899418_0",
+      "position": [
+        -46.998386,
+        4.110301,
+        56.540009
+      ]
+    },
+    {
+      "id": "custom_1793899418_1",
+      "position": [
+        -46.176548,
+        4.110301,
+        43.584915
+      ]
+    },
+    {
+      "id": "custom_1793899421_0",
+      "position": [
+        -44.169395,
+        1.399582,
+        27.029339
+      ]
+    },
+    {
+      "id": "custom_1793899422_0",
+      "position": [
+        -44.749245,
+        3.438076,
+        34.557091
+      ]
+    },
+    {
+      "id": "custom_1793899423_0",
+      "position": [
+        -38.030487,
+        -0.699745,
+        19.662758
+      ]
+    },
+    {
+      "id": "custom_1793899427_0",
+      "position": [
+        -44.618774,
+        4.755929,
+        48.131012
+      ]
+    },
+    {
+      "id": "custom_1793899432_0",
+      "position": [
+        -41.903286,
+        5.0533,
+        50.1675
+      ]
+    },
+    {
+      "id": "custom_1793899436_0",
+      "position": [
+        -41.71336,
+        5.0533,
+        54.113132
+      ]
+    },
+    {
+      "id": "custom_1793899439_0",
+      "position": [
+        -39.359261,
+        5.0533,
+        51.585045
+      ]
+    },
+    {
+      "id": "custom_1793899441_0",
+      "position": [
+        -41.531338,
+        5.0533,
+        51.738457
+      ]
+    },
+    {
+      "id": "custom_1793899446_0",
+      "position": [
+        -35.123714,
+        5.053299,
+        51.178844
+      ]
+    },
+    {
+      "id": "custom_1793899448_0",
+      "position": [
+        -35.657143,
+        5.0533,
+        56.206303
+      ]
+    },
+    {
+      "id": "custom_1793899451_0",
+      "position": [
+        -36.010727,
+        4.1103,
+        59.695724
+      ]
+    },
+    {
+      "id": "custom_1793899451_1",
+      "position": [
+        -36.652149,
+        4.36122,
+        59.0868
+      ]
+    },
+    {
+      "id": "custom_1793899454_0",
+      "position": [
+        -36.279175,
+        5.053495,
+        57.671738
+      ]
+    },
+    {
+      "id": "custom_1793899468_0",
+      "position": [
+        0.15664,
+        4.110301,
+        56.814449
+      ]
+    },
+    {
+      "id": "custom_1793899474_0",
+      "position": [
+        19.639456,
+        2.837874,
+        39.439163
+      ]
+    },
+    {
+      "id": "custom_1793899475_0",
+      "position": [
+        23.571686,
+        0.977698,
+        39.072906
+      ]
+    },
+    {
+      "id": "custom_1793899475_1",
+      "position": [
+        26.71637,
+        -0.801002,
+        39.759151
+      ]
+    },
+    {
+      "id": "custom_1793899476_0",
+      "position": [
+        30.451717,
+        -1.0608,
+        39.957512
+      ]
+    },
+    {
+      "id": "custom_1793899477_0",
+      "position": [
+        20.732298,
+        -0.841245,
+        14.92909
+      ]
+    },
+    {
+      "id": "custom_1793899479_0",
+      "position": [
+        12.52,
+        -0.340089,
+        13.704455
+      ]
+    },
+    {
+      "id": "custom_1793899484_0",
+      "position": [
+        -16.810625,
+        -0.132764,
+        7.322799
+      ]
+    },
+    {
+      "id": "custom_1793899485_0",
+      "position": [
+        -16.291985,
+        0.298021,
+        5.457412
+      ]
+    },
+    {
+      "id": "custom_1793899492_0",
+      "position": [
+        35.558277,
+        -2.551261,
+        8.505527
+      ]
+    },
+    {
+      "id": "custom_1793899493_0",
+      "position": [
+        34.976547,
+        -1.576903,
+        11.936374
+      ]
+    },
+    {
+      "id": "custom_1793899494_0",
+      "position": [
+        34.612701,
+        -1.026032,
+        14.311545
+      ]
+    },
+    {
+      "id": "custom_1793899495_0",
+      "position": [
+        35.31308,
+        -1.048703,
+        12.881386
+      ]
+    },
+    {
+      "id": "custom_1793899497_0",
+      "position": [
+        35.293186,
+        -4.724618,
+        3.217339
+      ]
+    },
+    {
+      "id": "custom_1793899499_0",
+      "position": [
+        35.114979,
+        -3.520394,
+        5.067605
+      ]
+    },
+    {
+      "id": "custom_1793899499_1",
+      "position": [
+        35.069756,
+        -2.484969,
+        6.734274
+      ]
+    },
+    {
+      "id": "custom_1793899500_0",
+      "position": [
+        35.5704,
+        -5.891632,
+        -1.860928
+      ]
+    },
+    {
+      "id": "custom_1793899501_0",
+      "position": [
+        34.879715,
+        -5.943861,
+        -6.508858
+      ]
+    },
+    {
+      "id": "custom_1793899501_1",
+      "position": [
+        34.177902,
+        -5.592305,
+        -13.845087
+      ]
+    },
+    {
+      "id": "custom_1793899504_0",
+      "position": [
+        34.922375,
+        -4.940118,
+        -18.690092
+      ]
+    },
+    {
+      "id": "custom_1793899504_1",
+      "position": [
+        36.157124,
+        -3.818619,
+        -25.02969
+      ]
+    },
+    {
+      "id": "custom_1793899505_0",
+      "position": [
+        36.809509,
+        -1.335505,
+        -30.18383
+      ]
+    },
+    {
+      "id": "custom_1793899507_0",
+      "position": [
+        37.638931,
+        -1.072363,
+        -39.926064
+      ]
+    },
+    {
+      "id": "custom_1793899508_0",
+      "position": [
+        37.381798,
+        -0.605779,
+        -33.1744
+      ]
+    },
+    {
+      "id": "custom_1793912022_0",
+      "position": [
+        5.512287,
+        4.110301,
+        58.472019
+      ]
+    },
+    {
+      "id": "custom_1793912023_0",
+      "position": [
+        5.599277,
+        5.109997,
+        60.852528
+      ]
+    },
+    {
+      "id": "custom_1793912030_0",
+      "position": [
+        4.583603,
+        5.1099,
+        65.482697
+      ]
+    },
+    {
+      "id": "custom_1793912032_0",
+      "position": [
+        -0.001076,
+        5.1099,
+        64.503616
+      ]
+    }
+  ],
+  "objectives": {
+    "demolition": {
+      "B": [
+        12.565964,
+        3.45,
+        32.41608
+      ],
+      "A": [
+        -21.652203,
+        3.45,
+        -4.264985
+      ]
+    },
+    "hold_the_line": {
+      "Line": [
+        -21.904816,
+        3.45,
+        -4.961386
+      ]
+    },
+    "battlelines": {
+      "A": [
+        -48.433102,
+        3.450004,
+        -55.179062
+      ],
+      "B": [
+        -21.214157,
+        3.450008,
+        -4.743042
+      ],
+      "C": [
+        10.119107,
+        3.45,
+        37.732426
+      ]
+    },
+    "domination": {
+      "C": [
+        10.180777,
+        3.45,
+        36.817692
+      ],
+      "B": [
+        -21.682764,
+        3.449998,
+        -4.604445
+      ],
+      "A": [
+        -35.837414,
+        3.45,
+        -58.533653
+      ]
+    },
+    "infiltration": {
+      "Allies": [
+        10.932915,
+        -1.960798,
+        -69.301346
+      ],
+      "Axis": [
+        -6.864996,
+        3.450002,
+        66.246513
+      ]
+    }
+  },
+  "spawns": [
+    {
+      "id": "spawn_001",
+      "source_id": "Player01",
+      "position": [
+        24.467,
+        -1.396,
+        -71.707
+      ],
+      "yaw": -139.3,
+      "team": "allies",
+      "enabled": true,
+      "team_source": "legacy inferred"
+    },
+    {
+      "id": "spawn_002",
+      "source_id": "Player02",
+      "position": [
+        16.85,
+        3.607,
+        27.37
+      ],
+      "yaw": -136.2,
+      "team": "axis",
+      "enabled": true,
+      "team_source": "legacy inferred"
+    },
+    {
+      "id": "spawn_003",
+      "source_id": "Player03",
+      "position": [
+        16.659,
+        3.736,
+        50.043
+      ],
+      "yaw": -35.6,
+      "team": "axis",
+      "enabled": true,
+      "team_source": "legacy inferred"
+    },
+    {
+      "id": "spawn_004",
+      "source_id": "Player04",
+      "position": [
+        44.994,
+        -1.376,
+        27.693
+      ],
+      "yaw": -79.7,
+      "team": "axis",
+      "enabled": true,
+      "team_source": "legacy inferred"
+    },
+    {
+      "id": "spawn_005",
+      "source_id": "Player05",
+      "position": [
+        9.591,
+        -1.358,
+        -69.254
+      ],
+      "yaw": 93.9,
+      "team": "allies",
+      "enabled": true,
+      "team_source": "legacy inferred"
+    },
+    {
+      "id": "spawn_006",
+      "source_id": "Player06",
+      "position": [
+        -10.413,
+        3.662,
+        -84.239
+      ],
+      "yaw": -144.1,
+      "team": "allies",
+      "enabled": false,
+      "team_source": "legacy inferred"
+    },
+    {
+      "id": "spawn_007",
+      "source_id": "Player07",
+      "position": [
+        -41.66,
+        3.193,
+        -75.878
+      ],
+      "yaw": 141.9,
+      "team": "allies",
+      "enabled": true,
+      "team_source": "legacy inferred"
+    },
+    {
+      "id": "spawn_008",
+      "source_id": "Player08",
+      "position": [
+        19.745,
+        -1.483,
+        -90.579
+      ],
+      "yaw": -125.4,
+      "team": "allies",
+      "enabled": true,
+      "team_source": "legacy inferred"
+    },
+    {
+      "id": "spawn_009",
+      "source_id": "Player09",
+      "position": [
+        32.537,
+        -1.073,
+        -90.705
+      ],
+      "yaw": 147.2,
+      "team": "allies",
+      "enabled": true,
+      "team_source": "legacy inferred"
+    },
+    {
+      "id": "spawn_010",
+      "source_id": "Player10",
+      "position": [
+        -4.498,
+        4.305,
+        38.755
+      ],
+      "yaw": -12.4,
+      "team": "axis",
+      "enabled": true,
+      "team_source": "legacy inferred"
+    },
+    {
+      "id": "spawn_011",
+      "source_id": "Player11",
+      "position": [
+        -46.469,
+        3.306,
+        59.136
+      ],
+      "yaw": 33.7,
+      "team": "axis",
+      "enabled": true,
+      "team_source": "legacy inferred"
+    },
+    {
+      "id": "spawn_012",
+      "source_id": "Player12",
+      "position": [
+        46.666,
+        -1.392,
+        -44.982
+      ],
+      "yaw": -85.8,
+      "team": "allies",
+      "enabled": true,
+      "team_source": "legacy inferred"
+    },
+    {
+      "id": "spawn_013",
+      "source_id": "Player13",
+      "position": [
+        -14.44,
+        4.412,
+        77.121
+      ],
+      "yaw": -24.4,
+      "team": "axis",
+      "enabled": true,
+      "team_source": "legacy inferred"
+    },
+    {
+      "id": "spawn_014",
+      "source_id": "Player14",
+      "position": [
+        4.271,
+        4.451,
+        67.598
+      ],
+      "yaw": -0.2,
+      "team": "axis",
+      "enabled": true,
+      "team_source": "legacy inferred"
+    },
+    {
+      "id": "spawn_015",
+      "source_id": "Player15",
+      "position": [
+        -1.445,
+        4.21,
+        27.004
+      ],
+      "yaw": 83.3,
+      "team": "axis",
+      "enabled": true,
+      "team_source": "legacy inferred"
+    },
+    {
+      "id": "spawn_016",
+      "source_id": "Player16",
+      "position": [
+        5.092,
+        -0.866,
+        13.032
+      ],
+      "yaw": 103.7,
+      "team": "axis",
+      "enabled": true,
+      "team_source": "legacy inferred"
+    },
+    {
+      "id": "spawn_017",
+      "source_id": "Player17",
+      "position": [
+        -37.022465,
+        5.0818,
+        -45.719845
+      ],
+      "yaw": 310.8,
+      "team": "allies",
+      "enabled": true,
+      "team_source": "legacy inferred"
+    },
+    {
+      "id": "spawn_018",
+      "source_id": "Player18",
+      "position": [
+        -26.388,
+        4.247,
+        76.55
+      ],
+      "yaw": 19.8,
+      "team": "axis",
+      "enabled": true,
+      "team_source": "legacy inferred"
+    },
+    {
+      "id": "spawn_019",
+      "source_id": "Player19",
+      "position": [
+        9.437,
+        3.876,
+        50.359
+      ],
+      "yaw": 25.7,
+      "team": "axis",
+      "enabled": true,
+      "team_source": "legacy inferred"
+    },
+    {
+      "id": "spawn_020",
+      "source_id": "Player20",
+      "position": [
+        -16.912,
+        -0.887,
+        12.882
+      ],
+      "yaw": -7,
+      "team": "axis",
+      "enabled": true,
+      "team_source": "legacy inferred"
+    },
+    {
+      "id": "spawn_021",
+      "source_id": "Player21",
+      "position": [
+        -3.051,
+        -0.757,
+        12.633
+      ],
+      "yaw": -122.2,
+      "team": "axis",
+      "enabled": false,
+      "team_source": "legacy inferred"
+    },
+    {
+      "id": "spawn_022",
+      "source_id": "Player22",
+      "position": [
+        -49.318,
+        3.87,
+        -58.896
+      ],
+      "yaw": 141.1,
+      "team": "allies",
+      "enabled": true,
+      "team_source": "legacy inferred"
+    },
+    {
+      "id": "spawn_023",
+      "source_id": "Player23",
+      "position": [
+        -47.661,
+        3.47,
+        -22.438
+      ],
+      "yaw": 155.2,
+      "team": "allies",
+      "enabled": true,
+      "team_source": "legacy inferred"
+    },
+    {
+      "id": "spawn_024",
+      "source_id": "Player24",
+      "position": [
+        43.625,
+        -0.097,
+        62.486
+      ],
+      "yaw": -0.4,
+      "team": "axis",
+      "enabled": true,
+      "team_source": "legacy inferred"
+    },
+    {
+      "id": "spawn_025",
+      "source_id": "Player25",
+      "position": [
+        -42.879,
+        3.839,
+        78.136
+      ],
+      "yaw": 46.5,
+      "team": "axis",
+      "enabled": true,
+      "team_source": "legacy inferred"
+    },
+    {
+      "id": "spawn_026",
+      "source_id": "Player26",
+      "position": [
+        -31.393,
+        3.746,
+        78.185
+      ],
+      "yaw": -27,
+      "team": "axis",
+      "enabled": true,
+      "team_source": "legacy inferred"
+    },
+    {
+      "id": "spawn_027",
+      "source_id": "Player27",
+      "position": [
+        27.92,
+        -0.664,
+        -39.599
+      ],
+      "yaw": 133.8,
+      "team": "allies",
+      "enabled": true,
+      "team_source": "legacy inferred"
+    }
+  ],
+  "pickups": [
+    {
+      "id": "WeaponPowerup01",
+      "source_id": "WeaponPowerup01",
+      "position": [
+        -37.600498,
+        3.3954,
+        66.7528
+      ],
+      "type": "grenade",
+      "amount": 2,
+      "respawn": 15,
+      "enabled": true,
+      "definition": "Z:\\MOHPSP\\data\\shared\\definitions\\Powerups\\NAF_PlayerFrag3GPouch.xdd"
+    },
+    {
+      "id": "WeaponPowerup02",
+      "source_id": "WeaponPowerup02",
+      "position": [
+        -39.277203,
+        8.792901,
+        56.261753
+      ],
+      "type": "health",
+      "amount": 50,
+      "respawn": 15,
+      "enabled": true,
+      "definition": "Z:\\MOHPSP\\data\\shared\\definitions\\Powerups\\HealthPack.xdd"
+    },
+    {
+      "id": "WeaponPowerup03",
+      "source_id": "WeaponPowerup03",
+      "position": [
+        13.1682,
+        3.50128,
+        30.3599
+      ],
+      "type": "ammo",
+      "amount": 0,
+      "respawn": 15,
+      "enabled": true,
+      "definition": "Z:\\MOHPSP\\data\\shared\\definitions\\Powerups\\Ammo\\45AutoAmmo.xdd"
+    },
+    {
+      "id": "WeaponPowerup04",
+      "source_id": "WeaponPowerup04",
+      "position": [
+        40.872299,
+        -1.70003,
+        46.528599
+      ],
+      "type": "ammo",
+      "amount": 0,
+      "respawn": 15,
+      "enabled": true,
+      "definition": "Z:\\MOHPSP\\data\\shared\\definitions\\Powerups\\Ammo\\45AutoAmmo.xdd"
+    },
+    {
+      "id": "WeaponPowerup05",
+      "source_id": "WeaponPowerup05",
+      "position": [
+        -16.575199,
+        -0.549963,
+        -4.55719
+      ],
+      "type": "health",
+      "amount": 50,
+      "respawn": 15,
+      "enabled": true,
+      "definition": "Z:\\MOHPSP\\data\\shared\\definitions\\Powerups\\HealthPack.xdd"
+    },
+    {
+      "id": "WeaponPowerup06",
+      "source_id": "WeaponPowerup06",
+      "position": [
+        -21.774799,
+        3.52799,
+        -5.93038
+      ],
+      "type": "health",
+      "amount": 50,
+      "respawn": 10,
+      "enabled": true,
+      "definition": "Z:\\MOHPSP\\data\\shared\\definitions\\Powerups\\HealthPack.xdd"
+    },
+    {
+      "id": "WeaponPowerup07",
+      "source_id": "WeaponPowerup07",
+      "position": [
+        -36.051819,
+        4.1618,
+        -46.898067
+      ],
+      "type": "ammo",
+      "amount": 0,
+      "respawn": 15,
+      "enabled": true,
+      "definition": "Z:\\MOHPSP\\data\\shared\\definitions\\Powerups\\Ammo\\45AutoAmmo.xdd"
+    },
+    {
+      "id": "WeaponPowerup08",
+      "source_id": "WeaponPowerup08",
+      "position": [
+        18.020039,
+        -1.9308,
+        -57.045227
+      ],
+      "type": "ammo",
+      "amount": 0,
+      "respawn": 15,
+      "enabled": true,
+      "definition": "Z:\\MOHPSP\\data\\shared\\definitions\\Powerups\\Ammo\\45AutoAmmo.xdd"
+    },
+    {
+      "id": "WeaponPowerup09",
+      "source_id": "WeaponPowerup09",
+      "position": [
+        45.613499,
+        -1.62966,
+        -47.544601
+      ],
+      "type": "grenade",
+      "amount": 2,
+      "respawn": 15,
+      "enabled": true,
+      "definition": "Z:\\MOHPSP\\data\\shared\\definitions\\Powerups\\NAF_PlayerFrag3GPouch.xdd"
+    },
+    {
+      "id": "custom_pickup_1793924296_66373854",
+      "source_id": "custom",
+      "position": [
+        -37.811539,
+        8.767812,
+        -43.37738
+      ],
+      "type": "health",
+      "amount": 50,
+      "respawn": 15,
+      "enabled": true
+    }
+  ]
+}

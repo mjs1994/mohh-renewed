@@ -1,0 +1,279 @@
+{
+  "scope": "MOHH1 omitted geometry groups; visually reviewed vegetation textures only, not arbitrary height classifications",
+  "maps": {
+    "2_181": {
+      "tags": [
+        "MHT7",
+        "ionO",
+        "zlcG",
+        "~n6I"
+      ],
+      "review_sheet": "logs/foliage_review_2_181.png",
+      "review_indices": [
+        1,
+        7,
+        10,
+        12
+      ]
+    },
+    "2_182": {
+      "tags": [
+        "FBLQ"
+      ],
+      "review_sheet": "logs/foliage_review_2_182.png",
+      "review_indices": [
+        2
+      ]
+    },
+    "2_183": {
+      "tags": [
+        "8llL",
+        "LThu",
+        "NpFy",
+        "RUwa",
+        "X0hL",
+        "ZPn2",
+        "ZYrr",
+        "dqVE",
+        "vbzH"
+      ],
+      "review_sheet": "logs/foliage_review_2_183.png",
+      "review_indices": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        15
+      ]
+    },
+    "2_184": {
+      "tags": [
+        "8llL",
+        "LThu",
+        "NpFy",
+        "RUwa",
+        "X0hL",
+        "ZPn2",
+        "ZYrr",
+        "dqVE",
+        "vbzH"
+      ],
+      "review_sheet": "logs/foliage_review_2_184.png",
+      "review_indices": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        14
+      ]
+    },
+    "2_185": {
+      "tags": [],
+      "review_sheet": "logs/foliage_review_2_185.png",
+      "review_indices": []
+    },
+    "2_281": {
+      "tags": [
+        "5T45",
+        "CWo~",
+        "Enek",
+        "N27U",
+        "NpFy",
+        "mMrd",
+        "oKGU"
+      ],
+      "review_sheet": "logs/foliage_review_2_281.png",
+      "review_indices": [
+        0,
+        1,
+        3,
+        5,
+        6,
+        10,
+        11
+      ]
+    },
+    "2_282": {
+      "tags": [
+        "2DXC",
+        "COhY"
+      ],
+      "review_sheet": "logs/foliage_review_2_282.png",
+      "review_indices": [
+        0,
+        2
+      ]
+    },
+    "2_283": {
+      "tags": [
+        "3xb1",
+        "745A",
+        "RUwa",
+        "jG31",
+        "oey1"
+      ],
+      "review_sheet": "logs/foliage_review_2_283.png",
+      "review_indices": [
+        1,
+        3,
+        7,
+        11,
+        16
+      ]
+    },
+    "2_285": {
+      "tags": [
+        "5LFZ",
+        "745A",
+        "Bk~w",
+        "KBR7",
+        "MD9h",
+        "Rbsv",
+        "geaP",
+        "kBXr",
+        "oey1"
+      ],
+      "review": "User accepted foliage and identified perimeter correction; source geometry retained"
+    },
+    "2_286": {
+      "tags": [
+        "1VeN",
+        "4cyN",
+        "745A",
+        "HtkV",
+        "KBR7",
+        "KEdX",
+        "MD9h",
+        "N27U",
+        "OlDd",
+        "QTTT",
+        "_5Cd",
+        "iznS",
+        "kBXr",
+        "mMrd",
+        "oey1"
+      ],
+      "review_sheet": "logs/foliage_review_2_286.png",
+      "review_indices": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        16,
+        18,
+        19,
+        21,
+        22
+      ]
+    },
+    "2_381": {
+      "tags": [
+        "1etW",
+        "Flxi",
+        "GLR0",
+        "Y~Y~",
+        "dqVE",
+        "mWBh",
+        "xBhy"
+      ],
+      "review_sheet": "logs/foliage_review_2_381.png",
+      "review_indices": [
+        0,
+        2,
+        3,
+        5,
+        6,
+        9,
+        12
+      ]
+    },
+    "2_382": {
+      "tags": [
+        "1etW",
+        "4sPF",
+        "YS3e",
+        "Y~Y~",
+        "dqVE",
+        "xBhy"
+      ],
+      "review_sheet": "logs/foliage_review_2_382.png",
+      "review_indices": [
+        0,
+        1,
+        7,
+        9,
+        11,
+        16
+      ]
+    },
+    "2_383": {
+      "tags": [
+        "1etW",
+        "Flxi",
+        "GLR0",
+        "Y~Y~",
+        "dqVE",
+        "mWBh",
+        "xBhy"
+      ],
+      "review_sheet": "logs/foliage_review_2_383.png",
+      "review_indices": [
+        0,
+        4,
+        5,
+        8,
+        9,
+        12,
+        14
+      ]
+    },
+    "2_384": {
+      "tags": [
+        "Dm0k",
+        "Flxi",
+        "YoJS",
+        "dsLa",
+        "mWBh",
+        "opZt",
+        "xBhy"
+      ],
+      "review_sheet": "logs/foliage_review_2_384.png",
+      "review_indices": [
+        5,
+        6,
+        8,
+        9,
+        11,
+        14,
+        17
+      ]
+    },
+    "2_386": {
+      "tags": [
+        "Flxi",
+        "aoBz",
+        "xBhy"
+      ],
+      "review_sheet": "logs/foliage_review_2_386.png",
+      "review_indices": [
+        5,
+        8,
+        16
+      ]
+    }
+  }
+}
