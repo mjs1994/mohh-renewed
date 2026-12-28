@@ -7,6 +7,11 @@ This contains **no files of the original games**. To play, you need your own cop
 
 The installer checks both discs, then makes the game from them on your computer. With only one of them it does not build, because the maps, weapons and menus of the two games are used together.
 
+| | |
+|---|---|
+| ![The campaign menu](screenshots/1.png) | ![Skirmish setup](screenshots/2.png) |
+| ![The server list](screenshots/3.png) | ![A deathmatch scoreboard](screenshots/4.png) |
+
 ## The easy way
 
 Take the download for your computer, unpack it and start it.
