@@ -1,6 +1,6 @@
 # Heroes Renewed
 
-A fan-made engine and installer. It contains **no files of the original games**. To play, you need your own copies of both games as `.iso` files:
+This contains **no files of the original games**. To play, you need your own copies of both games as `.iso` files:
 
 - Medal of Honor: Heroes, US, ULUS-10141
 - Medal of Honor: Heroes 2, US, ULUS-10310
@@ -40,6 +40,11 @@ Without a window:
 (`ios` can be added on a Mac.) A Windows game made on Linux or a Mac works the same but has the engine's icon.
 
 Please do not share the finished game: it contains the original's files. Share this installer instead.
+
+## Credits
+
+- [Godot Engine](https://godotengine.org) 3.5.3, by Juan Linietsky, Ariel Manzur and the Godot contributors.
+- [Homebrodot](https://github.com/Homebrodot/Godot), the port of Godot 3 to PS Vita and Switch that those versions run on.
 
 ## Licence
 
