@@ -19,7 +19,7 @@ func _init():
 	process_priority = -1000
 
 # The Vita has neither the memory nor the buttons for it.
-static func offered(): return not OS.get_name() in ["Vita", "PSVita", "Android", "iOS"] and not "--dedicated-server" in OS.get_cmdline_args()
+static func offered(): return not OS.get_name() in ["Vita", "PSVita"] and not "--dedicated-server" in OS.get_cmdline_args()
 
 # From the main menu: the one game there is makes way for one per person.
 # (Call it deferred: the old game is usually still busy with the button that asked for this.)

@@ -37,7 +37,7 @@ const HELP = {
 	34: "Tests each way of hiding unseen scenery for about 78 seconds in an offline match, then saves the results and restores your setting.",
 	35: "Shows the names of nearby players above their heads, without affecting the radar or the scoreboard.",
 	36: "Limits how many frames are drawn each second, with Unlimited also turning off VSync, which may cause tearing.",
-	39: "Shows names and distances over objectives, which the original display does not have.",
+	39: "Fires for you while an enemy is under the crosshair and reloads an empty gun. Grenades and rockets keep the button.",
 	38: "Draws the world in the PSP's own low resolution for a more authentic look, while menus and the display stay sharp.",
 	37: "Makes the picture look as though it is on a PSP screen or an old CRT television, or leaves it clean when switched off.",
 }

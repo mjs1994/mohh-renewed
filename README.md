@@ -19,8 +19,13 @@ Take the download for your computer, unpack it and start it.
 - **Windows** (64-bit): double-click `HeroesRenewed.exe`. The release zip with the same program also works in [RecompLauncher](https://recomplauncher.com).
 - **Linux** (64-bit PC with a desktop): unpack, double-click `Heroes Renewed Installer` (allow it if asked), or run `./start-installer.sh`.
 - **Mac** (Apple silicon only): unpack, double-click `Heroes Renewed Installer`. macOS refuses the first time: open System Settings, Privacy & Security, and press *Open Anyway*. If Rosetta or sound libraries are missing, the window offers to install them.
+  If macOS says Python 3.13 was prevented from making changes (or the build stops with *Operation not permitted*), allow it from that notification, or in System Settings, Privacy & Security, App Management, and press **Build** again.
 
 The window shows what it will download and how much room it needs before it starts. When it is done, the **Build** button becomes **Play**, which starts the game for your computer and **Show the game files** opens the builds for other devices. **Remove what the launcher added** deletes the downloaded tools and working files; your game stays.
+
+**Android:** a newer build installs over the one you have and your progress stays, as long as it is made on the same computer. The key that signs it is in `HeroesRenewedKeys` (in `%LOCALAPPDATA%` on Windows, `~/Library/Application Support` on a Mac, `~/.local/share` on Linux): keep that folder. A game installed from a 0.1.0 build may have to be uninstalled once, which removes its saves, because 0.1.0 threw its key away.
+
+**Keyboard:** movement and lean go by where the keys are, so an AZERTY keyboard plays on ZQSD with A and E to lean.
 
 ## iPhone and iPad
 

@@ -124,6 +124,19 @@ func prompts(list, y = 0.0, ink = Color.white, x = -1.0):
 				words("moh_8", list[i][0], 455.5 - width, row - 7.0)
 				_glyph(GLYPHS[list[i][1]], 464, row, Color.white)
 		return
+	if touch:
+		var across = -10.0
+		for item in list: across += wide("typewriter_13", item[0]) + 24.0
+		var left = 468.0 - across if x < 0 else x
+		var middle = 258.0 if y == 0.0 else y
+		for item in list:
+			var place = Rect2(left, middle - 10.0, wide("typewriter_13", item[0]) + 14.0, 20.0)
+			canvas.draw_rect(place, Color(0.05, 0.055, 0.05, 0.82))
+			canvas.draw_rect(place, Color(0.65, 0.65, 0.59, 0.9), false, 0.75)
+			words("typewriter_13", item[0], left + 7.0, middle - 8.5)
+			spot(place.position.x - 3, place.position.y - 4, place.size.x + 6, 28, item[1])
+			left = place.end.x + 10.0
+		return
 	var total = -14.0
 	for item in list: total += wide("typewriter_13", item[0]) + 19.0 + (max(0.0, wide("futura_11", KEYS[item[1]]) - 6.0) if mouse else 0.0) + 14.0
 	var from = 468.0 - total if x < 0 else x
@@ -141,5 +154,5 @@ func prompts(list, y = 0.0, ink = Color.white, x = -1.0):
 			from += 19.0
 		words("typewriter_13", item[0], from, y - 8.5, ink)
 		from += width
-		spot(start - 4, y - (12 if touch else 8), from - start + 8, 24 if touch else 16, item[1])
+		spot(start - 4, y - 8, from - start + 8, 16, item[1])
 		from += 14.0

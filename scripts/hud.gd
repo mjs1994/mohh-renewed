@@ -129,7 +129,8 @@ func _ready():
 	scope_overlay.hud = self
 	scope_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(scope_overlay)
-	touch_shift = TOUCH_SHIFT if preload("res://scripts/menu_prompts.gd").touch_device() else Vector2.ZERO
+	var pad_seat = get_viewport().has_meta("pad") and get_viewport().get_meta("pad") # split screen: a controller's picture keeps its own places
+	touch_shift = TOUCH_SHIFT if preload("res://scripts/menu_prompts.gd").touch_device() and not pad_seat else Vector2.ZERO
 	wounds = preload("res://scripts/hud_wounds.gd").new()
 	wounds.hud = self
 	root.add_child(wounds)

@@ -15,6 +15,9 @@ class BuildError(Exception): pass
 
 HOME = {"win32": Path(os.environ.get("LOCALAPPDATA", Path.home())), "darwin": Path.home() / "Library/Application Support"}.get(sys.platform, Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local/share")))
 TOOLS = Path(os.environ.get("HEROES_TOOLS") or HOME / "HeroesRenewedTools")
+# What signs the player's Android builds. A new one would mean uninstalling the game, saves and all, to update it: so it
+# stays when the work folder and the tools go.
+KEYSTORE = HOME / "HeroesRenewedKeys/android-debug.keystore"
 
 # The tools give each engine run a user folder of its own in APPDATA, which only Windows knows. This does the same elsewhere.
 LAUNCHER = """#!/bin/sh
@@ -167,6 +170,10 @@ class Build:
             percent = 100 * sum(read.values()) // sum(sizes.values())
             if percent != shown[0]: shown[0] = percent; self.meter("part", percent / 100)
         workspace.unpack_both(found, self.work, reading)
+        old = self.project / "builds/keys/android-debug.keystore"   # 0.1.0 kept it in the work folder
+        if old.is_file() and not KEYSTORE.exists():
+            KEYSTORE.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(old, KEYSTORE)
         for folder in (self.project, self.research):   # a clean start: these hold only what this program made
             if folder.exists(): shutil.rmtree(folder)
         self.scripts()
@@ -177,7 +184,7 @@ class Build:
                 (self.project / name).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(ROOT / name, self.project / name)
         (self.project / "tools/engine.local.json").write_text(json.dumps({"editor": self.tools["engine"], "templates": self.tools["templates"], "version": ENGINE_VERSION, "windows_engine": self.tools.get("windows_engine"),
-            **({"android_sdk": android_sdk(), "java_home": java_home()} if "android" in self.targets else {})}))
+            **({"android_sdk": android_sdk(), "java_home": java_home(), "android_keystore": str(KEYSTORE)} if "android" in self.targets else {})}))
         for name in ("logs", "docs", "assets/characters/models", "assets/characters/arms", "assets/characters/animations", "assets/campaign/missions", "assets/ui/original", "assets/ui/hud", "assets/ui/renders/weapons", "assets/ui/renders/uniforms"):
             (self.project / name).mkdir(parents=True, exist_ok=True)
 

@@ -19,8 +19,13 @@ static func mouse_ui(who = null): # who: any node of the asking menu; in split s
 	if who is Node and who.is_inside_tree() and who.get_viewport().has_meta("pad"): return not who.get_viewport().get_meta("pad")
 	if Engine.has_meta("menu_pad"): return not Engine.get_meta("menu_pad")
 	return Input.get_connected_joypads().empty()
+# Keys are read by where they sit, not by what is printed on them, so AZERTY plays on ZQSD. For a letter key this gives the
+# US letter of its place; other keys (and made-up events without a place) keep their own code.
+static func key_at(event):
+	if event.physical_scancode != 0 and event.scancode >= KEY_A and event.scancode <= KEY_Z: return event.physical_scancode
+	return event.scancode
 static func pressed(event,action):
-	return event.is_action_pressed(action) or (event is InputEventKey and event.pressed and not event.echo and event.scancode == WASD.get(action,-1))
+	return event.is_action_pressed(action) or (event is InputEventKey and event.pressed and not event.echo and key_at(event) == WASD.get(action,-1))
 static func clicked(event): return event is InputEventMouseButton and event.pressed and event.button_index == BUTTON_LEFT
 
 # The row of buttons in the top right corner, last name furthest right.

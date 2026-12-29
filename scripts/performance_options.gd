@@ -193,7 +193,7 @@ func load_settings():
 	rain_clipping = bool(config.get_value("performance", "rain_clipping", not console))
 	view_distance = int(config.get_value("performance", "view_distance", 650))
 	if not view_distance in VIEW_DISTANCES: view_distance = 650
-	show_fps = bool(config.get_value("performance", "show_fps", true))
+	show_fps = bool(config.get_value("performance", "fps_counter", true)) # not the old key: player builds saved "off" without asking
 	psp_world = bool(config.get_value("performance", "psp_world", false))
 	menu_video = not console
 	distant_ai = bool(config.get_value("performance","distant_ai",OS.get_name() in ["Vita","PSVita","Switch"]))
@@ -236,9 +236,7 @@ func load_settings():
 var preset_version = 2
 
 # A released game has no row for these (settings_platform.gd), so a value saved by an earlier version must not stick.
-# An empty user://fps.on file still shows the frame rate, for reports from a device.
 func _player_build_settings(console):
-	show_fps = File.new().file_exists("user://fps.on")
 	show_name_tags = true
 	profiler_enabled = OS.get_cmdline_args().has("--runtime-profile") or (console and File.new().file_exists("user://script_profile.on"))
 	physics_hz = 30 if OS.get_name() in ["Vita", "PSVita"] else 60
@@ -259,7 +257,7 @@ func save_settings():
 	config.set_value("performance", "rain_count", rain_count)
 	config.set_value("performance", "rain_clipping", rain_clipping)
 	config.set_value("performance", "view_distance", view_distance)
-	config.set_value("performance", "show_fps", show_fps)
+	config.set_value("performance", "fps_counter", show_fps)
 	config.set_value("performance", "psp_world", psp_world)
 	config.set_value("performance", "profiler_enabled", profiler_enabled)
 	for key in ["hud_style","menu_video","objective_labels","combat_effects","vita_lite_effects","vita_lite_detail"]:

@@ -683,17 +683,17 @@ func _process(delta):
 	var move_strafe = 0.0
 	var move_vertical = 0.0
 	
-	if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
+	if Input.is_physical_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
 		move_forward += 1.0
-	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
+	if Input.is_physical_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
 		move_forward -= 1.0
-	if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
+	if Input.is_physical_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
 		move_strafe += 1.0
-	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
+	if Input.is_physical_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
 		move_strafe -= 1.0
-	if Input.is_key_pressed(KEY_SPACE) or Input.is_key_pressed(KEY_E):
+	if Input.is_key_pressed(KEY_SPACE) or Input.is_physical_key_pressed(KEY_E):
 		move_vertical += 1.0
-	if Input.is_key_pressed(KEY_C) or Input.is_key_pressed(KEY_Q):
+	if Input.is_physical_key_pressed(KEY_C) or Input.is_physical_key_pressed(KEY_Q):
 		move_vertical -= 1.0
 	
 	# Gamepad movement

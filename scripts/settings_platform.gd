@@ -7,7 +7,13 @@ static func cycle_aimed_fov(game,index,direction):
 	game.player.save_settings()
 	return true
 
+static func touch_platform(platform):
+	return platform in ["Android","iOS"] or OS.get_environment("MOHH_FORCE_TOUCH") == "1"
+
 static func cycle_controller(game,index,direction):
+	if index==39:
+		game.touch_controls.set_auto_fire(not game.touch_controls.auto_fire)
+		return true
 	if index==26:
 		game.player.aim_assist_enabled=not game.player.aim_assist_enabled
 		game.player.save_settings()
@@ -29,6 +35,7 @@ static func reset_defaults(game):
 	p.controller_aim_index=3
 	p.controller_scoped_index=3
 	p.aim_assist_enabled=true
+	if is_instance_valid(game.touch_controls): game.touch_controls.set_auto_fire(false)
 	p.sensitivity_index = 2
 	p.aim_sensitivity_index = 2
 	p.aim_sensitivity_custom = -1.0
@@ -62,9 +69,9 @@ static func prompts(canvas,_font,icon_font,editing):
 	for hint in [["CONFIRM" if editing else "SELECT","A",25],["RESET DEFAULTS","B",48],["BACK","C",71]]:
 		preload("res://scripts/menu_prompts.gd").right(canvas,font,icon_font,hint[0],hint[1],hint[2],1.5)
 
-# Tools for finding faults and measuring speed: FPS counter, profiler, physics rate, visibility, distant AI, benchmark and
+# Tools for finding faults and measuring speed: profiler, physics rate, visibility, distant AI, benchmark and
 # name tags. Consoles also lose the rain and view distance rows, which their frame rate governs. Developer runs keep all.
-const DEVELOPER_ROWS = [8, 13, 15, 16, 19, 34, 35]
+const DEVELOPER_ROWS = [13, 15, 16, 19, 34, 35]
 const DEVELOPER_CONSOLE_ROWS = [9, 10, 11]
 
 static func ids(platform = "", developer = null):
@@ -82,6 +89,7 @@ static func ids(platform = "", developer = null):
 		if i==3:
 			if not console: result += [22,23,24]
 			result.append(26)
+			if touch_platform(platform): result.append(39)
 		if i == 5 and not console: result += [25,21]
 	# 27 (Render Resolution) is retired on Vita: the resolution is fixed.
 	if platform in ["Vita","PSVita"]: result += [34,35]
@@ -216,6 +224,8 @@ static func draw(canvas,font,labels,values,selected,editing,sliders):
 	values.append(performance.ScreenFilter.MODES[performance.screen_filter])
 	labels.append("World Resolution")
 	values.append("PSP (272 Lines)" if performance.psp_world else "Full")
+	labels.append("Auto Shoot")
+	values.append("On" if is_instance_valid(canvas.game.touch_controls) and canvas.game.touch_controls.auto_fire else "Off")
 	for row in [22,23,24]:
 		var key=["controller_look_index","controller_aim_index","controller_scoped_index"][row-22]
 		sliders[row]=float(p.get(key)+1)/8.0

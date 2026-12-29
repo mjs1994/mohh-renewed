@@ -704,11 +704,11 @@ func _handle_player_options_input(event):
 		return
 	if editing_player_option:
 		if event is InputEventKey and event.pressed and not event.echo:
-			if event.scancode in [KEY_LEFT, KEY_A]:
+			if preload("res://scripts/menu_prompts.gd").key_at(event) in [KEY_LEFT, KEY_A]:
 				_cycle_player_option(-1)
 				get_tree().set_input_as_handled()
 				return
-			elif event.scancode in [KEY_RIGHT, KEY_D]:
+			elif preload("res://scripts/menu_prompts.gd").key_at(event) in [KEY_RIGHT, KEY_D]:
 				_cycle_player_option(1)
 				get_tree().set_input_as_handled()
 				return
@@ -736,23 +736,23 @@ func _handle_player_options_input(event):
 
 	# Not in active option editing: Left/Right rotates cylinder, Up/Down changes selection
 	if event is InputEventKey and event.pressed and not event.echo:
-		if event.scancode in [KEY_UP, KEY_W]:
+		if preload("res://scripts/menu_prompts.gd").key_at(event) in [KEY_UP, KEY_W]:
 			player_options_selection = posmod(player_options_selection, 3) - 1
 			_play_ui("navigate")
 			update()
 			get_tree().set_input_as_handled()
 			return
-		elif event.scancode in [KEY_DOWN, KEY_S]:
+		elif preload("res://scripts/menu_prompts.gd").key_at(event) in [KEY_DOWN, KEY_S]:
 			player_options_selection = posmod(player_options_selection + 2, 3) - 1
 			_play_ui("navigate")
 			update()
 			get_tree().set_input_as_handled()
 			return
-		elif event.scancode in [KEY_LEFT, KEY_A]:
+		elif preload("res://scripts/menu_prompts.gd").key_at(event) in [KEY_LEFT, KEY_A]:
 			_cycle_player_option(-1)
 			get_tree().set_input_as_handled()
 			return
-		elif event.scancode in [KEY_RIGHT, KEY_D]:
+		elif preload("res://scripts/menu_prompts.gd").key_at(event) in [KEY_RIGHT, KEY_D]:
 			_cycle_player_option(1)
 			get_tree().set_input_as_handled()
 			return
@@ -837,11 +837,11 @@ func _handle_options_input(event):
 		return
 	if editing_option:
 		if event is InputEventKey and event.pressed and not event.echo:
-			if event.scancode in [KEY_LEFT, KEY_A]:
+			if preload("res://scripts/menu_prompts.gd").key_at(event) in [KEY_LEFT, KEY_A]:
 				_cycle_setting(-1)
 				get_tree().set_input_as_handled()
 				return
-			elif event.scancode in [KEY_RIGHT, KEY_D]:
+			elif preload("res://scripts/menu_prompts.gd").key_at(event) in [KEY_RIGHT, KEY_D]:
 				_cycle_setting(1)
 				get_tree().set_input_as_handled()
 				return
@@ -868,23 +868,23 @@ func _handle_options_input(event):
 				return
 
 	if event is InputEventKey and event.pressed and not event.echo:
-		if event.scancode in [KEY_UP, KEY_W]:
+		if preload("res://scripts/menu_prompts.gd").key_at(event) in [KEY_UP, KEY_W]:
 			settings_selection = preload("res://scripts/settings_platform.gd").move(settings_selection,-1)
 			_play_ui("navigate")
 			update()
 			get_tree().set_input_as_handled()
 			return
-		elif event.scancode in [KEY_DOWN, KEY_S]:
+		elif preload("res://scripts/menu_prompts.gd").key_at(event) in [KEY_DOWN, KEY_S]:
 			settings_selection = preload("res://scripts/settings_platform.gd").move(settings_selection,1)
 			_play_ui("navigate")
 			update()
 			get_tree().set_input_as_handled()
 			return
-		elif event.scancode in [KEY_LEFT, KEY_A]:
+		elif preload("res://scripts/menu_prompts.gd").key_at(event) in [KEY_LEFT, KEY_A]:
 			_cycle_setting(-1)
 			get_tree().set_input_as_handled()
 			return
-		elif event.scancode in [KEY_RIGHT, KEY_D]:
+		elif preload("res://scripts/menu_prompts.gd").key_at(event) in [KEY_RIGHT, KEY_D]:
 			_cycle_setting(1)
 			get_tree().set_input_as_handled()
 			return
@@ -957,18 +957,18 @@ func _handle_quit_input(event):
 			_handle_scoreboard_input(event)
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
-		if event.scancode in [KEY_UP, KEY_W, KEY_DOWN, KEY_S]:
+		if preload("res://scripts/menu_prompts.gd").key_at(event) in [KEY_UP, KEY_W, KEY_DOWN, KEY_S]:
 			quit_selection = 1 - quit_selection
 			_play_ui("navigate")
 			update()
 			get_tree().set_input_as_handled()
 			return
-		elif event.scancode in [KEY_LEFT, KEY_A]:
+		elif preload("res://scripts/menu_prompts.gd").key_at(event) in [KEY_LEFT, KEY_A]:
 			quit_selection = 1 - quit_selection
 			update()
 			get_tree().set_input_as_handled()
 			return
-		elif event.scancode in [KEY_RIGHT, KEY_D]:
+		elif preload("res://scripts/menu_prompts.gd").key_at(event) in [KEY_RIGHT, KEY_D]:
 			quit_selection = 1 - quit_selection
 			update()
 			get_tree().set_input_as_handled()
@@ -1048,11 +1048,11 @@ func _handle_scoreboard_input(event):
 		get_tree().set_input_as_handled()
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
-		if event.scancode in [KEY_LEFT, KEY_A]:
+		if preload("res://scripts/menu_prompts.gd").key_at(event) in [KEY_LEFT, KEY_A]:
 			_rotate_cylinder(-1)
 			get_tree().set_input_as_handled()
 			return
-		elif event.scancode in [KEY_RIGHT, KEY_D]:
+		elif preload("res://scripts/menu_prompts.gd").key_at(event) in [KEY_RIGHT, KEY_D]:
 			_rotate_cylinder(1)
 			get_tree().set_input_as_handled()
 			return

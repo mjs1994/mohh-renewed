@@ -67,6 +67,11 @@ def link_or_copy(source,target):
 def project_version():
     return re.search(r'config/version="([^"]+)"',(ROOT/'project.godot').read_text()).group(1)
 
+def version_code():
+    """Android's number for the version: 0.1.1 is 101."""
+    major,minor,patch=(int(n) for n in project_version().split('.')[:3])
+    return major*10000+minor*100+patch
+
 def write_build_metadata(config):
     sources=[ROOT/'project.godot',ROOT/'export_presets.cfg',ROOT/'assets/weapons/balance.json']
     sources+=sorted((ROOT/'scripts').rglob('*.gd'))
@@ -106,7 +111,8 @@ def private_environment(stage,config):
         if source.is_file():link_or_copy(source,templates/source.relative_to(config['templates']))
     settings=profile/'Roaming/Godot/editor_settings-3.tres'
     settings.parent.mkdir(parents=True,exist_ok=True)
-    keystore=ROOT/'builds/keys/android-debug.keystore'
+    # Android only updates an app signed with the same key. The launcher names one outside its work folder.
+    keystore=Path(config.get('android_keystore') or ROOT/'builds/keys/android-debug.keystore')
     values={'export/android/android_sdk_path':config['android_sdk'],
             'export/android/java_sdk_path':config['java_home'],
             'export/android/debug_keystore':str(keystore),
@@ -138,7 +144,7 @@ def preset(target,config):
     if target=='apk':
         options.update({'package/unique_name':'org.heroes.fieldlab','package/name':TITLE,
                         'launcher_icons/main_192x192':'res://platform/artwork/android.png',
-                        'version/code':1,'version/name':project_version(),'screen/orientation':0,
+                        'version/code':version_code(),'version/name':project_version(),'screen/orientation':0,
                         'architectures/armeabi-v7a':True,'architectures/arm64-v8a':True,
                         'permissions/internet':True,'custom_build/use_custom_build':False,
                         'custom_template/debug':str(Path(config['templates'])/'android_debug.apk').replace('\\','/')})

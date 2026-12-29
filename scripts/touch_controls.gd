@@ -5,9 +5,11 @@ extends CanvasLayer
 #   left part of the screen  = floating move stick
 #   any other free touch     = look (drag), with aim assist (player._touch_assist)
 #   right thumb cluster      = fire, aim (toggle), jump, reload, crouch, melee, use (only when usable)
-#   left side                = a second fire button, and sprint (toggle; pushing the stick far up also sprints)
-#   top                      = AUTO (fire when the crosshair is on an enemy), pause, then weapon slots 1 / 2 / grenade
-# The second fire button lets the right thumb keep aiming while shooting.
+#   above the move stick     = sprint (toggle; dragging the stick up onto it also sprints)
+#   bottom middle            = weapon slots 1 / 2 / grenade
+#   under the health bar     = pause
+# Auto Shoot (a row in Settings) fires when the crosshair is on an enemy and takes the fire button away, except for
+# grenades and rocket launchers, which it never fires.
 # Sprint turns itself off when the stick is released, on crouch, and when stamina runs out.
 # Menus (controls hidden): Godot's touch->mouse emulation is off (project.godot); taps are sent as a click on RELEASE
 # only if the finger barely moved, vertical drags scroll with mouse-wheel events, and a registered BACK prompt button
@@ -19,7 +21,8 @@ const TAP_SLOP = 20.0
 const TAP_MAX_MS = 700
 const SCROLL_STEP = 34.0
 const SWIPE_STEP = 70.0
-const SPRINT_PUSH = 1.6 # stick radii above its centre
+const SPRINT_PUSH = 1.25 # stick radii above its centre
+const STICK_HOME = Vector2(100, 100) # from the left and the bottom edge: the ring stands 10 from each, as the radar does
 const AUTO_FILE = "user://touch.cfg"
 const AUTO_REACT = 0.08 # seconds on a target before the first shot
 const AUTO_PULSE = 0.12 # weapons that fire once a press are pressed again this often
@@ -33,6 +36,7 @@ var auto_fire = false
 var auto_firing = false
 var auto_timer = 0.0
 var auto_on_target = 0.0
+var reload_wait = 0.0
 var texture_cache = {}
 var buttons = {}
 var button_touch = {}
@@ -49,6 +53,7 @@ var menu_touch = {}
 
 func _ready():
 	layer = 90
+	pause_mode = PAUSE_MODE_PROCESS # the officer's letter pauses the world and waits for a tap
 	forced = OS.get_environment("MOHH_FORCE_TOUCH") == "1"
 	var config = ConfigFile.new()
 	if config.load(AUTO_FILE) == OK: auto_fire = bool(config.get_value("touch", "auto_fire", false))
@@ -62,7 +67,8 @@ func _ready():
 
 var touch_platform = OS.has_feature("Android") or OS.has_feature("iOS")
 func platform_wants_touch():
-	return forced or touch_platform
+	# Split screen is played with controllers, on a tablet too.
+	return (forced or touch_platform) and not (game != null and is_instance_valid(game) and game.seat >= 0)
 
 # The Vita has its buttons: its screen only works the menus, and nothing is drawn.
 var menu_only = OS.get_name() in ["Vita", "PSVita"] or OS.get_environment("MOHH_FORCE_MENU_TOUCH") == "1"
@@ -81,23 +87,46 @@ func _layout():
 	if OS.get_name() == "iOS": w -= right_inset(OS.get_window_size(), OS.get_window_safe_area(), screen.x)
 	var h = screen.y
 	buttons = {
-		"fire": {"pos": Vector2(w - 170, h - 160), "r": 60.0, "mode": "hold", "action": "fire"},
-		"fire_left": {"pos": Vector2(88, h - 300), "r": 40.0, "mode": "hold", "action": "fire"},
-		"aim": {"pos": Vector2(w - 60, h - 194), "r": 40.0, "mode": "toggle", "action": "aim"},
-		"jump": {"pos": Vector2(w - 60, h - 106), "r": 38.0, "mode": "tap", "action": "jump"},
-		"crouch": {"pos": Vector2(w - 150, h - 72), "r": 32.0, "mode": "tap", "action": "crouch_toggle"},
-		"reload": {"pos": Vector2(w - 272, h - 78), "r": 36.0, "mode": "tap", "action": "reload_weapon"},
-		"melee": {"pos": Vector2(w - 292, h - 176), "r": 32.0, "mode": "tap", "action": "melee"},
-		"sprint": {"pos": Vector2(196, h - 290), "r": 32.0, "mode": "toggle", "action": "sprint"},
-		"use": {"pos": Vector2(w - 390, h - 110), "r": 38.0, "mode": "hold", "action": "use", "needs_use": true},
-		"auto": {"pos": Vector2(w - 144, 44), "r": 30.0, "mode": "auto"},
-		"pause": {"pos": Vector2(w - 62, 44), "r": 30.0, "mode": "pause", "action": "pause"},
-		"primary": {"pos": Vector2(w - 62, 128), "r": 36.0, "mode": "slot", "slot": 0, "shape": "square"},
-		"secondary": {"pos": Vector2(w - 62, 204), "r": 36.0, "mode": "slot", "slot": 1, "shape": "square"},
-		"grenade": {"pos": Vector2(w - 62, 280), "r": 36.0, "mode": "slot", "slot": 2, "shape": "square"}}
+		"fire": {"pos": Vector2(w - 160, h - 184), "r": 50.0, "mode": "hold", "action": "fire"},
+		"aim": {"pos": Vector2(w - 60, h - 228), "r": 40.0, "mode": "toggle", "action": "aim"},
+		"jump": {"pos": Vector2(w - 60, h - 140), "r": 38.0, "mode": "tap", "action": "jump"},
+		"crouch": {"pos": Vector2(w - 144, h - 100), "r": 32.0, "mode": "tap", "action": "crouch_toggle"},
+		"reload": {"pos": Vector2(w - 256, h - 108), "r": 36.0, "mode": "tap", "action": "reload_weapon"},
+		"melee": {"pos": Vector2(w - 272, h - 202), "r": 32.0, "mode": "tap", "action": "melee"},
+		"sprint": {"pos": Vector2(STICK_HOME.x, h - STICK_HOME.y - 156), "r": 48.0, "mode": "toggle", "action": "sprint"},
+		"use": {"pos": Vector2(w - 370, h - 142), "r": 38.0, "mode": "hold", "action": "use", "needs_use": true},
+		"pause": {"pos": Vector2(218, 92), "r": 28.0, "mode": "pause", "action": "pause"},
+		"primary": {"pos": Vector2(w * 0.5 - 84, h - 38), "r": 36.0, "mode": "slot", "slot": 0, "shape": "square"},
+		"secondary": {"pos": Vector2(w * 0.5, h - 38), "r": 36.0, "mode": "slot", "slot": 1, "shape": "square"},
+		"grenade": {"pos": Vector2(w * 0.5 + 84, h - 38), "r": 36.0, "mode": "slot", "slot": 2, "shape": "square"}}
+	_place_pause()
+
+# Under the health bar, wherever the game on screen has put it.
+func _place_pause():
+	if game == null or not is_instance_valid(game) or not is_instance_valid(game.hud) or not is_instance_valid(game.hud.health_bar): return
+	var bar = game.hud.health_bar.get_global_rect()
+	if bar.position.x >= 0.0 and bar.position.y >= 0.0 and bar.end.y < screen.y * 0.5:
+		buttons.pause.pos = Vector2(bar.position.x + 36.0, bar.end.y + 34.0)
+
+# Grenades and rocket launchers: Auto Shoot leaves them alone, so the thumb keeps its button.
+func _by_hand_only():
+	var player = game.player
+	if not is_instance_valid(player) or player.current_weapon >= player.weapons.size(): return false
+	var id = str(player.weapons[player.current_weapon].id)
+	return id.begins_with("grenade") or id.begins_with("bazooka") or "bazooka" in id or "panz" in id
+
+func set_auto_fire(on):
+	auto_fire = on
+	if not on and auto_firing:
+		auto_firing = false
+		_send("fire", false)
+	var config = ConfigFile.new()
+	config.set_value("touch", "auto_fire", auto_fire)
+	config.save(AUTO_FILE)
 
 func button_visible(name):
 	var b = buttons[name]
+	if name == "fire" and auto_fire and is_instance_valid(game.player): return _by_hand_only()
 	if b.get("needs_use", false):
 		return is_instance_valid(game.player) and game.player.can_use_objective()
 	return true
@@ -106,10 +135,11 @@ func _process(delta):
 	if not (forced or touch_platform or active): return
 	var want = false
 	if game and is_instance_valid(game) and platform_wants_touch():
-		want = game.map_active and is_instance_valid(game.player) and not game.player.menu_open and Input.get_connected_joypads().empty()
+		want = game.map_active and is_instance_valid(game.player) and not game.player.menu_open and not get_tree().paused and Input.get_connected_joypads().empty()
 	if want != active: _set_active(want)
 	if active:
 		if get_viewport().get_visible_rect().size != screen: _layout()
+		_place_pause()
 		_auto_untoggle()
 		_auto_fire(delta)
 		canvas.update()
@@ -124,6 +154,7 @@ func _auto_untoggle():
 func _auto_fire(delta):
 	var on_target = auto_fire and _enemy_under_crosshair()
 	auto_on_target = auto_on_target + delta if on_target else 0.0
+	if auto_fire: _auto_reload(delta)
 	if _fire_held(): # the thumb has it
 		auto_firing = false
 		return
@@ -141,14 +172,28 @@ func _auto_fire(delta):
 		auto_timer = AUTO_PULSE * 0.5
 		_send("fire", not held_actions.get("fire", false))
 
+# With no fire button to press on an empty gun, Auto Shoot has to ask for the reload itself.
+func _auto_reload(delta):
+	reload_wait -= delta
+	var player = game.player
+	if reload_wait > 0.0 or player.health <= 0 or player.pending_reload or player.current_weapon >= player.weapons.size(): return
+	var id = str(player.weapons[player.current_weapon].id)
+	if _by_hand_only() or not player.ammunition.has(id) or player.ammunition[id].loaded > 0 or player.ammunition[id].reserve <= 0: return
+	reload_wait = 0.5
+	_tap("reload_weapon")
+
+func _tap(action):
+	_send(action, true)
+	get_tree().create_timer(0.08).connect("timeout", self, "_send", [action, false])
+
 func _fire_held():
-	return button_touch.values().has("fire") or button_touch.values().has("fire_left")
+	return button_touch.values().has("fire")
 
 func _enemy_under_crosshair():
 	var player = game.player
 	if player.health <= 0 or player.is_sprinting or player.current_weapon >= player.weapons.size(): return false
 	var id = str(player.weapons[player.current_weapon].id)
-	if id.begins_with("grenade") or id.begins_with("bazooka") or "panz" in id: return false # never blow yourself up
+	if _by_hand_only(): return false # never blow yourself up
 	if player.ammunition.has(id) and player.ammunition[id].loaded <= 0: return false
 	var eye = player.camera.global_transform.origin
 	var reach = 120.0 if player.is_scoped_aiming() else 60.0
@@ -238,20 +283,16 @@ func _press_button(name):
 			else: _set_aim(not aim_latched)
 		"slot":
 			if is_instance_valid(game.player): game.player.select_active_slot(b.slot)
-		"auto":
-			auto_fire = not auto_fire
-			var config = ConfigFile.new()
-			config.set_value("touch", "auto_fire", auto_fire)
-			config.save(AUTO_FILE)
 
 func _release_button(name):
 	var b = buttons[name]
-	# Both fire buttons hold the same action: it ends with the last of them.
-	if b.mode == "hold" and not (b.action == "fire" and _fire_held()): _send(b.action, false)
+	if b.mode == "hold": _send(b.action, false)
 
 func _update_stick(pos):
 	stick_vec = (pos - stick_origin) / STICK_RADIUS
-	if stick_vec.y < -SPRINT_PUSH and abs(stick_vec.x) < abs(stick_vec.y) * 0.7: _set_sprint(true)
+	var pushed = stick_vec.y < -SPRINT_PUSH and abs(stick_vec.x) < abs(stick_vec.y) * 0.7
+	var on_icon = stick_vec.y < -0.5 and pos.distance_to(buttons.sprint.pos) <= buttons.sprint.r * 1.12
+	if pushed or on_icon: _set_sprint(true)
 	if stick_vec.length() > 1.0: stick_vec = stick_vec.normalized()
 	var v = stick_vec if stick_vec.length() > STICK_DEADZONE else Vector2.ZERO
 	_send("move_right", v.x > 0.0, max(v.x, 0.0))
@@ -473,14 +514,14 @@ func _round(c, r, x, color):
 
 func _draw_icon(name, c, r, color):
 	# A picture dropped in as assets/touch/button_<name>.png (white on clear) replaces the drawing here.
-	var file = "fire" if name == "fire_left" else ("stand" if name == "crouch" and game.player.crouched else name)
+	var file = "stand" if name == "crouch" and game.player.crouched else name
 	var picture = _cached("res://assets/touch/button_%s.png" % file)
 	if picture: picture.flags = Texture.FLAG_FILTER # imports are nearest by default, which is jagged when scaled down
 	if picture:
 		_draw_texture_fit(picture, c, r * 1.3, color)
 		return
 	match name:
-		"fire", "fire_left":
+		"fire":
 			for x in [-0.3, 0.0, 0.3]: _round(c, r, x, color)
 		"aim":
 			canvas.draw_arc(c, r * 0.46, 0.0, TAU, 32, color, r * 0.09, true)
@@ -514,15 +555,14 @@ func _draw_icon(name, c, r, color):
 
 func _draw_controls():
 	var white = Color(1, 1, 1, 0.92)
-	var origin = stick_origin if stick_id != -1 else Vector2(150, screen.y - 125)
+	var origin = stick_origin if stick_id != -1 else Vector2(STICK_HOME.x, screen.y - STICK_HOME.y)
 	_disc(origin, STICK_RADIUS, false, 0.8)
 	canvas.draw_circle(origin + stick_vec.limit_length(1.0) * STICK_RADIUS * 0.7, 30.0, Color(1, 1, 1, 0.55))
 	var player = game.player
-	var font = canvas.get_font("font")
 	for name in buttons:
 		if not button_visible(name): continue
 		var b = buttons[name]
-		var down = button_touch.values().has(name) or (b.mode == "toggle" and ((b.action == "sprint" and sprint_latched) or (b.action == "aim" and aim_latched))) or (b.mode == "auto" and auto_fire)
+		var down = button_touch.values().has(name) or (b.mode == "toggle" and ((b.action == "sprint" and sprint_latched) or (b.action == "aim" and aim_latched)))
 		var current_slot = b.mode == "slot" and b.slot < player.active_loadout.size() and player.active_loadout[b.slot] == player.current_weapon
 		if b.mode == "slot":
 			var box = Rect2(b.pos - Vector2(b.r, b.r * 0.82), Vector2(b.r * 2.0, b.r * 1.64))
@@ -532,7 +572,4 @@ func _draw_controls():
 			continue
 		_disc(b.pos, b.r, down)
 		var ink = Color(0.08, 0.07, 0.04) if down else white
-		if b.mode == "auto":
-			canvas.draw_string(font, b.pos + Vector2(-font.get_string_size("AUTO").x * 0.5, font.get_ascent() * 0.4), "AUTO", ink)
-		else:
-			_draw_icon(name, b.pos, b.r, ink)
+		_draw_icon(name, b.pos, b.r, ink)

@@ -120,7 +120,7 @@ static func _footer(menu, pen, label, name, name_x):
 	gold_line(pen, 225.5)
 	pen.draw("rank%d" % menu.progress.rank("h1"), 34, 233)
 	pen.words("moh_11", label, 75, 243, pen.GOLD)
-	pen.words("moh_10", name, name_x, 243.5)
+	pen.words("moh_10", name, name_x, 242)
 
 static func _campaign_medals(menu, pen, x, y):
 	var i = 0
@@ -235,11 +235,11 @@ static func _details(menu, pen):
 	pen.paragraph("moh_10", str(menu.details.get("briefing", "")), 14, 36, Color.white, 420, 12)
 	objectives(pen, menu.details.get("objectives", []), 13, [84, 168], 12.3, 320)
 	var medal = menu.progress.medal(id, menu.difficulty)
-	pen.words("moh_11", "RANK STATUS:", 13, 238, pen.GOLD)
-	pen.words("moh_10", "%d%%" % menu.progress.percent(id, menu.difficulty), 118, 238.5)
+	pen.words("moh_11", "RANK STATUS:", 13, 236, pen.GOLD)
+	pen.words("moh_10", "%d%%" % menu.progress.percent(id, menu.difficulty), 118, 235)
 	line(pen, 0, 250, 445, 0.8)
 	if medal > 0:
-		pen.words("moh_10", Data.MEDALS[medal].to_upper() + " MEDAL AWARDED", 205, 238.5)
+		pen.words("moh_10", Data.MEDALS[medal].to_upper() + " MEDAL AWARDED", 205, 235)
 		pen.draw("lgmd%d" % medal, 394, 150)
 	pen.prompts([["BACK", "cancel"]])
 

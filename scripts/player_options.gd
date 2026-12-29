@@ -404,7 +404,7 @@ func _input(event):
 	if not visible:
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
-		match event.scancode:
+		match preload("res://scripts/menu_prompts.gd").key_at(event):
 			KEY_UP, KEY_W:
 				selection = posmod(selection - 1, _row_count())
 			KEY_DOWN, KEY_S:

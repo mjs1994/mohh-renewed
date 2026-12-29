@@ -98,13 +98,18 @@ func apply_match(staged = false):
 		game.player.menu_open = false
 
 # The controller's list shows four rows at a time; with a mouse all six are in reach.
+# A finger has no scroll bar to tell it there is more: it gets every row, as a mouse does.
+func _all_rows():
+	var prompts = preload("res://scripts/menu_prompts.gd")
+	return prompts.mouse_ui(self) or prompts.touch_device()
+
 func _row_box(i):
-	if preload("res://scripts/menu_prompts.gd").mouse_ui(self): return Rect2(500, 324 + i * 30, 432, 30)
+	if _all_rows(): return Rect2(500, 324 + i * 30, 432, 30)
 	return Rect2(500, 324 + (i - max(0, selection - 3)) * 36, 432, 36)
 
 func _row_at(point):
 	for i in range(6):
-		if _row_box(i).has_point(point) and Rect2(500, 324, 432, 180).has_point(point) and (preload("res://scripts/menu_prompts.gd").mouse_ui(self) or point.y < 468): return i
+		if _row_box(i).has_point(point) and Rect2(500, 324, 432, 180).has_point(point) and (_all_rows() or point.y < 468): return i
 	return -1
 
 func _leave():
@@ -174,7 +179,7 @@ func _draw():
 	var mode_name = game.game_mode_manager.MODE_NAMES[names[mode_index]]
 	var rows = [["Continue", ""], ["Map", game.get_map_label(game.available_maps[map_index])],
 		["Enemies", str(ENEMIES[enemy_index])], ["Time Limit", "%d:00" % (TIMES[time_index] / 60)], ["Game Mode", mode_name], ["Hardcore", "On" if hardcore else "Off"]]
-	var all_rows = preload("res://scripts/menu_prompts.gd").mouse_ui(self)
+	var all_rows = _all_rows()
 	var first = 0 if all_rows else max(0, selection - 3)
 	for slot in range(6 if all_rows else 4):
 		var i = first + slot

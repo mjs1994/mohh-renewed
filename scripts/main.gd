@@ -1596,7 +1596,9 @@ func configure_input(platform=""):
 
 		var event = InputEventKey.new()
 
-		event.scancode = binding[1]
+		# Letters by their place on the keyboard: ZQSD on AZERTY. The consoles report no places.
+		if binding[1] >= KEY_A and binding[1] <= KEY_Z and not platform in ["Vita","PSVita","Switch"]: event.physical_scancode = binding[1]
+		else: event.scancode = binding[1]
 
 		InputMap.action_add_event(binding[0], event)
 
@@ -1617,7 +1619,8 @@ func configure_input(platform=""):
 
 	var inspect_key = InputEventKey.new()
 
-	inspect_key.scancode = KEY_F
+	if platform in ["Vita","PSVita","Switch"]: inspect_key.scancode = KEY_F
+	else: inspect_key.physical_scancode = KEY_F
 
 	InputMap.action_add_event("inspect_weapon", inspect_key)
 

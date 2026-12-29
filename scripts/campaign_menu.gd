@@ -140,7 +140,9 @@ func controllers():
 	found.sort()
 	return found
 
-func seat_name(device): return "Keyboard, mouse" if device == -1 else "Controller %d" % (device + 1)
+func seat_name(device):
+	if device >= 0: return "Controller %d" % (device + 1)
+	return "Connect a controller" if Prompts.touch_device() else "Keyboard, mouse" # a touch screen is nobody's seat
 
 func seat_rows():
 	var rows = []
@@ -159,7 +161,7 @@ func seat_note():
 
 func _open_seats():
 	var all = controllers()
-	people = [all[0] if hand >= 0 and not all.empty() else -1]
+	people = [all[0] if (hand >= 0 or Prompts.touch_device()) and not all.empty() else -1]
 	remark = ""
 	go("seats")
 	selection = START_ROW
@@ -168,6 +170,14 @@ func _open_seats():
 # The first player changes between the keyboard and the first controller; whoever had it before gives it up.
 func _change_first():
 	var to = -1
+	if Prompts.touch_device(): # from one controller to the next; there is no keyboard to change to
+		var free = controllers()
+		for device in people.slice(1, people.size() - 1) if people.size() > 1 else []: free.erase(device)
+		if free.empty():
+			remark = "No controller is connected."
+			return
+		people[0] = free[(free.find(people[0]) + 1) % free.size()]
+		return
 	if people[0] == -1:
 		if controllers().empty():
 			remark = "No controller is connected."
@@ -177,6 +187,9 @@ func _change_first():
 	people[0] = to
 
 func _start_split():
+	if Prompts.touch_device() and -1 in people:
+		remark = "Split screen needs a controller for each player."
+		return
 	if people.size() < 2:
 		remark = "At least two players are needed."
 		return
@@ -207,7 +220,9 @@ func _seat_input(event):
 		elif spot[1] == "row" and spot[2] == 0: _change_first()
 		else: return
 	elif yes and not hand in people:
-		if people.size() < 4: people.append(hand)
+		if Prompts.touch_device() and hand == -1: return
+		if Prompts.touch_device() and people[0] == -1: people[0] = hand
+		elif people.size() < 4: people.append(hand)
 	elif no and hand in people and hand != people[0] and pad:
 		people.erase(hand)
 		cue = "back"
@@ -218,10 +233,10 @@ func _seat_input(event):
 	elif yes or pad and event.button_index == JOY_START:
 		if selection == 0 and yes: _change_first()
 		else: _start_split()
-	elif event.is_action_pressed("ui_left") or event.is_action_pressed("ui_right") or pad and event.button_index in [JOY_DPAD_LEFT, JOY_DPAD_RIGHT] or key and event.scancode in [KEY_A, KEY_D]:
+	elif event.is_action_pressed("ui_left") or event.is_action_pressed("ui_right") or pad and event.button_index in [JOY_DPAD_LEFT, JOY_DPAD_RIGHT] or key and preload("res://scripts/menu_prompts.gd").key_at(event) in [KEY_A, KEY_D]:
 		_change_first()
 		cue = "navigate"
-	elif event.is_action_pressed("ui_up") or event.is_action_pressed("ui_down") or pad and event.button_index in [JOY_DPAD_UP, JOY_DPAD_DOWN] or key and event.scancode in [KEY_W, KEY_S]:
+	elif event.is_action_pressed("ui_up") or event.is_action_pressed("ui_down") or pad and event.button_index in [JOY_DPAD_UP, JOY_DPAD_DOWN] or key and preload("res://scripts/menu_prompts.gd").key_at(event) in [KEY_W, KEY_S]:
 		selection = START_ROW - selection
 		cue = "navigate"
 	else: return

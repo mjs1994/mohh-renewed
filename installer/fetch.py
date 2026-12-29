@@ -1,5 +1,5 @@
 """Gets the programs the build needs from their makers, once, into one folder. A download whose fingerprint is not the expected one is thrown away."""
-import hashlib, json, shutil, subprocess, sys, tarfile, tempfile, urllib.request, zipfile
+import hashlib, json, os, shutil, subprocess, sys, tarfile, tempfile, urllib.request, zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path, PurePosixPath
 
@@ -88,7 +88,7 @@ def fetch(names, home, report=print, meter=None):
         unpack(archive, folder, entry.get("only"))
         place = folder if entry["program"] == "." else next(iter(sorted(folder.rglob(entry["program"]))), None)
         if place is None: raise FetchError(f"{entry['name']} does not hold {entry['program']}")
-        if place.is_file(): place.chmod(0o755)
+        if place.is_file() and not os.access(place, os.X_OK): place.chmod(0o755)   # macOS objects to changes inside an app
         found[entry["name"]] = place
     return found
 
