@@ -8,7 +8,7 @@ RESEARCH, OWN = PROJECT.parent / "moh-heroes-research", HERE / "own"
 
 def tuning():
     """Names, light, footsteps; routes and points; the changes to Holland's collision; three weapons of Heroes 2."""
-    import collision_edit
+    import collision_edit, window_panes
     shutil.copytree(OWN / "files", PROJECT, dirs_exist_ok=True)
     for name, changes in json.loads((OWN / "maps.json").read_text()).items():
         path = PROJECT / "assets/maps" / name / "map.json"
@@ -22,6 +22,8 @@ def tuning():
             spawns.write_text(json.dumps(data, indent=2) + "\n", encoding="utf8")
     holland = PROJECT / "assets/maps/2_285"
     collision_edit.apply(holland / "collision.bin", OWN / "holland_collision.json", holland / "collision_editable.glb")
+    for name in ("2_285", "2_286"):
+        if window_panes.open_windows(PROJECT / "assets/maps" / name / "scenery.glb") != 4: raise ValueError("Holland Bridge's windows were not found: " + name)
     path = PROJECT / "assets/weapons/catalog.json"
     weapons, extra = json.loads(path.read_text(encoding="utf8")), json.loads((OWN / "weapons.json").read_text())
     path.write_text(json.dumps([w for w in weapons if w["id"] not in {e["id"] for e in extra}] + extra, indent=2), encoding="utf8")

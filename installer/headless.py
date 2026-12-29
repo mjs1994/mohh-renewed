@@ -25,6 +25,8 @@ def main(arguments):
         environment = {k: v for k, v in os.environ.items() if k not in ("PYTHONHOME", "PYTHONPATH")}
         user = data / "user"; user.mkdir(parents=True, exist_ok=True)   # settings and saves stay with the game
         environment.update(APPDATA=str(user), LOCALAPPDATA=str(user), XDG_DATA_HOME=str(user), XDG_CONFIG_HOME=str(user))
+        if finished.OWN == "macos": program = next((program / "Contents/MacOS").iterdir())   # the program inside the app
+        else: program.chmod(0o755)
         return subprocess.call([str(program)], cwd=program.parent, env=environment)
     mark = finished.fingerprint()
     if program and stamp.is_file() and stamp.read_text() == mark: say(1, "Already built"); return 0

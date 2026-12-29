@@ -432,6 +432,8 @@ func prewarm_combat_audio(weapon_ids):
 				for key in ["path", "launch_path", "body_path"]:
 					if report.has(key): paths[str(report[key])] = true
 	for alias in alias_catalog.get("aliases", {}).keys():
+		# The numbered samples only play for a cue without a recording of its own (_play_alias): 200 of them were read for nothing.
+		if not recovered_catalog.get("cues", {}).get(str(alias), []).empty() or report_composites.has(str(alias).trim_suffix("_IRON")): continue
 		if _prewarm_wants(str(alias), suffixes, own_cues) and (first or not _is_shared_name(str(alias))):
 			for index in alias_catalog.aliases[alias]:
 				if typeof(index) == TYPE_INT or typeof(index) == TYPE_REAL:
@@ -639,7 +641,7 @@ func _start_automatic_fire(key, loop_alias, end_alias, global_position, is_local
 		if duration > 0.0 and duration < shortest_duration:
 			shortest_duration = duration
 			sample_index = int(candidate)
-	var stream = get_stream("res://assets/audio/h1_samples/sample_%04d.wav" % sample_index)
+	var stream = get_stream("res://assets/audio/h1_samples/sample_%04d.wav" % sample_index) if recovered.empty() else null
 	var source_fields = {}
 	if not recovered.empty():
 		var entry = recovered[randi() % recovered.size()]

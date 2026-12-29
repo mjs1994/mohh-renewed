@@ -33,6 +33,7 @@ var known_server_count = 0
 var last_footer_action = 0
 var psp_menu
 var psp_tab_selected = false
+var psp_servers = false # off in the game for now; the tests switch it on
 const PSP_TAB = Rect2(28,60,250,42)
 var display_callsign = "Soldier"
 const FOOTER_Y = 492
@@ -310,7 +311,7 @@ func _input(event):
 		open_psp = open_psp or (event is InputEventJoypadButton and event.pressed and event.button_index in [JOY_BUTTON_4,JOY_BUTTON_5])
 		if event is InputEventMouseButton and event.pressed and event.button_index == BUTTON_LEFT:
 			open_psp = PSP_TAB.has_point(get_global_transform_with_canvas().affine_inverse().xform(event.position))
-		if open_psp:
+		if open_psp and psp_servers:
 			_open_psp_menu()
 			get_tree().set_input_as_handled()
 			return
@@ -422,7 +423,7 @@ func _navigate(dir):
 			if psp_tab_selected:
 				if dir < 0: return
 				psp_tab_selected = false
-			elif dir < 0 and (count == 0 or selection == 0): psp_tab_selected = true
+			elif dir < 0 and psp_servers and (count == 0 or selection == 0): psp_tab_selected = true
 			elif selection >= count:
 				if dir < 0 and count > 0: selection = count-1
 				else: return
@@ -807,7 +808,7 @@ func _draw():
 		_small_text(Vector2(32,78),status_message.substr(64,64),status_color)
 	if current_view == ViewMode.BROWSER:
 		_draw_available_tab()
-		_draw_button(PSP_TAB,"PSP SERVERS",psp_tab_selected)
+		if psp_servers: _draw_button(PSP_TAB,"PSP SERVERS",psp_tab_selected)
 
 	match current_view:
 		ViewMode.BROWSER:

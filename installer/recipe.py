@@ -29,7 +29,7 @@ STAGES = [
     ("Surfaces", [[tool("fix_coplanar_surfaces"), tool("restore_fades")], [finish("pictures"), finish("artwork")]]),
     ("The author's changes", [[finish("tuning")]]),
     ("Importing", [[finish("imports"), tool("import_project")]]),
-    ("Pictures of maps and soldiers", [[engine("make_bot_animation_pack")], [engine("render_ui_assets"), finish("touch")], [engine("make_artwork_shots"), ("artwork_with_bridge", P, ["{python}", "{installer}/finish.py", "artwork"])]] + [[engine("make_map_previews", "--only=" + ",".join(MAPS[i::4]), label=f"make_map_previews_{i + 1}")] for i in range(4)]),
+    ("Pictures of maps and soldiers", [[engine("make_bot_animation_pack")], [engine("make_viewmodel_animations")], [engine("render_ui_assets"), finish("touch")], [engine("make_artwork_shots"), ("artwork_with_bridge", P, ["{python}", "{installer}/finish.py", "artwork"])]] + [[engine("make_map_previews", "--only=" + ",".join(MAPS[i::4]), label=f"make_map_previews_{i + 1}")] for i in range(4)]),
     ("Preparing the maps", [[tool("export_skirmish_slides"), ("imports_again", P, ["{python}", "{installer}/finish.py", "imports"]), tool("bake_maps")]]),
 ]
 

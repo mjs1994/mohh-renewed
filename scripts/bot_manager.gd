@@ -132,10 +132,13 @@ func prepare_dropped_guns(staged):
 	if indices.empty():
 		for i in range(ALLIES_LOADOUTS.size()):
 			for spec in [ALLIES_LOADOUTS[i], AXIS_LOADOUTS[i % AXIS_LOADOUTS.size()]]: indices.append(game.player.find_weapon_index(spec.weapon))
+	preload("res://scripts/load_slice.gd").mark(self, "soldiers placed")
 	var building = game.player.prepare_spare_viewmodels(indices, staged)
 	if building is GDScriptFunctionState: yield(building, "completed")
+	preload("res://scripts/load_slice.gd").mark(self, "spare guns")
 	building = _prepare_kill_models(indices, staged)
 	if building is GDScriptFunctionState: yield(building, "completed")
+	preload("res://scripts/load_slice.gd").mark(self, "dropped gun models")
 
 # Every kill drops a gun and most bots throw grenades. Reading those models from storage at that moment froze the Vita for
 # 90-230 ms (24 December profile), so they are loaded here and kept for the match.

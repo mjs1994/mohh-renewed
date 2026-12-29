@@ -1,32 +1,10 @@
 extends Reference
-# Vita only. The engine draws on a second CPU core (tools/vita_render_thread.py). While user://render_thread.pending exists the
-# engine treats a run that dies as a failure of that feature and starts the next one on the old single-thread path.
-# The engine covers start-up; this covers map loading and the first seconds of play, where new shaders are compiled.
-const PENDING = "user://render_thread.pending"
-const FAILED = "user://render_thread.failed"
-const STATE = "user://render_thread.txt"
-const SETTLE_SECONDS = 10.0
+# Vita only. The engine draws on a second CPU core (tools/vita_render_thread.py) and, after a run that ended before it was
+# confirmed stable, starts the next one on the old single-thread path: 15-20 frames a second instead of 30. Closing the game
+# while it loaded counted as such a run. Drawing on the second core has proved safe, so that record is dropped as soon as
+# the game is up. Holding L at start-up, or a file user://render_thread.off, still selects the old path.
 
-static func threaded():
-	if not OS.get_name() in ["Vita", "PSVita"]: return false
-	var file = File.new()
-	if file.open(STATE, File.READ) != OK: return false
-	var on = file.get_line().begins_with("render thread on")
-	file.close()
-	return on
-
-static func begin(what):
-	if not threaded(): return
-	var file = File.new()
-	if file.open(PENDING, File.WRITE) == OK:
-		file.store_line(str(what))
-		file.close()
-
-# Call when the map is up; the marker goes once play has been stable for a while.
-static func settle(tree):
-	if not threaded(): return
-	yield(tree.create_timer(SETTLE_SECONDS), "timeout")
+static func forget():
 	var dir = Directory.new()
-	if dir.file_exists(PENDING): dir.remove(PENDING)
-	# A full map played: earlier single failures no longer count.
-	if dir.file_exists(FAILED): dir.remove(FAILED)
+	for path in ["user://render_thread.pending", "user://render_thread.failed"]:
+		if dir.file_exists(path): dir.remove(path)

@@ -121,9 +121,11 @@ func load_map(staged = false):
 			orig_col.prebuilt_triangle_count = int(river.original_triangles)
 			river_cache_applied = true
 		add_child(orig_col)
+		LoadSlice.mark(self, "map scene made")
 		if staged:
 			var collision_build = _runtime_profiler.run_task(orig_col, "build_staged", [], "map.editable_collision_build")
 			if collision_build is GDScriptFunctionState: yield(collision_build, "completed")
+		LoadSlice.mark(self, "editable collision")
 		triangle_count = orig_col.triangle_count
 		vertex_count = int(metadata.vertices)
 		collision_visuals = [orig_col.get_node("CollisionSource")]
@@ -146,6 +148,7 @@ func load_map(staged = false):
 					var policy_state = preload("res://scripts/texture_policy.gd").apply(scenery, staged, get_tree())
 					if policy_state is GDScriptFunctionState: yield(policy_state,"completed")
 					if profiler_policy_1 > 0: _runtime_profiler.add_time("load.texture_policy", OS.get_ticks_usec() - profiler_policy_1)
+		LoadSlice.mark(self, "scenery and textures")
 		editable.free()
 		is_map_loaded = true
 		var features = _runtime_profiler.run_task(self, "_setup_map_features", [staged], "map.features")
@@ -166,6 +169,22 @@ func load_map(staged = false):
 		file.close()
 		loading_map = false
 		return false
+	var has_scenery = ResourceLoader.exists("res://assets/maps/" + map_id + "/scenery.glb")
+	# The bake holds the finished list (tools/bake_map_runtime.gd), so it need not be decoded triangle by triangle.
+	var cached = runtime_cache_data.get("collision", {})
+	if has_scenery and cached.get("faces") is PoolVector3Array and int(cached.get("triangles", 0)) == triangle_count:
+		file.close()
+		water_collision_faces_removed = int(cached.removed)
+		var baked_body = StaticBody.new()
+		baked_body.name = "OriginalCollision"
+		add_child(baked_body)
+		var baked = preload("res://scripts/collision_builder.gd").install(baked_body,cached.faces,"CollisionShape",staged,get_tree(),_runtime_profiler)
+		if baked is GDScriptFunctionState: yield(baked,"completed")
+		var made = _setup_recovered_scenery(staged)
+		if made is GDScriptFunctionState: yield(made,"completed")
+		is_map_loaded = true
+		loading_map = false
+		return true
 	var vertices = PoolVector3Array()
 	vertices.resize(vertex_count)
 	var decode_budget = OS.get_ticks_msec()
@@ -211,7 +230,6 @@ func load_map(staged = false):
 	var installed = preload("res://scripts/collision_builder.gd").install(body,PoolVector3Array(faces),"CollisionShape",staged,get_tree(),_runtime_profiler)
 	if installed is GDScriptFunctionState: yield(installed,"completed")
 	var scenery_path = "res://assets/maps/" + map_id + "/scenery.glb"
-	var has_scenery = ResourceLoader.exists(scenery_path)
 	if not has_scenery:
 		for mat in groups:
 			var tool = SurfaceTool.new()
@@ -232,19 +250,23 @@ func load_map(staged = false):
 			add_child(instance)
 			collision_visuals.append(instance)
 	else:
-		var packed = _map_resource(scenery_path, true)
-		if packed is PackedScene:
-			scenery = _instance_resource(packed)
-			add_child(scenery)
-			var profiler_policy_2 = OS.get_ticks_usec() if is_instance_valid(_runtime_profiler) and _runtime_profiler.enabled else 0
-			var policy_state = preload("res://scripts/texture_policy.gd").apply(scenery, staged, get_tree())
-			if policy_state is GDScriptFunctionState: yield(policy_state,"completed")
-			if profiler_policy_2 > 0: _runtime_profiler.add_time("load.texture_policy", OS.get_ticks_usec() - profiler_policy_2)
-			var features = _runtime_profiler.run_task(self, "_setup_map_features", [staged], "map.features")
-			if features is GDScriptFunctionState: yield(features, "completed")
+		var made = _setup_recovered_scenery(staged)
+		if made is GDScriptFunctionState: yield(made,"completed")
 	is_map_loaded = true
 	loading_map = false
 	return true
+
+func _setup_recovered_scenery(staged):
+	var packed = _map_resource("res://assets/maps/" + map_id + "/scenery.glb", true)
+	if packed is PackedScene:
+		scenery = _instance_resource(packed)
+		add_child(scenery)
+		var profiler_policy_2 = OS.get_ticks_usec() if is_instance_valid(_runtime_profiler) and _runtime_profiler.enabled else 0
+		var policy_state = preload("res://scripts/texture_policy.gd").apply(scenery, staged, get_tree())
+		if policy_state is GDScriptFunctionState: yield(policy_state,"completed")
+		if profiler_policy_2 > 0: _runtime_profiler.add_time("load.texture_policy", OS.get_ticks_usec() - profiler_policy_2)
+		var features = _runtime_profiler.run_task(self, "_setup_map_features", [staged], "map.features")
+		if features is GDScriptFunctionState: yield(features, "completed")
 
 func _setup_map_features(staged = false):
 	water_materials.clear()
@@ -288,6 +310,7 @@ func _setup_map_features(staged = false):
 				if policy_state is GDScriptFunctionState: yield(policy_state,"completed")
 				if profiler_policy_5 > 0: _runtime_profiler.add_time("load.texture_policy", OS.get_ticks_usec() - profiler_policy_5)
 		if staged: yield(get_tree(), "idle_frame")
+		LoadSlice.mark(self, "scenery textures, foliage, details")
 		find_water_materials(scenery)
 		if map_id.begins_with("h2_"):
 			_bias_h2_overlays(scenery)
@@ -304,15 +327,18 @@ func _setup_map_features(staged = false):
 			if river_build is GDScriptFunctionState: yield(river_build, "completed")
 		if map_id == "h2_2_581":
 			_stabilize_monastery_paths(scenery)
+		LoadSlice.mark(self, "water and river")
 		var collision_build = _runtime_profiler.run_task(self, "_setup_scenery_collision", [staged], "map.scenery_collision_build")
 		if collision_build is GDScriptFunctionState: yield(collision_build, "completed")
 		if staged: yield(get_tree(), "idle_frame")
+		LoadSlice.mark(self, "scenery collision")
 		_setup_sky()
 		if staged: yield(get_tree(), "idle_frame")
 		_setup_foliage()
 		_setup_source_smoke()
 		var visibility_setup = setup_map_visibility(staged)
 		if visibility_setup is GDScriptFunctionState: yield(visibility_setup, "completed")
+		LoadSlice.mark(self, "sky, smoke, chunks")
 
 func setup_map_visibility(staged = false):
 	if not allow_map_visibility or not is_instance_valid(scenery): return false
@@ -546,10 +572,10 @@ func _setup_scenery_collision(staged = false):
 	var body = Spatial.new()
 	body.name = "SceneryBody"
 
-	var faces = []
-	var surface_faces = {}
-	var collected = _collect_scenery_faces(scenery, Transform(), faces, surface_faces, staged)
-	if collected is GDScriptFunctionState: yield(collected, "completed")
+	var surface_faces = runtime_cache_data.get("scenery", {})
+	if surface_faces.empty():
+		var collected = _collect_scenery_faces(scenery, Transform(), [], surface_faces, staged)
+		if collected is GDScriptFunctionState: yield(collected, "completed")
 	scenery.add_child(body)
 	for kind in surface_faces:
 		var material_body = StaticBody.new()

@@ -240,6 +240,7 @@ class Window(tk.Tk):
         self.changes.config(state="disabled")
 
         Button(self, "Check for updates", self.look_for_update, size=9).place(relx=1.0, x=-20, y=18, anchor="ne")
+        Button(self, "Join the Discord", lambda: webbrowser.open("https://discord.gg/ve36VS72Tv"), size=9).place(x=20, y=18, anchor="nw")
         self.protocol("WM_DELETE_WINDOW", self.leave)
         self.needs = []; self.look_at_mac()
         self.recall(); self.ready_to_save = True

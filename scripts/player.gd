@@ -46,6 +46,8 @@ const ADS_FOV = 18.0
 const AIMED_FOV_MIN = 18.0 # Original maximum zoom.
 const AIMED_FOV_MAX = 60.0 # Comfortable minimum zoom for desktop displays.
 const STEP_HEIGHT = 0.36
+# The Vita moves in 15 Hz ticks and stairs were a struggle there, so it may step a little higher.
+var step_height = 0.44 if OS.get_name() in ["Vita", "PSVita"] else STEP_HEIGHT
 const FLOOR_ANGLE = 1.117 # 64 degrees: the original's player walks up its 60 degree stairs (Airfield tunnel, Italy City)
 const FLOOR_SNAP = 0.40
 const SteepStart = preload("res://scripts/steep_start.gd")
@@ -1901,7 +1903,7 @@ func try_step(horizontal):
 	# A rounded capsule needs enough tread overlap to find its flat landing.
 	horizontal = horizontal.normalized()*max(horizontal.length(),0.18)
 	var start = global_transform
-	var lift = Vector3.UP * STEP_HEIGHT
+	var lift = Vector3.UP * step_height
 	if test_move(start,lift):
 		return false
 	var raised = start
@@ -1911,11 +1913,11 @@ func try_step(horizontal):
 	# Test the landing with the entire capsule, including head clearance above.
 	raised.origin += horizontal
 	var landing = PhysicsTestMotionResult.new()
-	var found = PhysicsServer.body_test_motion(get_rid(),raised,Vector3.DOWN*(STEP_HEIGHT+0.04),true,landing)
+	var found = PhysicsServer.body_test_motion(get_rid(),raised,Vector3.DOWN*(step_height+0.04),true,landing)
 	if not found or landing.get_collision_normal().dot(Vector3.UP) < cos(FLOOR_ANGLE):
 		return false
 	var displacement = lift+horizontal+landing.get_motion()
-	if displacement.y <= 0.01 or displacement.y > STEP_HEIGHT+0.005:
+	if displacement.y <= 0.01 or displacement.y > step_height+0.005:
 		return false
 	global_transform.origin += displacement
 	return true

@@ -97,19 +97,12 @@ func apply_match(staged = false):
 		game.loading_screen.hide_loading()
 		game.player.menu_open = false
 
-# The controller's list shows four rows at a time; with a mouse all six are in reach.
-# A finger has no scroll bar to tell it there is more: it gets every row, as a mouse does.
-func _all_rows():
-	var prompts = preload("res://scripts/menu_prompts.gd")
-	return prompts.mouse_ui(self) or prompts.touch_device()
-
-func _row_box(i):
-	if _all_rows(): return Rect2(500, 324 + i * 30, 432, 30)
-	return Rect2(500, 324 + (i - max(0, selection - 3)) * 36, 432, 36)
+# All six rows on every system: a list that showed four did not say there were more.
+func _row_box(i): return Rect2(500, 324 + i * 30, 432, 30)
 
 func _row_at(point):
 	for i in range(6):
-		if _row_box(i).has_point(point) and Rect2(500, 324, 432, 180).has_point(point) and (_all_rows() or point.y < 468): return i
+		if _row_box(i).has_point(point): return i
 	return -1
 
 func _leave():
@@ -179,17 +172,13 @@ func _draw():
 	var mode_name = game.game_mode_manager.MODE_NAMES[names[mode_index]]
 	var rows = [["Continue", ""], ["Map", game.get_map_label(game.available_maps[map_index])],
 		["Enemies", str(ENEMIES[enemy_index])], ["Time Limit", "%d:00" % (TIMES[time_index] / 60)], ["Game Mode", mode_name], ["Hardcore", "On" if hardcore else "Off"]]
-	var all_rows = _all_rows()
-	var first = 0 if all_rows else max(0, selection - 3)
-	for slot in range(6 if all_rows else 4):
-		var i = first + slot
-		if i >= rows.size(): break
+	for i in range(rows.size()):
 		var box = _row_box(i)
 		draw_line(box.position, box.position + Vector2(432, 0), Color(0.5,0.52,0.48,0.5))
 		if selection == i:
 			draw_rect(box, Color(0.65,0.66,0.62,0.4))
 			preload("res://scripts/pause_options_style.gd").small_brackets(self, box)
-		var y = box.position.y + (24 if all_rows else 27)
+		var y = box.position.y + 24
 		if i == 0:
 			preload("res://scripts/pause_options_style.gd").label(self,"Continue",Vector2(716,y),preload("res://scripts/menu_selection.gd").text(selection==i),true)
 		else:
@@ -208,8 +197,7 @@ func _draw():
 				var cy = box.position.y + box.size.y / 2
 				draw_colored_polygon(PoolVector2Array([Vector2(arrow,cy),Vector2(arrow+12,cy-6),Vector2(arrow+12,cy+6)]),preload("res://scripts/menu_selection.gd").text(true))
 				draw_colored_polygon(PoolVector2Array([Vector2(922,cy),Vector2(910,cy-6),Vector2(910,cy+6)]),preload("res://scripts/menu_selection.gd").text(true))
-	var bottom = 504 if all_rows else 468
-	draw_line(Vector2(500,bottom),Vector2(932,bottom),Color(0.5,0.52,0.48,0.5))
+	draw_line(Vector2(500,504),Vector2(932,504),Color(0.5,0.52,0.48,0.5))
 
 func _center_text(font, text, box, color = Color.white):
 	draw_string(font, Vector2(box.position.x + (box.size.x - font.get_string_size(text).x) / 2, box.position.y + 23), text, color)

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.3
+
+- Vita: closing the game while it loads no longer makes the next start run at half the frame rate.
+- Holland Bridge and Holland Bridge Dusk: the two opened windows can be seen through, not only shot through.
+- The launcher has a button to join the Discord.
+- Vita and controllers: Skirmish shows all its rows.
+- Matches with several kinds of gun load a little faster.
+- The first match loads fewer sounds: about 200 that were never played are no longer read.
+- Maps load faster: collision is prepared in advance, and building it no longer pauses after every small piece.
+- Vita: you can step up slightly higher ledges, to help on stairs.
+- The Linux and Mac downloads can be used in RecompLauncher too.
+
 ## 0.1.2
 
 - Fixed a crash that took a server or a hosted game down when somebody reloaded the shotgun.

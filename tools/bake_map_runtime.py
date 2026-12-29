@@ -7,7 +7,7 @@ OUTPUT = ROOT/'assets/map_runtime'
 
 def dependencies(map_id):
     result = visual_dependencies(map_id)
-    paths = [ROOT/'scripts'/name for name in ['editable_collision.gd','bot_manager.gd','map_floor.gd','gameplay_edits.gd','map_runtime_cache.gd']]
+    paths = [ROOT/'scripts'/name for name in ['editable_collision.gd','bot_manager.gd','map_floor.gd','gameplay_edits.gd','map_runtime_cache.gd','collision_builder.gd','impact_surface.gd','recovered_map.gd']]
     paths += [ROOT/'tools'/name for name in ['bake_map_runtime.gd','runtime_bake_world.gd']]
     paths += list((ROOT/'assets/maps'/map_id).glob('*.json'))
     paths += list((ROOT/'assets/maps'/map_id).glob('collision*'))

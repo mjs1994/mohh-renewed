@@ -244,6 +244,7 @@ func _notification(what):
 
 
 func _ready():
+	render_thread_guard.forget()
 	if dedicated_server: VisualServer.render_loop_enabled=false
 	else: personal_stats=preload("res://scripts/personal_stats.gd").new(saved("personal_stats.json"))
 	_runtime_profiler.game = self
@@ -1131,6 +1132,7 @@ func _preload_map_resources(id):
 				loading_screen.set_progress(0.05 + 0.35 * (float(i) + fraction) / paths.size(), "READING MAP RESOURCES...")
 				yield(get_tree(), "idle_frame")
 				budget_start = OS.get_ticks_msec()
+		LoadSlice.mark(self, "read " + path.get_file())
 		loader = null # the engine counts the file as being read for as long as this lives
 		if seat >= 0 and Engine.has_meta(turn): Engine.remove_meta(turn)
 		yield(get_tree(), "idle_frame")
@@ -1162,8 +1164,8 @@ func load_map_by_id(id, synchronous = true):
 
 		current_map_idx = idx
 
-	render_thread_guard.begin("map " + str(id))
 	resolution_guard.begin("map " + str(id))
+	LoadSlice.start()
 	var label = get_map_label(id)
 
 	if has_node("/root/DebugLogger"):
@@ -1222,8 +1224,10 @@ func load_map_by_id(id, synchronous = true):
 	if not synchronous:
 		var preloading = _runtime_profiler.run_task(self, "_preload_map_resources", [id], "map.resource_preload")
 		if preloading is GDScriptFunctionState: yield(preloading, "completed")
+	LoadSlice.mark(self, "clear and read the rest")
 	var map_loading = _runtime_profiler.run_task(recovered_map, "load_map", [not synchronous], "map.geometry_and_collision")
 	if map_loading is GDScriptFunctionState: yield(map_loading, "completed")
+	LoadSlice.mark(self, "map built")
 	recovered_map.staged_resources.clear()
 	if is_instance_valid(pickup_manager):
 		pickup_manager.reload()
@@ -1257,6 +1261,7 @@ func load_map_by_id(id, synchronous = true):
 
 	if is_instance_valid(loading_screen):
 
+		LoadSlice.mark(self, "own weapons and world on")
 		loading_screen.set_progress(0.52, "DEPLOYING COMBAT OBJECTIVES...")
 
 	if not synchronous and get_tree():
@@ -1288,6 +1293,7 @@ func load_map_by_id(id, synchronous = true):
 
 	if is_instance_valid(loading_screen):
 
+		LoadSlice.mark(self, "objectives, navigation, bots")
 		loading_screen.set_progress(0.56, "ENGAGING THEATER OF WAR...")
 
 	# Clients never spawn bots themselves, so the bot stage above never prepares the soldiers, sounds and dropped guns for them.
@@ -1316,6 +1322,7 @@ func load_map_by_id(id, synchronous = true):
 	if is_instance_valid(loading_screen):
 
 		loading_screen.hide_loading()
+	LoadSlice.mark(self, "client squad and shader warm-up")
 	player.menu_open = prior_menu_open
 
 	if is_instance_valid(player):
@@ -1326,7 +1333,6 @@ func load_map_by_id(id, synchronous = true):
 
 			player.camera.current = true
 
-	render_thread_guard.settle(get_tree())
 	resolution_guard.settle(get_tree())
 	if has_node("/root/DebugLogger"): get_node("/root/DebugLogger").log_event("RESOLUTION", resolution_guard.report(get_viewport()))
 

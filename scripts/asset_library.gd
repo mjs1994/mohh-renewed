@@ -143,7 +143,9 @@ func animations(path):
 		animation_cache_order.erase(path)
 		animation_cache_order.append(path)
 		return animation_cache[path]
-	var scene = load(path).instance()
+	# tools/make_viewmodel_animations.gd: the same clips without the mesh and textures beside them.
+	var slim = path.get_basename() + "_anims.scn"
+	var scene = load(slim if ResourceLoader.exists(slim) else path).instance()
 	var source = find_type(scene, "AnimationPlayer")
 	var result = {}
 	if source:
