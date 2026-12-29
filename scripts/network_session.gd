@@ -1490,10 +1490,15 @@ remote func submit_reload(weapon_index, phase = "start"):
 	if multiplayer.is_network_server():
 		server_process_reload(multiplayer.get_rpc_sender_id(), weapon_index, phase)
 
+static func _clip_length(clips, action, otherwise):
+	for name in [action + "_mp", action]:
+		if clips.has(name): return clips[name].length
+	return otherwise
+
 func server_process_reload(id, weapon_index, phase = "start"):
 	if transfer.busy(): return
 	var state = states.get(id, {})
-	if state.empty() or int(state.get("weapon", -1)) != int(weapon_index):
+	if state.empty() or int(state.get("weapon", -1)) != int(weapon_index) or int(weapon_index) < 0 or int(weapon_index) >= game.weapons.size():
 		return
 	var weapon_id = game.weapons[int(weapon_index)].id
 	var balance = game.player.weapon_balance.get(weapon_id, {})
@@ -1507,11 +1512,10 @@ func server_process_reload(id, weapon_index, phase = "start"):
 			server_shell_reload.erase(id)
 			server_reload_until[id] = 0.0
 			return
-		var vm = game.player._get_or_create_viewmodel(weapon_index)
-		var start_clip = vm.action_clip(vm.arms_animation, "reload_start")
-		var loop_clip = vm.action_clip(vm.arms_animation, "reload_loop")
-		var start_time = vm.arms_animation.get_animation(start_clip).length
-		var loop_time = vm.arms_animation.get_animation(loop_clip).length
+		# From the animation file itself. This side need not carry the gun: asking its own hands for it took the server down.
+		var clips = get_node("/root/AssetLibrary").animations(game.weapons[int(weapon_index)].arms_animations)
+		var start_time = _clip_length(clips, "reload_start", 0.5)
+		var loop_time = _clip_length(clips, "reload_loop", 0.5)
 		if phase == "start" and int(ammo.loaded) < capacity and int(ammo.reserve) > 0:
 			if not server_shell_reload.has(id):
 				server_shell_reload[id] = {"next": server_shell_clock + start_time + loop_time, "loop": loop_time}

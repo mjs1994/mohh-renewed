@@ -86,6 +86,7 @@ const _DIAG_INTERVAL := 0.25  # 4 Hz for diagnostics
 
 func use_binding_text():
 	if OS.get_name() in ["Vita","PSVita","Switch"]: return "D-PAD UP"
+	if preload("res://scripts/menu_prompts.gd").touch_prompts(): return "HAND" # the button on the glass
 	if get_viewport().has_meta("pad"): return "D-PAD UP" if get_viewport().get_meta("pad") else "F"
 	if not Engine.has_meta("menu_pad"): return "F / D-PAD UP"
 	return "D-PAD UP" if Engine.get_meta("menu_pad") else "F"

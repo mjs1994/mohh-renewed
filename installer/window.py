@@ -55,6 +55,13 @@ def heading(parent, text, size=15, colour=BRASS):
     return label(parent, text, colour, size * 2 // 3, True)
 
 
+def changelog():
+    """CHANGELOG.md as (kind, text): a version's heading, or one change."""
+    try: lines = (Path(__file__).with_name("CHANGELOG.md")).read_text(encoding="utf8").splitlines()
+    except OSError: return []
+    return [("version", "Version " + line[3:]) if line.startswith("## ") else ("item", "•  " + line[2:]) for line in lines if line.startswith(("## ", "- "))]
+
+
 def version():
     found = re.search(r'config/version="([^"]+)"', (build.ROOT / "project.godot").read_text(encoding="utf8"))
     return found[1] if found else ""
@@ -167,7 +174,7 @@ class Window(tk.Tk):
         stack = tk.Frame(self, bg=BACK, padx=20, pady=12); stack.pack(fill="both", expand=True)
         stack.rowconfigure(0, weight=1); stack.columnconfigure(0, weight=1)
         self.pages, self.tabs = {}, {}
-        for name in ("Game", "Manage", "Log"):
+        for name in ("Game", "Manage", "Log", "Changelog"):
             self.pages[name] = tk.Frame(stack, bg=BACK); self.pages[name].grid(row=0, column=0, sticky="nsew")
             tab = tk.Frame(bar, bg=BACK, cursor="hand2", takefocus=True); tab.pack(side="left", padx=22)
             words = tk.Label(tab, bg=BACK, bd=0, font=(FONT, 11, "bold")); words.pack(pady=(4, 2))
@@ -223,6 +230,14 @@ class Window(tk.Tk):
 
         self.log = tk.Text(self.pages["Log"], bg=PANEL, fg=TEXT, insertbackground=TEXT, state="disabled", wrap="word", bd=0, padx=10, pady=8, font=("Consolas" if sys.platform == "win32" else "Menlo", 9))
         self.log.pack(fill="both", expand=True)
+
+        self.changes = tk.Text(self.pages["Changelog"], bg=PANEL, fg=TEXT, bd=0, padx=18, pady=12, wrap="word", font=(FONT, 10))
+        self.changes.pack(fill="both", expand=True)
+        self.changes.tag_configure("version", font=(FONT, 12, "bold"), foreground=BRASS, spacing1=10, spacing3=4)
+        self.changes.tag_configure("item", lmargin1=8, lmargin2=20, spacing3=2)
+        for line in changelog():
+            self.changes.insert("end", line[1] + "\n", line[0])
+        self.changes.config(state="disabled")
 
         Button(self, "Check for updates", self.look_for_update, size=9).place(relx=1.0, x=-20, y=18, anchor="ne")
         self.protocol("WM_DELETE_WINDOW", self.leave)

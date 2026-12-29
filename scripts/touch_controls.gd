@@ -94,19 +94,21 @@ func _layout():
 		"reload": {"pos": Vector2(w - 256, h - 108), "r": 36.0, "mode": "tap", "action": "reload_weapon"},
 		"melee": {"pos": Vector2(w - 272, h - 202), "r": 32.0, "mode": "tap", "action": "melee"},
 		"sprint": {"pos": Vector2(STICK_HOME.x, h - STICK_HOME.y - 156), "r": 48.0, "mode": "toggle", "action": "sprint"},
-		"use": {"pos": Vector2(w - 370, h - 142), "r": 38.0, "mode": "hold", "action": "use", "needs_use": true},
+		"use": {"pos": Vector2(w - 272, h - 290), "r": 38.0, "mode": "hold", "action": "use", "needs_use": true},
 		"pause": {"pos": Vector2(218, 92), "r": 28.0, "mode": "pause", "action": "pause"},
 		"primary": {"pos": Vector2(w * 0.5 - 84, h - 38), "r": 36.0, "mode": "slot", "slot": 0, "shape": "square"},
 		"secondary": {"pos": Vector2(w * 0.5, h - 38), "r": 36.0, "mode": "slot", "slot": 1, "shape": "square"},
 		"grenade": {"pos": Vector2(w * 0.5 + 84, h - 38), "r": 36.0, "mode": "slot", "slot": 2, "shape": "square"}}
 	_place_pause()
 
-# Under the health bar, wherever the game on screen has put it.
+# Under the health bar, wherever the game on screen has put it. Heroes 2 shows no health bar: there, over the stamina bar.
 func _place_pause():
 	if game == null or not is_instance_valid(game) or not is_instance_valid(game.hud) or not is_instance_valid(game.hud.health_bar): return
-	var bar = game.hud.health_bar.get_global_rect()
+	var h2 = game.hud.style == game.hud.Style.HEROES2
+	var bar = game.hud.health_bar.get_global_rect() # in Heroes 2 that panel draws only the stamina bar, upright at its left edge
 	if bar.position.x >= 0.0 and bar.position.y >= 0.0 and bar.end.y < screen.y * 0.5:
-		buttons.pause.pos = Vector2(bar.position.x + 36.0, bar.end.y + 34.0)
+		# (the radar is just left of the upright bar, so the button leans a little to the right)
+		buttons.pause.pos = Vector2(bar.position.x + 22.0, bar.position.y - 30.0) if h2 else Vector2(bar.position.x + 36.0, bar.end.y + 34.0)
 
 # Grenades and rocket launchers: Auto Shoot leaves them alone, so the thumb keeps its button.
 func _by_hand_only():
@@ -128,7 +130,7 @@ func button_visible(name):
 	var b = buttons[name]
 	if name == "fire" and auto_fire and is_instance_valid(game.player): return _by_hand_only()
 	if b.get("needs_use", false):
-		return is_instance_valid(game.player) and game.player.can_use_objective()
+		return is_instance_valid(game.player) and game.player.can_use_something() # an objective, or a gun on the ground
 	return true
 
 func _process(delta):
