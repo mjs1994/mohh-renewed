@@ -171,7 +171,7 @@ func _since(): return elapsed - page_since - (CAMERA_HOLD if page == 0 else 0.0)
 func covers_world():
 	if not active or not campaign or elapsed < CAMERA_HOLD: return false
 	var pages = campaign_pages()
-	return not pages.empty() and pages[int(min(page, pages.size() - 1))][0] != "squad"
+	return not pages.empty()
 
 func draw_part(sheet, _part):
 	if not covers_world() or pen == null: return
@@ -188,7 +188,7 @@ func _draw_campaign(pages):
 	var now = pages[int(min(page, pages.size() - 1))]
 	var which = str(result_mode.result.game)
 	var since = _since()
-	if now[0] == "squad": return false
+	var me = multiplayer.get_network_unique_id() if multiplayer.has_network_peer() else 1
 	pen.begin(self, which)
 	if which == "h1":
 		pen.cover(Color.black)
@@ -199,6 +199,7 @@ func _draw_campaign(pages):
 				Pages.h1.results_marks(pen, result_mode, 100.0)
 				Pages.h1.new_award(pen, now[1], since)
 			"end": Pages.h1.campaign_end(pen, result_mode.result.mission)
+			"squad": Pages.h1.squad(pen, game.main_menu.settings_background, rows, me)
 		pen.prompts([["CONTINUE", "accept"]])
 	else:
 		pen.cover(Color(0.05, 0.06, 0.03))
@@ -206,16 +207,17 @@ func _draw_campaign(pages):
 		if page != 0: Pages.h2.results_marks(pen, result_mode, 100.0)
 		if now[0] == "statistics": Pages.h2.statistics(pen, result_mode, since)
 		elif now[0] == "award": Pages.h2.new_award(pen, now[1], since)
+		elif now[0] == "squad": Pages.h2.squad(pen, rows, me)
 		pen.hot = []
 		if page == 0: pen.prompts([["CONTINUE", "accept"]], 240, pen.DARK, 66)
 		else: pen.prompts([["CONTINUE", "accept"]])
 	pen.finish()
-	return true
 
 func finish(quit_match = false):
 	if not active: return
 	var result = result_mode.result if campaign and is_instance_valid(result_mode) else {}
 	var finale = "" if quit_match else CampaignData.finale(result)
+	var seen = seen_mode
 	reset()
 	if quit_match or not game.network_session.active:
 		var campaign = game.game_mode_manager.current_mode_id == "campaign"
@@ -227,6 +229,7 @@ func finish(quit_match = false):
 				if finale != "": game.main_menu.campaign_setup.play(finale)
 			else: game.main_menu.open_skirmish_setup()
 	elif not game.network_session.resume_after_results():
+		seen_mode = seen # the host goes on saying the match is over: these results are not shown again
 		game.network_session.match_running = false
 		game.bot_manager.clear_bots()
 		game.hud.reset_match_ui()
@@ -265,7 +268,7 @@ func _process(delta):
 
 # The page itself is drawn when it opens, and while a mouse may be over its buttons; the marks until they lie still.
 func _refresh_pages():
-	var now = [page, elapsed < CAMERA_HOLD, page_key.hash()]
+	var now = [page, elapsed < CAMERA_HOLD, page_key.hash(), rows.hash()]
 	if now != drawn or not covers_world() or preload("res://scripts/menu_prompts.gd").mouse_ui(self):
 		update()
 		settled = false
@@ -296,7 +299,12 @@ func _draw():
 		draw_string(title_font, Vector2(449, 25), "00:00", Color.white)
 		return
 	var pages = campaign_pages()
-	if not pages.empty() and _draw_campaign(pages): return
+	if not pages.empty():
+		_draw_campaign(pages)
+		return
+	if campaign: # the result is still on its way from the host: never the score table of the other modes
+		draw_rect(preload("res://scripts/display_layout.gd").background_rect(self), Color.black)
+		return
 	if not campaign and is_instance_valid(game.performance_options) and game.performance_options.match_style() == 1:
 		var Scores = preload("res://scripts/scoreboard_h2.gd")
 		if pen == null: pen = preload("res://scripts/menu_pen.gd").new()

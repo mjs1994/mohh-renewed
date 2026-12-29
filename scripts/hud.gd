@@ -414,6 +414,9 @@ func show_scoreboard(value):
 			if is_instance_valid(child):
 				child.visible = scoreboard_hidden[child]
 		scoreboard_hidden.clear()
+		# What was showing when it opened may be long over (the warmup's line): say it anew at once.
+		scoreboard.visible = false
+		if is_instance_valid(player): _update_game_mode(0.0, player.get_parent())
 	if is_instance_valid(player):
 		player.update_weapon_guard()
 		if player.is_dead: player.weapon_pivot.visible=false

@@ -324,6 +324,22 @@ static func statistics(pen, mode, _now):
 		dots(pen, 120, y + 15, 240)
 		y += 20
 
+# Everybody who played a mission together, after the figures.
+static func squad(pen, rows, me):
+	pen.cover(Color(0, 0, 0, 0.6))
+	var height = 66 + rows.size() * 20
+	card_box(pen, 104, 44, 272, height)
+	pen.words("stencil_12", "SQUAD", 120, 53)
+	pen.draw("stars", 322, 53.5)
+	for column in [["Kills", 224], ["Deaths", 270], ["Score", 316]]: pen.words("typewriter_13", column[0], column[1], 80, pen.DARK, 40, 1)
+	dots(pen, 120, 95, 240)
+	for i in range(rows.size()):
+		var y = 100 + i * 20
+		var ink = pen.DARK if int(rows[i].peer_id) != me else Color(0.45, 0.12, 0.08)
+		pen.words("typewriter_13", str(rows[i].get("name", "")), 120, y, ink)
+		for column in [["kills", 224], ["deaths", 270], ["score", 316]]: pen.words("typewriter_13", str(int(rows[i].get(column[0], 0))), column[1], y, ink, 40, 1)
+		dots(pen, 120, y + 15, 240)
+
 static func new_award(pen, award, _now):
 	pen.cover(Color(0, 0, 0, 0.6))
 	pen.draw("award", 0, 0)

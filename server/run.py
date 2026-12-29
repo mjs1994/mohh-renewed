@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Runs everything on the server: the finder and one dedicated game for each file in games/. Whatever stops is started again."""
-import os, signal, subprocess, sys, time
+import os, shutil, signal, subprocess, sys, time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -10,7 +10,8 @@ stopping = False
 def commands():
     found = {"finder": [sys.executable, "-u", str(HERE / "finder.py"), *os.environ.get("MOH_FINDER_OPTIONS", "").split()]}
     for config in sorted((HERE / "games").glob("*.json"))[:8]:
-        found[config.stem] = [str(HERE / "godot-server.x86_64"), "--main-pack", str(HERE / "heroes-server.pck"), "--", "--dedicated", f"--server-config={config}"]
+        # Line by line into the journal: held back, the last lines before a crash are lost with it.
+        found[config.stem] = (["stdbuf", "-oL"] if shutil.which("stdbuf") else []) + [str(HERE / "godot-server.x86_64"), "--main-pack", str(HERE / "heroes-server.pck"), "--", "--dedicated", f"--server-config={config}"]
     return found
 
 def start(name, command):

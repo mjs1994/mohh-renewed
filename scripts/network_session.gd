@@ -55,6 +55,7 @@ var received_snapshot_sequence = -1
 var received_bot_sequence = -1
 var pending_bot_snapshot={}
 var history = preload("res://scripts/network_history.gd").new()
+var bot_history = preload("res://scripts/network_history.gd").new() # by bot_id: a guest sees bots as late as players
 var peer_rtt = {}
 var latency_probes = {}
 var probe_timer = 0.0
@@ -215,6 +216,7 @@ func leave_session():
 	transport_kind = "enet"
 	match_epoch = 0
 	history.clear()
+	bot_history.clear()
 	peer_rtt.clear()
 	pings = {}
 	latency_probes.clear()
@@ -330,6 +332,8 @@ func _profile_body_process(delta):
 			var history_now = OS.get_ticks_msec()/1000.0
 			for peer in states:
 				if int(server_health.get(peer,100)) > 0: history.record(int(peer),states[peer],history_now)
+			for bot in game.bot_manager.active_bots:
+				if is_instance_valid(bot) and not bot.is_dead: bot_history.record(bot.bot_id,{"position":bot.global_transform.origin,"crouched":bot.actor.crouched},history_now)
 			if multiplayer.get_network_connected_peers().size() > 0:
 				snapshot_sequence += 1
 				_send_snapshots()
@@ -1393,7 +1397,7 @@ func _server_apply_weapon_hit(id, state, start, balance, shooter, cast, distance
 		var damage = game.scale_combat_damage(raw_damage_override) if raw_damage_override>=0 else game.weapon_hit_damage(str(game.weapons[int(state.weapon)].id),start.distance_to(cast.position),float(balance.get("damage",34)),region)
 		if "bot_id" in cast.collider:
 			var bot = cast.collider
-			var bot_headshot = not explosive and preload("res://scripts/hit_region.gd").is_headshot(bot, cast.position)
+			var bot_headshot = not explosive and bool(cast.get("headshot",preload("res://scripts/hit_region.gd").is_headshot(bot, cast.position)))
 			var old_hp = bot.health
 			if bot.take_hit(damage, shooter):
 				var applied = old_hp - bot.health
@@ -1815,6 +1819,7 @@ remotesync func rpc_launch_match(map_id, mode_id, fill_target = 0, hardcore = fa
 			for field in ["score","kills","deaths","damage","headshots"]: entry[field]=0
 		bot_fill_target = clamp(int(fill_target),0,32) if mode_id != "campaign" else 0
 		history.clear()
+		bot_history.clear()
 		ready_peers.clear()
 		pending_deployments.clear()
 		for peer in states:
@@ -1903,7 +1908,18 @@ func server_compensated_cast(shooter_id,start,direction,distance,excluded):
 		if not hit.empty():
 			hit.collider = body
 			candidates.append(hit)
-	# Keep current scenery/bots as occluders; never move live physics bodies.
+	# A guest aimed at the bot as it was shown, a moment ago; the host's own player sees them where they are.
+	if shooter_id != 1:
+		for body in game.bot_manager.active_bots:
+			if not is_instance_valid(body) or body.is_dead or body.health <= 0: continue
+			var pose = bot_history.pose(body.bot_id,now-delay)
+			if pose.empty(): continue
+			ignored.append(body)
+			var hit = history.capsule_hit(start,direction,distance,pose)
+			if not hit.empty():
+				hit.collider = body
+				candidates.append(hit)
+	# Keep current scenery as an occluder; never move live physics bodies.
 	var cast = game.get_world().direct_space_state.intersect_ray(start,start+direction*distance,ignored,6)
 	var nearest = start.distance_to(cast.position) if cast else distance
 	for hit in candidates:

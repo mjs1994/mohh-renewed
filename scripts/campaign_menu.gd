@@ -108,7 +108,7 @@ func card():
 	if page == "record":
 		var names = []
 		for name in RECORD_NAMES: names.append([name, ""])
-		return {"title": "RECORDS", "rows": names, "note": RECORD_NOTES[selection]}
+		return {"title": "RECORDS", "rows": names, "note": RECORD_NOTES[selection] if RECORDS[selection] != "films" else "The films of the %s campaign." % ("Heroes 2" if which == "h2" else "Heroes")}
 	if page == "split":
 		return {"title": "SPLIT SCREEN", "rows": [["Campaign", "Co-op"], ["Skirmish", "Any mode, bots"], ["Multiplayer", "Join a game"]], "note": ["Play the missions together, against the same enemies.", "Fight each other or together against bots, in every mode.", "Everyone joins the same game, each as a player of their own."][selection]}
 	if page == "seats":

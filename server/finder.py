@@ -77,6 +77,8 @@ class Finder:
         row.update({k: max(0, min(65535, int(info.get(k, 0)))) for k in ("port", "players", "max")})
         lan = [str(ip)[:15] for ip in ask.get("lan", [])[:4]] if isinstance(ask.get("lan"), list) else []
         old = self.games.get(number, {})
+        if ask.get("server"):   # a game that was started again has a new key: its old line must not stay beside it
+            for other in [k for k, g in self.games.items() if k != number and g["server"] and g["at"][0] == address[0] and g["row"]["port"] == row["port"]]: del self.games[other]
         self.games[number] = {"tried": old.get("tried", -PROBE), "answered": old.get("answered"), "at": address, "seen": now, "row": row, "server": bool(ask.get("server")), "lan": lan, "lan_port": int(ask.get("lan_port", 0))}
         self.say(address, t="ok", id=number)
         self.try_server(self.games[number], now)

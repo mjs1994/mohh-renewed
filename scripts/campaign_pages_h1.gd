@@ -277,6 +277,19 @@ static func _films(menu, pen):
 	switch(menu, pen, 184, 188)
 	pen.prompts([["SELECT", "accept"], ["BACK", "cancel"]])
 
+# Everybody who played a mission together, after the results.
+static func squad(pen, ground, rows, me):
+	pen.draw(ground, 0, 0)
+	pen.words("moh_14", "SQUAD", 14, 11)
+	for column in [["NAME", 70, 0], ["KILLS", 250, 1], ["DEATHS", 310, 1], ["SCORE", 370, 1]]: pen.words("moh_11", column[0], column[1], 66, pen.GOLD, 50, column[2])
+	line(pen, 60, 82, 370, 0.8)
+	for i in range(rows.size()):
+		var y = 84 + i * 18
+		if int(rows[i].peer_id) == me: highlight(pen, 64, y + 1, 362, 16)
+		pen.words("moh_10", str(rows[i].get("name", "")), 70, y + 2.5)
+		for column in [["kills", 250], ["deaths", 310], ["score", 370]]: pen.words("moh_10", str(int(rows[i].get(column[0], 0))), column[1], y + 2.5, Color.white, 50, 1)
+		line(pen, 60, y + 18, 370, 0.5)
+
 # The button that changes between the two games' records; left, right, L and R do the same.
 static func switch(menu, pen, x, y, face = "moh_8", on = Color8(235, 235, 235), on_ink = Color8(40, 40, 40), off = Color(0, 0, 0, 0.55), off_ink = Color.white):
 	for i in range(2):
