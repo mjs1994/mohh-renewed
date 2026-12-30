@@ -36,7 +36,7 @@ var psp_tab_selected = false
 var psp_servers = false # off in the game for now; the tests switch it on
 const PSP_TAB = Rect2(28,60,250,42)
 var display_callsign = "Soldier"
-# While a game is being joined: the ring the PSP servers page uses, which draws its words through centred() and `lobby`.
+# While a game is being joined: a turning ring (busy_overlay.gd), which draws its words through centred() and `lobby`.
 var busy
 var lobby
 var connecting = ""
