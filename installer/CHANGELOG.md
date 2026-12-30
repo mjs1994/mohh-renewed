@@ -11,6 +11,7 @@
 - Maps load faster: collision is prepared in advance, and building it no longer pauses after every small piece.
 - Vita: you can step up slightly higher ledges, to help on stairs.
 - The Linux and Mac downloads can be used in RecompLauncher too.
+- Windows: the download is now a folder instead of a single program, which some virus scanners wrongly flagged. Extract the zip, then double-click `Start Installer.cmd`.
 
 ## 0.1.2
 

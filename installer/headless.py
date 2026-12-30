@@ -15,6 +15,8 @@ def main(arguments):
     given = dict(a.split("=", 1) for a in arguments if a.startswith("--") and "=" in a)
     data = Path(given.get("--out") or os.environ.get("RECOMPLAUNCHER_DATA") or HERE.parent.parent / "data").resolve()
     os.environ["HEROES_TOOLS"] = str(data / "tools")   # before build is imported
+    for name in ("PYTHONHOME", "PYTHONPATH"): os.environ.pop(name, None)   # the programs the build starts must use ours
+    os.environ.update(PYTHONDONTWRITEBYTECODE="1", PYTHONIOENCODING="utf8")
     sys.path.insert(0, str(HERE))
     import build, finished, recipe, workspace
     from iso import Disc, DiscError

@@ -16,7 +16,7 @@ The installer checks both discs, then makes the game from them on your computer.
 
 Take the download for your computer, unpack it and start it.
 
-- **Windows** (64-bit): double-click `HeroesRenewed.exe`. The release zip with the same program also works in [RecompLauncher](https://recomplauncher.com).
+- **Windows** (64-bit): extract the whole zip, then double-click `Start Installer.cmd`. The same zip also works in [RecompLauncher](https://recomplauncher.com).
 - **Linux** (64-bit PC with a desktop): unpack, double-click `Heroes Renewed Installer` (allow it if asked), or run `./start-installer.sh`.
 - **Mac** (Apple silicon only): unpack, double-click `Heroes Renewed Installer`. macOS refuses the first time: open System Settings, Privacy & Security, and press *Open Anyway*. If Rosetta or sound libraries are missing, the window offers to install them.
   If macOS says Python 3.13 was prevented from making changes (or the build stops with *Operation not permitted*), allow it from that notification, or in System Settings, Privacy & Security, App Management, and press **Build** again.
