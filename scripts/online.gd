@@ -69,6 +69,7 @@ func _ready():
 		file.close()
 		if parsed.error == OK and parsed.result is Dictionary and parsed.result.get("servers") is Array: known_ones = parsed.result.servers
 	use(PoolStringArray(chosen(lines, known_ones)).join(","))
+	if not "--dedicated-server" in OS.get_cmdline_args() and not Engine.has_meta("newer_version"): check_version()
 
 static func chosen(lines, known_ones):
 	var own = []
@@ -129,9 +130,57 @@ static func _socket():
 		if socket.listen(port, "*", 262144) == OK: return [socket, port]
 	return null
 
+# Whether somebody already plays a newer version: asked of the list once at start, so that the menu can say so.
+var asker
+var ask_until = 0.0
+var ask_in = 0.0
+func check_version():
+	if not configured(): return
+	asker = PacketPeerUDP.new()
+	if asker.listen(0) != OK: asker = null
+	ask_until = clock + 8.0
+	ask_in = 0.0
+
+static func newer(version, than):
+	var a = str(version).split(".")
+	var b = str(than).split(".")
+	if a.size() != 3 or b.size() != 3: return false
+	for i in range(3):
+		if not a[i].is_valid_integer() or int(a[i]) < 0: return false
+	for i in range(3):
+		if int(a[i]) != int(b[i]): return int(a[i]) > int(b[i])
+	return false
+
+func _note_version(version):
+	if newer(version, ProjectSettings.get_setting("application/config/version")) and (not Engine.has_meta("newer_version") or newer(version, Engine.get_meta("newer_version"))):
+		Engine.set_meta("newer_version", str(version))
+
+func _check(delta):
+	ask_in -= delta
+	if ask_in <= 0.0:
+		ask_in = 1.0
+		for server in servers: _tell(asker, server, {"t": "list"})
+	var left = 16
+	while left > 0 and asker.get_available_packet_count() > 0:
+		left -= 1
+		var packet = asker.get_packet()
+		var server = _from_server(asker)
+		var said = _read(packet) if server != null else null
+		if said == null: continue
+		if said.get("t") == "cookie":
+			cookie[_jar(asker, server)] = str(said.get("c", ""))
+			_tell(asker, server, {"t": "list"})
+		elif said.get("t") == "games" and said.get("list") is Array:
+			for row in said.list:
+				if row is Dictionary: _note_version(row.get("version", ""))
+	if clock > ask_until:
+		asker.close()
+		asker = null
+
 func _process(delta):
 	clock += delta
 	_resolve()
+	if asker != null: _check(delta)
 	if lister != null: _list(delta)
 	if door != null: _host(delta)
 	if outer != null: _guest(delta)
@@ -175,6 +224,7 @@ func _list(delta):
 				if not row is Dictionary or net.discovered_servers.size() >= 128: continue
 				var id = str(row.get("id", ""))
 				if id == "" or id == number: continue
+				_note_version(row.get("version", ""))
 				if str(row.get("version", "")) != str(ProjectSettings.get_setting("application/config/version")): continue # it could not be joined
 				var direct = row.has("ip")
 				row["ip"] = "net:%d:%s" % [servers.find(server), id] if not direct else (server.ip if str(row.ip) == "" else str(row.ip))

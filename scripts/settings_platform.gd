@@ -14,6 +14,18 @@ static func cycle_controller(game,index,direction):
 	if index==39:
 		game.touch_controls.set_auto_fire(not game.touch_controls.auto_fire)
 		return true
+	if index==40:
+		game.player.vibration_enabled=not game.player.vibration_enabled
+		game.player.save_settings()
+		if game.player.vibration_enabled: game.player.rumble(0.6, 0.6, 0.2)
+		return true
+	if index==41:
+		preload("res://scripts/controls_menu.gd").open(game)
+		return true
+	if index==42 or index==43:
+		var split = preload("res://scripts/split_screen.gd")
+		split.change_layout(game, 2 if index==42 else 3, direction)
+		return true
 	if index==26:
 		game.player.aim_assist_enabled=not game.player.aim_assist_enabled
 		game.player.save_settings()
@@ -35,6 +47,8 @@ static func reset_defaults(game):
 	p.controller_aim_index=3
 	p.controller_scoped_index=3
 	p.aim_assist_enabled=true
+	p.vibration_enabled=true
+	preload("res://scripts/bindings.gd").reset(game)
 	if is_instance_valid(game.touch_controls): game.touch_controls.set_auto_fire(false)
 	p.sensitivity_index = 2
 	p.aim_sensitivity_index = 2
@@ -53,6 +67,7 @@ static func reset_defaults(game):
 		config.set_value("controls",pair[0],pair[1])
 	config.set_value("display","fov_index",2)
 	config.set_value("controls","aim_assist",true)
+	config.set_value("controls","vibration",true)
 	config.set_value("display","aimed_fov",p.current_ads_fov)
 	config.set_value("display","debug_ads_fov",p.current_ads_fov)
 	config.set_value("display","fullscreen",false)
@@ -101,6 +116,16 @@ static func ids(platform = "", developer = null):
 	# A matter of taste, so it is offered everywhere, right after the frame rate counter.
 	result.insert(result.find(8)+1,37)
 	result.insert(result.find(37),38)
+	# Buttons and vibration (none on the Vita, which has no motor); a touch screen only with a controller.
+	if not touch_platform(platform) or not Input.get_connected_joypads().empty():
+		var at = result.find(26) + 1
+		if not platform in ["Vita","PSVita"]:
+			result.insert(at, 40)
+			at += 1
+		result.insert(at, 41)
+	if not platform in ["Vita","PSVita"]:
+		result.insert(result.find(38) + 1, 42)
+		result.insert(result.find(42) + 1, 43)
 	if not developer:
 		for row in DEVELOPER_ROWS + (DEVELOPER_CONSOLE_ROWS if console else []): result.erase(row)
 	return result
@@ -229,6 +254,9 @@ static func draw(canvas,font,labels,values,selected,editing,sliders):
 	for row in [22,23,24]:
 		var key=["controller_look_index","controller_aim_index","controller_scoped_index"][row-22]
 		sliders[row]=float(p.get(key)+1)/8.0
+	labels += ["Vibration","Controls","Split Screen: 2 Players","Split Screen: 3 Players"]
+	var split = preload("res://scripts/split_screen.gd")
+	values += ["On" if p.vibration_enabled else "Off", "Change", split.layout_name(canvas, 2), split.layout_name(canvas, 3)]
 	var filtered_labels = []
 	var filtered_values = []
 	var filtered_sliders = {}

@@ -1356,6 +1356,10 @@ func on_weapon_changed(index):
 
 
 
+# The old test range: only the engine tests stand in it (a test replaces the tree's script). The game gets one unseen floor
+# under the soldier waiting in the menus.
+func range_wanted(): return get_tree().get_script() != null and OS.get_environment("MOHH_NO_RANGE") != "1"
+
 func build_arena():
 
 	world_environment_node = WorldEnvironment.new()
@@ -1387,6 +1391,16 @@ func build_arena():
 	map_sun.shadow_enabled = false
 
 	add_child(map_sun)
+
+	if not range_wanted():
+		var floor_body = StaticBody.new()
+		var shape = CollisionShape.new()
+		shape.shape = BoxShape.new()
+		shape.shape.extents = Vector3(14, 0.25, 18)
+		floor_body.add_child(shape)
+		floor_body.translation = Vector3(0, -0.25, 0)
+		range_root.add_child(floor_body)
+		return
 
 	box(range_root, Vector3(0, -0.25, 0), Vector3(28, 0.5, 36), Color(0.32, 0.34, 0.28))
 
@@ -1426,7 +1440,7 @@ func build_arena():
 
 func populate_gallery():
 
-	if gallery.size() >= weapons.size() or not is_instance_valid(range_root):
+	if not range_wanted() or gallery.size() >= weapons.size() or not is_instance_valid(range_root):
 
 		return
 
@@ -1714,6 +1728,8 @@ func configure_input(platform=""):
 		freecam_key.scancode = KEY_SEMICOLON
 
 		InputMap.action_add_event("dev_freecam", freecam_key)
+
+	preload("res://scripts/bindings.gd").apply() # the player's own, over the defaults
 
 # Shared visible-geometry blast query. Each actor receives at most one hit.
 const ROCKET_BLAST_RADIUS = 2.5 # metres, from the original projectile data

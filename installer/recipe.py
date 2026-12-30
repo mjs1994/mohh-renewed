@@ -38,5 +38,5 @@ OWN_FOLDERS = ["scripts", "scenes", "shaders", "addons", "platform", "config", "
 OWN_FILES = ["docs/DEDICATED_SERVER.md", "project.godot", "export_presets.cfg", "README.md",
              "assets/map_foliage_catalog.json", "assets/weapons/balance.json", "assets/audio/sound_mappings.json", "assets/profiling/build.json",
              "assets/touch/icons.png", "assets/touch/style_g.png", "assets/touch/KENNEY_LICENSE.txt",
-             "assets/touch/ICON_CREDITS.txt"] + [f"assets/touch/button_{n}.png" for n in ("aim", "crouch", "fire", "jump", "melee", "pause", "reload", "sprint", "stand", "use")]
+             "assets/touch/ICON_CREDITS.txt", "assets/own/renewed.png"] + [f"assets/touch/button_{n}.png" for n in ("aim", "crouch", "fire", "jump", "melee", "pause", "reload", "sprint", "stand", "use")]
 TARGETS = {"windows": "exe", "linux": "linux", "macos": "macos", "ios": "ios", "android": "apk", "vita": "vita", "switch": "switch", "server": "server"}

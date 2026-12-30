@@ -92,6 +92,8 @@ var lean_aim_seen = false
 var controller_sprint_latched = false
 var controller_sprint_button_down = false
 var aim_assist_enabled = true
+var vibration_enabled = true
+var rumble_health = 0
 var controller_input_active = false
 var stair_probe_count = 0
 var rest_movement_elapsed = 0.0
@@ -319,14 +321,15 @@ func handle_controller_action(event):
 	if event.is_action_pressed("sprint"): controller_sprint_button_down=true
 	# Vita/Switch share D-pad Up between use and sprint: something to use wins, and _unhandled_input then uses it.
 	if event.is_action_pressed("use") and event.is_action_pressed("sprint") and can_use_something(): return false
-	if event.button_index in [8,9] and controller_aiming():
+	var Bindings = preload("res://scripts/bindings.gd")
+	if event.button_index in [8,9] and controller_aiming() and Bindings.stick_free(event.button_index):
 		var requested=-1.0 if event.button_index==8 else 1.0
 		latched_lean=0.0 if lean_from_stick and latched_lean==requested else requested
 		lean_from_stick=true
 		lean_aim_seen=true
 		controller_sprint_latched=false
 		is_sprinting=false
-	elif not controller_aiming() and (event.is_action_pressed("melee") or event.button_index==9):
+	elif not controller_aiming() and (event.is_action_pressed("melee") or event.button_index==9 and Bindings.stick_free(9)):
 		perform_melee()
 	elif event.is_action_pressed("controller_lean_left") or event.is_action_pressed("controller_lean_right"):
 		if is_sprinting and not controller_aiming(): return false
@@ -461,6 +464,7 @@ func stick_axis(value, deadzone = -1.0):
 	return sign(value) * max(0.0, (abs(value)-deadzone)/(1.0-deadzone))
 
 func _process(delta):
+	_feel_damage()
 	if not is_instance_valid(_runtime_profiler) or not _runtime_profiler.enabled:
 		_profile_body_process(delta)
 		return
@@ -1148,6 +1152,7 @@ func load_settings():
 	set_aimed_fov(config.get_value("display", "aimed_fov", legacy_aimed_fov))
 	if err == OK:
 		aim_assist_enabled=bool(config.get_value("controls","aim_assist",true))
+		vibration_enabled=bool(config.get_value("controls","vibration",true))
 		controller_look_index=int(clamp(config.get_value("controls","controller_look_index",3),0,CONTROLLER_LOOK_VALUES.size()-1))
 		controller_aim_index=int(clamp(config.get_value("controls","controller_aim_index",3),0,CONTROLLER_AIM_VALUES.size()-1))
 		controller_scoped_index=int(clamp(config.get_value("controls","controller_scoped_index",3),0,CONTROLLER_SCOPED_VALUES.size()-1))
@@ -1185,6 +1190,7 @@ func save_settings():
 	var config = ConfigFile.new()
 	config.load(_settings_file())
 	config.set_value("controls","aim_assist",aim_assist_enabled)
+	config.set_value("controls","vibration",vibration_enabled)
 	config.set_value("controls", "invert_y", invert_y)
 	config.set_value("controls","move_deadzone",move_deadzone)
 	config.set_value("controls","look_deadzone",look_deadzone)
@@ -1711,10 +1717,19 @@ func _unhandled_input(event):
 		if event.is_action_pressed("inspect_weapon") and weapon_model.has_method("fidget"):
 			weapon_model.fidget()
 
+func rumble(weak, strong, seconds):
+	if vibration_enabled and not automated: preload("res://scripts/rumble.gd").play(get_parent(), weak, strong, seconds)
+
+# Whatever hurt, here or by the host's word, is felt.
+func _feel_damage():
+	if health < rumble_health: rumble(0.3, clamp((rumble_health - health) / 50.0, 0.35, 1.0), 0.25)
+	rumble_health = health
+
 func perform_melee():
 	if is_dead or health<=0 or menu_open or typing_input_active() or melee_cooldown>0.0: return false
 	if not is_instance_valid(weapon_model) or not weapon_model.has_method("melee") or not weapon_model.can_fire(): return false
 	melee_cooldown=0.65
+	rumble(0.5, 0.5, 0.15)
 	weapon_model.melee()
 	body_actor.play_state("melee")
 	if is_instance_valid(get_parent().audio_manager): get_parent().audio_manager.play_melee(global_transform.origin,true)
@@ -2097,6 +2112,8 @@ func fire():
 	var shot_transform = camera.global_transform
 	ammo.loaded -= 1
 	if mounted != null: ammo.loaded = 999
+	if "shotgun" in id or "rocket" in id or "bazooka" in id or "panzer" in id: rumble(0.6, 0.8, 0.2)
+	else: rumble(0.45, 0.15, 0.09)
 	fire_cooldown = get_fire_cooldown(id)
 	recoil = 1.0
 	if is_instance_valid(game) and is_instance_valid(game.audio_manager):

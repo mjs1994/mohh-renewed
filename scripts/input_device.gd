@@ -8,7 +8,9 @@ func _init(): pause_mode = PAUSE_MODE_PROCESS
 
 func _input(event):
 	var pad = event is InputEventJoypadButton and event.pressed or event is InputEventJoypadMotion and abs(event.axis_value) > 0.5
-	if pad: pad_at = OS.get_ticks_msec()
+	if pad:
+		pad_at = OS.get_ticks_msec()
+		Engine.set_meta("pad_device", event.device) # which one vibrates (rumble.gd)
 	elif event is InputEventMouseMotion:
 		# Showing the cursor when a controller opens a menu can move it by itself.
 		if event.relative.length() < 2 or OS.get_ticks_msec() - pad_at < 300: return

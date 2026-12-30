@@ -32,7 +32,7 @@ def make_icons(project):
 def options(template):
     made = {'custom_template/release': str(template).replace('\\', '/'), 'custom_template/debug': '', 'architectures/arm64': True,
             'application/app_store_team_id': 'NOTEAM0000', 'application/name': 'Heroes Renewed', 'application/info': 'Heroes Renewed',
-            'application/identifier': 'org.heroes.fieldlab', 'application/short_version': '0.1.3', 'application/version': '1', 'application/signature': '????',
+            'application/identifier': 'org.heroes.fieldlab', 'application/short_version': '0.1.4', 'application/version': '1', 'application/signature': '????',
             'application/targeted_device_family': 2, 'application/code_sign_identity_debug': 'Apple Development', 'application/code_sign_identity_release': 'Apple Development',
             'application/export_method_release': 1, 'user_data/accessible_from_files_app': True,
             'orientation/portrait': False, 'orientation/portrait_flipped': False, 'orientation/landscape': True, 'orientation/landscape_flipped': True,

@@ -892,7 +892,7 @@ func _handle_options_input(event):
 			if settings_selection == -1:
 				_return_to_scoreboard()
 				update()
-			elif settings_selection in [0, 4, 6, 7, 8, 10, 12, 13, 14, 15]:
+			elif settings_selection in [0, 4, 6, 7, 8, 10, 12, 13, 14, 15, 40, 41, 42, 43]:
 				_cycle_setting(1)
 			else:
 				editing_option = true
@@ -924,7 +924,7 @@ func _handle_options_input(event):
 			if settings_selection == -1:
 				_return_to_scoreboard()
 				update()
-			elif settings_selection in [0, 4, 6, 7, 8, 10, 12, 13, 14, 15]:
+			elif settings_selection in [0, 4, 6, 7, 8, 10, 12, 13, 14, 15, 40, 41, 42, 43]:
 				_cycle_setting(1)
 			else:
 				editing_option = true

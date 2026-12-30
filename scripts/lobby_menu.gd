@@ -36,9 +36,17 @@ var psp_tab_selected = false
 var psp_servers = false # off in the game for now; the tests switch it on
 const PSP_TAB = Rect2(28,60,250,42)
 var display_callsign = "Soldier"
+# While a game is being joined: the ring the PSP servers page uses, which draws its words through centred() and `lobby`.
+var busy
+var lobby
+var connecting = ""
 const FOOTER_Y = 492
-const HOST_DONE = Rect2(572,412,168,44)
-const HOST_BACK = Rect2(96,412,168,44)
+const HOST_DONE = Rect2(764,492,168,44)
+const HOST_BACK = Rect2(28,492,168,44)
+# Create game: the rows' places; a row's value sits between its arrows at the right.
+const HOST_ROWS = Rect2(40,122,528,32)
+const HOST_STEP = 39
+const HOST_VALUE_X = 268
 const JOIN_CONNECT = Rect2(572,330,216,44)
 const JOIN_BACK = Rect2(124,330,168,44)
 const HOST_ROW_ORDER = [7, 2, 1, 3, 0, 4, 5, 6]
@@ -57,8 +65,9 @@ var chat_messages = []
 var chat_entry
 const CHAT_FIELD = Rect2(46,430,404,36)
 const CHAT_SEND = Rect2(460,430,88,36)
-const ROOM_START = Rect2(756,434,160,38)
-const ROOM_LEAVE = Rect2(606,434,140,38)
+# The room's buttons stand where the browser's do.
+const ROOM_START = Rect2(764,492,168,44)
+const ROOM_LEAVE = Rect2(28,492,168,44)
 const FILL_TARGETS = [0, 4, 8, 16, 24, 32]
 const CAMPAIGN_PLAYERS = 4
 
@@ -144,7 +153,7 @@ func _ready():
 	chat_entry.rect_position = Vector2(CHAT_FIELD.position.x+4,CHAT_FIELD.position.y+(CHAT_FIELD.size.y-chat_entry.rect_size.y*2)/2+3)
 	chat_entry.rect_size.x = (CHAT_FIELD.size.x-8)/2
 	host_name_edit = LineEdit.new()
-	host_name_edit.rect_position = Vector2(388,128)
+	host_name_edit.rect_position = Vector2(HOST_VALUE_X,HOST_ROWS.position.y)
 	host_name_edit.rect_size = Vector2(200,16)
 	host_name_edit.rect_scale = Vector2.ONE*2
 	host_name_edit.add_font_override("font",body_font)
@@ -155,7 +164,7 @@ func _ready():
 	host_name_edit.visible = false
 	host_name_edit.connect("text_entered",self,"_finish_host_name")
 	add_child(host_name_edit)
-	host_name_edit.rect_position.y = 128 + (26 - max(host_name_edit.rect_size.y,host_name_edit.get_combined_minimum_size().y)*2)/2 + 3
+	host_name_edit.rect_position.y = HOST_ROWS.position.y + (HOST_ROWS.size.y - max(host_name_edit.rect_size.y,host_name_edit.get_combined_minimum_size().y)*2)/2 + 3
 	ip_edit = LineEdit.new()
 	ip_edit.text = "127.0.0.1"
 	ip_edit.rect_position = Vector2(388, 208)
@@ -306,6 +315,9 @@ func _input(event):
 	if callsign_panel_open:
 		_callsign_input(event)
 		return
+	if connecting != "" and busy != null:
+		_input_while_connecting(event)
+		return
 	if current_view == ViewMode.BROWSER:
 		var open_psp = event is InputEventKey and event.pressed and not event.echo and event.scancode == KEY_F7
 		open_psp = open_psp or (event is InputEventJoypadButton and event.pressed and event.button_index in [JOY_BUTTON_4,JOY_BUTTON_5])
@@ -366,7 +378,7 @@ func _input(event):
 			return
 		if current_view == ViewMode.ROOM and event.button_index in [BUTTON_WHEEL_UP, BUTTON_WHEEL_DOWN]:
 			var step=-1 if event.button_index == BUTTON_WHEEL_UP else 1
-			if Rect2(28,118,538,174).has_point(point): roster_scroll=max(0,roster_scroll+step)
+			if Rect2(28,110,552,196).has_point(point): roster_scroll=max(0,roster_scroll+step)
 			elif Rect2(28,304,538,174).has_point(point): chat_scroll=max(0,chat_scroll-step)
 			update()
 			get_tree().set_input_as_handled()
@@ -570,13 +582,16 @@ func _activate():
 			if selection>=n_srvs: last_footer_action = selection-n_srvs
 			if selection < n_srvs:
 				var srv = srvs[selection]
-				status_message = "Connecting to %s..." % str(srv.get("name", "the game"))
-				status_color = Color(0.9, 0.85, 0.2)
+				status_message = ""
 				update()
 				var net = game.network_session
 				is_host = false
 				net.stop_discovery_listener()
-				net.join_host(srv.get("ip", "127.0.0.1"), int(srv.get("port", 24567)))
+				if net.join_host(srv.get("ip", "127.0.0.1"), int(srv.get("port", 24567))): connecting = str(srv.get("name", "the game"))
+				else:
+					status_message = net.status
+					status_color = Color(1.0, 0.2, 0.2)
+					net.start_discovery_listener()
 			elif selection == n_srvs:
 				if is_instance_valid(game) and is_instance_valid(game.network_session):
 					game.network_session.send_discovery_ping()
@@ -639,13 +654,13 @@ func _activate():
 		ViewMode.JOIN_SETUP:
 			match selection:
 				0, 1:
-					status_message = "Connecting to %s:%d..." % [join_address, join_port]
-					status_color = Color(0.9, 0.85, 0.2)
+					status_message = ""
 					update()
 					var net = game.network_session
 					net.stop_discovery_listener()
 					is_host = false
-					if not net.join_host(join_address, join_port):
+					if net.join_host(join_address, join_port): connecting = "%s:%d" % [join_address, join_port]
+					else:
 						status_message = net.status
 						status_color = Color(1.0, 0.2, 0.2)
 						update()
@@ -785,6 +800,39 @@ func _draw_label_centered_in_box(font: Font, box: Rect2, text: String, color: Co
 	var pos_x = box.position.x + (box.size.x - sz.x) / 2.0
 	_draw_label_vcentered(font, pos_x, box, text, color)
 
+func _process(_delta):
+	if connecting != "" and (not visible or not game.network_session.active or current_view == ViewMode.ROOM): connecting = ""
+	if connecting != "":
+		if busy == null:
+			lobby = self
+			busy = preload("res://scripts/busy_overlay.gd").new()
+			busy.menu = self
+			add_child(busy)
+		busy.show_wait("JOINING GAME", connecting)
+	elif busy != null and busy.visible:
+		busy.visible = false
+		update()
+
+func centred(canvas, text, baseline, factor, color = Color.white, measured = ""):
+	factor = min(factor, 460.0 / max(1, body_font.get_string_size(text).x))
+	canvas.draw_set_transform(Vector2(480 - body_font.get_string_size(text if measured == "" else measured).x * factor / 2, baseline), 0, Vector2.ONE * factor)
+	canvas.draw_string(body_font, Vector2.ZERO, text, color)
+	canvas.draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
+
+# Nothing under the ring can be used; only giving up is possible.
+func _input_while_connecting(event):
+	var give_up = event.is_action_pressed("ui_cancel") or event is InputEventJoypadButton and event.pressed and event.button_index in [_get_btn_cancel(), JOY_BUTTON_3]
+	if event is InputEventMouseButton and event.pressed and event.button_index == BUTTON_LEFT:
+		give_up = busy.CANCEL.has_point(get_global_transform_with_canvas().affine_inverse().xform(event.position))
+	if give_up:
+		connecting = ""
+		status_message = ""
+		game.network_session.leave_session()
+		game.network_session.start_discovery_listener()
+		_play_ui("back")
+		update()
+	get_tree().set_input_as_handled()
+
 func _draw():
 	if not visible:
 		if is_instance_valid(ip_edit):
@@ -803,9 +851,9 @@ func _draw():
 	_small_text(Vector2(32,25),header,Color.white)
 	draw_texture_rect_region(native_art.boot_0,Rect2(776,6,54,24),Rect2(0,0,170,74))
 	_small_text(Vector2(836,25),"N A T I O N",Color(0.8,0.82,0.84))
-	if current_view == ViewMode.HOST_SETUP and not status_message.empty():
-		_small_text(Vector2(32,58),status_message.substr(0,64),status_color)
-		_small_text(Vector2(32,78),status_message.substr(64,64),status_color)
+	if current_view in [ViewMode.HOST_SETUP, ViewMode.BROWSER] and not status_message.empty() and not psp_servers:
+		_small_text(Vector2(32,58),status_message.substr(0,56),status_color)
+		_small_text(Vector2(32,78),status_message.substr(56,56),status_color)
 	if current_view == ViewMode.BROWSER:
 		_draw_available_tab()
 		if psp_servers: _draw_button(PSP_TAB,"PSP SERVERS",psp_tab_selected)
@@ -820,7 +868,6 @@ func _draw():
 		ViewMode.ROOM:
 			_draw_room_view(tf, bf)
 
-	if current_view == ViewMode.ROOM: _draw_bottom_bar(bf)
 	if callsign_panel_open: _draw_callsign_panel()
 
 func _draw_browser_view(_tf, bf):
@@ -851,7 +898,10 @@ func _draw_browser_view(_tf, bf):
 func _draw_host_setup_view(_tf, bf):
 	var id=MODES[host_mode_idx].id
 	_ensure_rules_mode(id)
-	draw_rect(Rect2(96,108,768,38+_host_body_order().size()*28),Color(0,0,0,0.6))
+	_draw_tab("NEW GAME")
+	draw_rect(Rect2(28,110,904,376),Color(0,0,0,0.55))
+	draw_rect(Rect2(28,110,904,376),Color(0.4,0.44,0.45,0.7),false)
+	draw_line(Vector2(580,122),Vector2(580,474),Color(0.4,0.44,0.45,0.5))
 	var map_label=game.get_map_label(game.available_maps[host_map_idx]).replace(" [MOH:H1]", "").replace(" [MOH:H2]", "")
 	var rows={11:["Network",_network_name()],7:["Game Name",host_match_name],2:["Game Mode",MODES[host_mode_idx].name],1:["Map",map_label],3:["Friendly Fire","On" if game.friendly_fire else "Off"],0:["Bot Fill",_fill_label() if id in ["dm","tdm"] else "DM / TDM ONLY"],4:["Hardcore","On" if game.hardcore else "Off"],8:["Difficulty" if id=="campaign" else ("Hold Time" if id=="hold_the_line" else "Score Limit"),_rule_label(8,id)],9:["Round Time" if id=="demolition" else "Time Limit",_rule_label(9,id)],10:["Rounds",_rule_label(10,id)]}
 	if id == "campaign":
@@ -861,17 +911,42 @@ func _draw_host_setup_view(_tf, bf):
 	var order=_host_body_order()
 	for i in range(order.size()):
 		var index=order[i]
+		var box=Rect2(HOST_ROWS.position+Vector2(0,i*HOST_STEP),HOST_ROWS.size)
 		if index == 16:
-			_small_text(Vector2(124, 128 + i * 28 + 19), campaign_note, Color(0.85, 0.82, 0.62))
+			_small_text(Vector2(54,box.position.y+22),campaign_note,Color(0.85,0.82,0.62))
 			continue
-		var box=Rect2(388,128+i*28,400,26)
-		var enabled = index != 0 or id != "campaign"
+		var enabled = index != 0 or rows[index][1] != "DM / TDM ONLY"
+		var selected = selection==index and enabled
 		var color = preload("res://scripts/menu_selection.gd").text(selection==index,enabled)
-		_network_row(box,selection==index and enabled)
-		_network_text(bf,Vector2(124,box.position.y+23),rows[index][0],color)
+		_network_row(box,selected)
+		_small_text(Vector2(54,box.position.y+22),rows[index][0],color)
 		if index != 7 or not host_name_edit.visible:
-			_draw_label_centered_in_box(bf,box,rows[index][1],color)
-	_draw_button(HOST_DONE,"DONE",selection==5)
+			var value=str(rows[index][1])
+			var factor=min(multiplayer_small_factor(),250.0/max(1.0,body_font.get_string_size(value).x))
+			draw_set_transform(Vector2((HOST_VALUE_X+box.end.x)/2-body_font.get_string_size(value).x*factor/2,box.position.y+22),0,Vector2.ONE*factor)
+			draw_string(body_font,Vector2.ZERO,value,color)
+			draw_set_transform(Vector2.ZERO,0,Vector2.ONE)
+		if selected and index != 7:
+			_small_text(Vector2(HOST_VALUE_X+8,box.position.y+22),"<",color)
+			_small_text(Vector2(box.end.x-20,box.position.y+22),">",color)
+	# The map as a picture, and what the chosen kind of game is.
+	if map_preview_texture:
+		var size=map_preview_texture.get_size()
+		var crop=Vector2(size.x,size.x*176.0/310.0)
+		draw_texture_rect_region(map_preview_texture,Rect2(606,122,310,176),Rect2((size-crop)/2,crop))
+		draw_rect(Rect2(606,122,310,176),Color(0.4,0.44,0.45,0.7),false)
+	_network_text(bf,Vector2(606,334),map_label,Color.white,310)
+	_network_text(bf,Vector2(606,374),MODES[host_mode_idx].name,Color(0.85,0.82,0.62),310)
+	var line=""
+	var y=402.0
+	for word in str(MODES[host_mode_idx].desc).split(" "):
+		if line!="" and body_font.get_string_size(line+" "+word).x*multiplayer_small_factor()>308:
+			_small_text(Vector2(606,y),line,Color(0.74,0.79,0.81))
+			y+=21
+			line=""
+		line=word if line=="" else line+" "+word
+	_small_text(Vector2(606,y),line,Color(0.74,0.79,0.81))
+	_draw_button(HOST_DONE,"CREATE GAME",selection==5)
 	_draw_button(HOST_BACK,"BACK",selection==6)
 
 # Where a new game can be found: Online is there when the build or the player names a server for it (online.gd).
@@ -899,74 +974,88 @@ func _draw_join_setup_view(_tf, bf):
 	if not status_message.empty():
 		_network_text(bf,Vector2(124,420),status_message,status_color)
 
+# Laid out as the server browser is: one bordered table under a tab, the originals' highlight strips, the buttons along the foot.
 func _draw_room_view(_tf,bf):
 	var net=game.network_session
 	var map_label=game.get_map_label(room_map_id).replace(" [MOH:H1]", "").replace(" [MOH:H2]", "")
 	var mode_name=game.game_mode_manager.get_mode_name(room_mode_id)
-	draw_style_box(_row_style,Rect2(28,118,538,174))
-	_small_text(Vector2(46,142),"CONNECTED PLAYERS",Color.white)
-	for column in [["PLAYER",46],["TEAM",276],["ROLE",378]]:
-		_small_text(Vector2(column[1],166),column[0],Color(0.7,0.75,0.75))
 	var peers=[1]
 	if multiplayer.has_network_peer() and multiplayer.get_network_unique_id()!=1: peers.append(multiplayer.get_network_unique_id())
 	for id in net.remote_players:
 		if not int(id) in peers: peers.append(int(id))
-	roster_scroll=int(clamp(roster_scroll,0,max(0,peers.size()-3)))
+	_draw_tab("%d %s" % [peers.size(), "PLAYER" if peers.size()==1 else "PLAYERS"])
+	_network_text(bf,Vector2(32,96),str(room_match_name),Color.white,580)
+	draw_rect(Rect2(28,110,904,376),Color(0,0,0,0.55))
+	draw_rect(Rect2(28,110,904,376),Color(0.4,0.44,0.45,0.7),false)
+	draw_line(Vector2(580,122),Vector2(580,474),Color(0.4,0.44,0.45,0.5))
+	for column in [["Player",54],["Team",342],["Role",464]]:
+		_network_text(bf,Vector2(column[1],142),column[0],Color.white)
+	roster_scroll=int(clamp(roster_scroll,0,max(0,peers.size()-ROSTER_ROWS)))
 	var local=multiplayer.get_network_unique_id() if multiplayer.has_network_peer() else 1
-	for i in range(min(3,peers.size()-roster_scroll)):
-		var id=peers[roster_scroll+i]
+	for i in range(ROSTER_ROWS):
+		var box=Rect2(42,150+i*32,524,29)
+		var index=roster_scroll+i
+		var id=peers[index] if index<peers.size() else 0
+		_network_row(box,id==local)
+		if id==0: continue
 		var info=net.scores.get(id,{})
 		var team=str(info.get("team","DM"))
-		var color=Color(0.35,0.77,0.37) if team=="Allies" else (Color(1,0.35,0.3) if team=="Axis" else Color.white)
-		var box=Rect2(42,176+i*32,510,30)
-		if id==local: draw_rect(box,Color(0.1,0.22,0.11,0.65) if team=="Allies" else (Color(0.25,0.12,0.1,0.6) if team=="Axis" else Color(0.2,0.23,0.24,0.6)))
-		_small_text(Vector2(46,box.position.y+22),str(info.get("name","Soldier")).substr(0,20)+(" (You)" if id==local else ""),Color.white)
-		_small_text(Vector2(276,box.position.y+22),team if team!="DM" else "--",color)
-		_small_text(Vector2(378,box.position.y+22),"HOST" if id==1 else "PLAYER",Color(0.8,0.8,0.75))
-	if peers.size()>3: _small_text(Vector2(46,286),"SCROLL: %d-%d / %d" % [roster_scroll+1,min(roster_scroll+3,peers.size()),peers.size()],Color.white)
+		var color=Color(0.45,0.85,0.45) if team=="Allies" else (Color(1,0.45,0.4) if team=="Axis" else Color.white)
+		_small_text(Vector2(54,box.position.y+21),str(info.get("name","Soldier")).substr(0,22)+(" (You)" if id==local else ""),Color.white)
+		_small_text(Vector2(342,box.position.y+21),team if team!="DM" else "--",color)
+		_small_text(Vector2(464,box.position.y+21),"Host" if id==1 else "Player",Color(0.8,0.8,0.75))
+	if peers.size()>ROSTER_ROWS: _small_text(Vector2(464,296),"%d-%d of %d" % [roster_scroll+1,roster_scroll+ROSTER_ROWS,peers.size()],Color(0.74,0.79,0.81))
 	_draw_room_chat()
-	draw_style_box(_row_style,Rect2(590,118,342,360))
-	_small_text(Vector2(606,143),map_label,Color.white)
 	if map_preview_texture:
 		var size=map_preview_texture.get_size()
-		var crop=Vector2(size.x,size.x*88.0/310.0)
-		draw_texture_rect_region(map_preview_texture,Rect2(606,154,310,88),Rect2((size-crop)/2,crop))
+		var crop=Vector2(size.x,size.x*118.0/310.0)
+		draw_texture_rect_region(map_preview_texture,Rect2(606,122,310,118),Rect2((size-crop)/2,crop))
+		draw_rect(Rect2(606,122,310,118),Color(0.4,0.44,0.45,0.7),false)
 	var my_team=net.get_local_team()
-	var rows={0:"MAP: "+map_label,1:"MODE: "+mode_name,5:"BOT FILL: "+(_fill_label() if room_mode_id != "campaign" else "NONE"),6:("DIFFICULTY: " if room_mode_id=="campaign" else ("HOLD TIME: " if room_mode_id=="hold_the_line" else "SCORE LIMIT: "))+_rule_label(8,room_mode_id),7:("ROUND TIME: " if room_mode_id=="demolition" else "TIME LIMIT: ")+_rule_label(9,room_mode_id),8:"ROUNDS: "+_rule_label(10,room_mode_id),2:"MY TEAM: "+my_team}
+	var rows={0:["Map",map_label],1:["Mode",mode_name],5:["Bot Fill",_fill_label() if room_mode_id != "campaign" else "None"],6:["Difficulty" if room_mode_id=="campaign" else ("Hold Time" if room_mode_id=="hold_the_line" else "Score Limit"),_rule_label(8,room_mode_id)],7:["Round Time" if room_mode_id=="demolition" else "Time Limit",_rule_label(9,room_mode_id)],8:["Rounds",_rule_label(10,room_mode_id)],2:["My Team",my_team]}
 	if room_mode_id == "campaign":
 		var words = _campaign_words(room_map_id)
-		for row in words: rows[row] = words[row][0].to_upper() + ": " + words[row][1]
+		for row in words: rows[row] = words[row]
 	var order=_room_body_order()
 	for i in range(order.size()):
 		var id=order[i]
 		var selected=selection==id if is_host else (id==2 and selection==0)
-		var box=Rect2(606,250+i*28,310,26)
+		var box=Rect2(594,250+i*28,324,26)
 		var enabled = id != 5 or room_mode_id != "campaign"
 		_network_row(box,selected and enabled)
-		_small_text(Vector2(614,box.position.y+19),rows[id],preload("res://scripts/menu_selection.gd").text(selected,enabled))
+		var color=preload("res://scripts/menu_selection.gd").text(selected,enabled)
+		_small_text(Vector2(606,box.position.y+19),str(rows[id][0]),color)
+		var value=str(rows[id][1])
+		var factor=min(multiplayer_small_factor(),170.0/max(1.0,body_font.get_string_size(value).x))
+		draw_set_transform(Vector2(908-body_font.get_string_size(value).x*factor,box.position.y+19),0,Vector2.ONE*factor)
+		draw_string(body_font,Vector2.ZERO,value,color)
+		draw_set_transform(Vector2.ZERO,0,Vector2.ONE)
 	if is_host: _draw_button(ROOM_START,"START MATCH",selection==3)
+	else: _small_text(Vector2(660,520),"Waiting for the host",Color(0.74,0.79,0.81))
 	_draw_button(ROOM_LEAVE,"LEAVE",selection==(4 if is_host else 1))
 
+const ROSTER_ROWS = 4
+
 func _draw_room_chat():
-	draw_style_box(_row_style,Rect2(28,304,538,174))
-	_small_text(Vector2(46,326),"LOBBY CHAT",Color.white)
+	draw_line(Vector2(42,306),Vector2(566,306),Color(0.4,0.44,0.45,0.5))
+	_network_text(body_font,Vector2(54,332),"Chat",Color.white)
 	var lines=[]
 	for entry in chat_messages:
 		var text=str(entry.get("name","Soldier"))+": "+str(entry.get("text",""))
 		var line=""
 		for character in text:
-			if body_font.get_string_size(line+character).x*multiplayer_small_factor()>490:
+			if body_font.get_string_size(line+character).x*multiplayer_small_factor()>500:
 				lines.append({"text":line,"team":entry.get("team","DM")})
 				line=""
 			line+=character
 		lines.append({"text":line,"team":entry.get("team","DM")})
-	var visible_lines=4 if OS.window_fullscreen else 5
+	var visible_lines=3 if OS.window_fullscreen else 4
 	chat_scroll=int(clamp(chat_scroll,0,max(0,lines.size()-visible_lines)))
 	var first=max(0,lines.size()-visible_lines-chat_scroll)
 	for i in range(first,min(first+visible_lines,lines.size())):
 		var entry=lines[i]
-		var color=Color(0.35,0.77,0.37) if entry.team=="Allies" else (Color(1,0.45,0.4) if entry.team=="Axis" else Color.white)
-		_small_text(Vector2(46,346+(i-first)*(20 if OS.window_fullscreen else 16)),entry.text,color)
+		var color=Color(0.45,0.85,0.45) if entry.team=="Allies" else (Color(1,0.45,0.4) if entry.team=="Axis" else Color.white)
+		_small_text(Vector2(54,358+(i-first)*(22 if OS.window_fullscreen else 18)),entry.text,color)
 	_network_row(CHAT_FIELD,chat_entry.has_focus())
 	if chat_entry.text.empty() and not chat_entry.has_focus():
 		var hint="Press T to chat" if preload("res://scripts/menu_prompts.gd").mouse_ui(self) else "T / Square to chat"
@@ -1063,7 +1152,7 @@ func _draw_network_backdrop():
 func layout_multiplayer_text():
 	if not is_instance_valid(host_name_edit): return
 	var factor=multiplayer_font_factor()
-	for field in [[callsign_edit,Rect2(280,236,400,40)],[host_name_edit,Rect2(388,128,400,26)],[ip_edit,Rect2(388,208,400,40)],[chat_entry,Rect2(CHAT_FIELD.position+Vector2(4,0),CHAT_FIELD.size-Vector2(8,0))]]:
+	for field in [[callsign_edit,Rect2(280,236,400,40)],[host_name_edit,Rect2(HOST_VALUE_X,HOST_ROWS.position.y,300,HOST_ROWS.size.y)],[ip_edit,Rect2(388,208,400,40)],[chat_entry,Rect2(CHAT_FIELD.position+Vector2(4,0),CHAT_FIELD.size-Vector2(8,0))]]:
 		var edit=field[0]
 		var box=field[1]
 		edit.rect_scale=Vector2.ONE*factor
@@ -1095,11 +1184,12 @@ func _small_text(position,text,color):
 	draw_string(body_font,Vector2.ZERO,text,color)
 	draw_set_transform(Vector2.ZERO,0,Vector2.ONE)
 
-func _draw_available_tab():
+func _draw_available_tab(): _draw_tab("GAMES AVAILABLE")
+
+func _draw_tab(text):
 	var box=Rect2(652,56,280,54)
 	draw_colored_polygon(PoolVector2Array([Vector2(628,110),Vector2(652,56),Vector2(652,110)]),tab_style.bg_color)
 	draw_style_box(tab_style,box)
-	var text="GAMES AVAILABLE"
 	var width=dark_font.get_string_size(text).x*multiplayer_font_factor()
 	draw_set_transform(Vector2(780-width/2,94),0,Vector2.ONE*multiplayer_font_factor())
 	draw_string(dark_font,Vector2.ZERO,text,Color.white)
@@ -1168,14 +1258,14 @@ func _callsign_input(event):
 
 # The left part of a value steps to the one before it.
 func _steps_back(point,item):
-	if current_view==ViewMode.HOST_SETUP: return not item in [5,6,7] and point.x>=388 and point.x<520
+	if current_view==ViewMode.HOST_SETUP: return not item in [5,6,7] and point.x>=HOST_VALUE_X and point.x<HOST_VALUE_X+110
 	return current_view==ViewMode.ROOM and (item in [0,1,2,5,6,7,8,12,14,15] if is_host else item==0) and point.x<680
 
 func _item_at_point(point):
 	match current_view:
 		ViewMode.HOST_SETUP:
-			if Rect2(96,128,740,_host_body_order().size()*28).has_point(point):
-				var row = _host_body_order()[int((point.y-128)/28)]
+			if Rect2(HOST_ROWS.position,Vector2(HOST_ROWS.size.x,_host_body_order().size()*HOST_STEP)).has_point(point):
+				var row = _host_body_order()[int((point.y-HOST_ROWS.position.y)/HOST_STEP)]
 				return row if row in _host_selectable_order() else -1
 			if HOST_DONE.has_point(point): return 5
 			if HOST_BACK.has_point(point): return 6
@@ -1189,7 +1279,7 @@ func _item_at_point(point):
 			if CHAT_FIELD.has_point(point) or CHAT_SEND.has_point(point): return 9 if is_host else 2
 			var order=_room_body_order()
 			for i in range(order.size()):
-				if Rect2(606,250+i*28,310,26).has_point(point):
+				if Rect2(594,250+i*28,324,26).has_point(point):
 					if is_host: return order[i] if order[i] in _room_order() else -1
 					if order[i]==2: return 0
 		ViewMode.BROWSER:

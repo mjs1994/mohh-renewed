@@ -9,6 +9,7 @@ var dm_font
 var title_font
 var icon_font
 var rows = []
+var bare = false # no button hints: the copy in split screen's fourth quarter
 var local_peer_id = 0
 var map_name = "Holland Bridge Rain"
 var mode_name = "Deathmatch"
@@ -120,8 +121,9 @@ func _draw():
 	draw_string(title_font if title_font else font, t_pos + Vector2(1, 1), full_title, Color(0.04, 0.04, 0.04, 0.95))
 	draw_string(title_font if title_font else font, t_pos, full_title, Color(0.96, 0.94, 0.88, 1.0))
 
-	preload("res://scripts/menu_prompts.gd").right(self,font,icon_font,"SELECT","A",25)
-	preload("res://scripts/menu_prompts.gd").right(self,font,icon_font,"BACK","C",48)
+	if not bare:
+		preload("res://scripts/menu_prompts.gd").right(self,font,icon_font,"SELECT","A",25)
+		preload("res://scripts/menu_prompts.gd").right(self,font,icon_font,"BACK","C",48)
 
 	if team_based: # never in the campaign: there is no scoreboard in a mission
 		_draw_team_table(Rect2(54, 118, 420, 335), allied, "Allies", Color(0.08, 0.32, 0.10, 0.40), Color(0.35, 0.77, 0.37, 1.0))

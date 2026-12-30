@@ -82,6 +82,7 @@ func _profile_body_process(delta):
 		elif backdrop_video.is_playing(): backdrop_video.stop()
 	if flipbook != null and _backdrop_wanted() and (visible or campaign_setup.moving_backdrop()): flipbook.advance(delta)
 	if not visible: return
+	_offer_update()
 	use_backdrop(style())
 	entrance_time += delta
 	idle_time += delta
@@ -229,6 +230,39 @@ func close_menu():
 		game.hud.get_child(0).visible = true
 	preload("res://scripts/mouse_helper.gd").capture_mouse()
 
+# Said once a run, on the main menu, as soon as it is known that there is a newer version (online.gd asks at start).
+var update_popup = false
+const UPDATE_OK = Rect2(400, 296, 160, 44)
+
+func _offer_update():
+	if update_popup or settings_open or Engine.has_meta("update_popup_shown") or not Engine.has_meta("newer_version"): return
+	Engine.set_meta("update_popup_shown", true)
+	update_popup = true
+	update()
+
+func _draw_update_popup():
+	var Prompts = preload("res://scripts/menu_prompts.gd")
+	var font = preload("res://scripts/menu_font.gd").load_font("res://assets/ui/original/options/moh_10.fnt")
+	var white = Color(0.94, 0.94, 0.91)
+	draw_rect(preload("res://scripts/display_layout.gd").background_rect(self), Color(0, 0, 0, 0.7))
+	var box = Rect2(210, 180, 540, 184)
+	draw_rect(box, Color(0.06, 0.055, 0.045, 0.98))
+	draw_rect(box, Color(0.65, 0.65, 0.59, 0.8), false, 1.5)
+	Prompts.draw_at(self, font, "%s is available, please update!" % Engine.get_meta("newer_version"), Vector2(480, 240), 2.0, white)
+	draw_rect(UPDATE_OK, Color(0.56, 0.55, 0.50, 0.75))
+	draw_rect(UPDATE_OK, white, false, 1.5)
+	Prompts.draw_at(self, font, "OK", UPDATE_OK.position + UPDATE_OK.size / 2, 1.8, white)
+
+# Nothing behind it can be used until it is closed.
+func _input_update_popup(event):
+	var close = event.is_action_pressed("ui_accept") or event.is_action_pressed("ui_cancel") or event is InputEventJoypadButton and event.pressed and event.button_index in [_get_btn_confirm(), _get_btn_cancel()]
+	if preload("res://scripts/menu_prompts.gd").clicked(event): close = UPDATE_OK.has_point(event.position)
+	if close:
+		update_popup = false
+		_play_ui("confirm")
+		update()
+	get_tree().set_input_as_handled()
+
 var quit_confirm = null
 
 func _request_quit():
@@ -255,6 +289,9 @@ func _input(event):
 		return
 	event = preload("res://scripts/display_layout.gd").local_mouse_event(self,event)
 	if not visible:
+		return
+	if update_popup:
+		_input_update_popup(event)
 		return
 
 	if event is InputEventKey or event is InputEventJoypadButton:
@@ -480,6 +517,7 @@ func _profile_body_draw():
 		_draw_settings_panel(title_font, body_font)
 		return
 	draw_front(self, style())
+	if update_popup: _draw_update_popup()
 
 # The picture and the row of entries; also behind the campaign's first cards.
 func draw_front(canvas, which):

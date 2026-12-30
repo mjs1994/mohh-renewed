@@ -536,9 +536,22 @@ remote func submit_team_change(team):
 	if multiplayer.is_network_server() and team in allowed_teams():
 		server_set_team(multiplayer.get_rpc_sender_id(), team)
 
+# Friends may share a side: a player takes a bot's place there, never a player's. A side holds half the match.
+func side_has_room(peer_id, team):
+	var humans = 0
+	var there = 0
+	for id in scores:
+		var row = scores[id]
+		if int(id) <= 0 or row.get("is_bot", false) or not row.get("connected", true): continue
+		humans += 1
+		if int(id) != int(peer_id) and str(row.get("team", "DM")) == team: there += 1
+	var size = max(bot_fill_target, humans) if bot_fill_target > 0 else max_players
+	return team == "DM" or there < int(ceil(size / 2.0))
+
 func server_set_team(peer_id, team):
 	if int(peer_id)<=0 or not team in allowed_teams(): return
 	ensure_score(peer_id)
+	if not side_has_room(peer_id, team): return
 	_assign_team(peer_id,team)
 	if int(peer_id) == (multiplayer.get_network_unique_id() if multiplayer.has_network_peer() else 1):
 		game.player.spectate_peer_id = 0

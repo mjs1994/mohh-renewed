@@ -1,6 +1,17 @@
 # Changelog
 
-## 0.1.3
+## 0.1.4
+
+- A message at start tells you when a newer version is out.
+- Split screen: two players can be Horizontal or Vertical; three can have an Equal Grid, Favour Top or Favour Bottom. In the grid the fourth square shows the scoreboard.
+- Split screen: a spare controller takes over if a player's controller disconnects.
+- Team games: pick your team as you join, so friends can play on the same side. Bots make room; a side full of players cannot be joined.
+- You can change the buttons and keys for play (Options, Controls).
+- Controller vibration (PC, Android, Switch).
+- The Create Game and waiting room screens are redrawn.
+- Joining a game shows a spinning ring with Cancel.
+- Fixed: you could be offered the other side's uniforms in a team game.
+- The old test range is no longer loaded, so returning to the menu is lighter.
 
 - Vita: closing the game while it loads no longer makes the next start run at half the frame rate.
 - Holland Bridge and Holland Bridge Dusk: the two opened windows can be seen through, not only shot through.

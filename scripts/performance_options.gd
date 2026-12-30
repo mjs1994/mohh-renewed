@@ -118,7 +118,6 @@ func _ready():
 	visibility_benchmark.game=game
 	add_child(visibility_benchmark)
 	fps_label = Label.new()
-	if is_instance_valid(game) and game.get("seat") != null and game.seat > 0: fps_label.modulate.a = 0.0 # split screen: counted once
 	fps_label.rect_position = Vector2(828, 8)
 	fps_label.rect_size = Vector2(120, 25)
 	fps_label.align = Label.ALIGN_RIGHT
@@ -400,7 +399,7 @@ func apply_hud_style():
 func _show_fps_label():
 	if not is_instance_valid(fps_label): return
 	var loading = is_instance_valid(game) and is_instance_valid(game.loading_screen) and game.loading_screen.is_active
-	fps_label.visible = show_fps and not loading
+	fps_label.visible = show_fps and not loading and not (is_instance_valid(game) and game.get("seat") != null and game.seat >= 0) # split screen counts once, for all
 	_layout_fps()
 
 func apply_frame_cap():

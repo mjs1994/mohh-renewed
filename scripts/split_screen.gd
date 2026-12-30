@@ -8,7 +8,9 @@ var kind = "campaign" # campaign, skirmish or online: what the first one starts 
 var together = false # the first one is in a room or a match, and the others follow
 var alone = 0 # whose picture has the whole window; -1: everybody is playing, each in a place of their own
 var ready_at = 0 # since when the first one waits for the others to load
+var panel # what the empty quarter of three shows
 var note # a line at the bottom: who is still joining, whose controller is gone
+var counter # one FPS figure for the whole screen
 var limiter
 var tried = {} # seat -> when it last tried to join
 var seats = [] # {view, picture, game, api, device}: device -1 is the keyboard and mouse, else a controller
@@ -40,6 +42,11 @@ func begin(devices):
 	limiter.ceiling_db = -0.5
 	limiter.threshold_db = -6.0
 	AudioServer.add_bus_effect(0, limiter)
+	counter = Label.new()
+	counter.align = Label.ALIGN_RIGHT
+	counter.add_font_override("font", load("res://assets/ui/original/mainhud.fnt"))
+	counter.add_color_override("font_color_shadow", Color.black)
+	counter.add_color_override("font_color", Color(0.65, 0.95, 0.65))
 	note = Label.new()
 	note.add_font_override("font", preload("res://scripts/menu_font.gd").load_font("res://assets/ui/original/options/moh_10.fnt"))
 	note.add_color_override("font_color_shadow", Color(0, 0, 0, 0.9))
@@ -47,7 +54,12 @@ func begin(devices):
 	note.rect_scale = Vector2(1.5, 1.5)
 	var over = CanvasLayer.new()
 	over.layer = 100
+	panel = preload("res://scripts/split_panel.gd").new()
+	panel.split = self
+	panel.visible = false
+	over.add_child(panel)
 	over.add_child(note)
+	over.add_child(counter)
 	add_child(over)
 	for i in range(devices.size()): _bind(i, devices[i])
 	for device in devices: add_seat(device)
@@ -89,6 +101,9 @@ func _bind(index, device):
 				event = event.duplicate()
 				event.device = device
 			InputMap.action_add_event(own, event)
+
+# After the player changed a button: every seat takes it over.
+func rebind(): for seat in seats: _bind(seat.number, seat.device)
 
 func _unbind(index):
 	for action in InputMap.get_actions(): if str(action).ends_with("@%d" % index): InputMap.erase_action(action)
@@ -161,21 +176,54 @@ func remove_seat(index):
 	seat.picture.queue_free()
 	arrange()
 
-# Two sit beside or above one another, whichever is less narrow; from three on everybody has a quarter.
-static func places(count, size):
+# How the picture is shared, as chosen (user://settings.cfg, for everyone at this machine). Two without a choice sit beside or
+# above one another, whichever is less narrow; three have equal quarters or the third the whole bottom.
+static func layout():
+	var config = ConfigFile.new()
+	config.load("user://settings.cfg")
+	return {"two": str(config.get_value("split", "two", "")), "three": str(config.get_value("split", "three", "grid"))}
+
+# Three players: quarters, or a wide picture for the first one at the top or for the third at the bottom.
+const THREE = ["grid", "top", "bottom"]
+const THREE_NAMES = ["Equal Grid", "Favour Top", "Favour Bottom"]
+
+static func _beside(two, size): return two == "beside" or two == "" and size.x >= size.y * 2.2
+
+static func layout_name(node, count):
+	if count == 2: return "Vertical" if _beside(layout().two, node.get_tree().root.get_visible_rect().size) else "Horizontal"
+	return THREE_NAMES[int(max(0, THREE.find(layout().three)))]
+
+static func change_layout(node, count, direction = 1):
+	var config = ConfigFile.new()
+	config.load("user://settings.cfg")
+	if count == 2: config.set_value("split", "two", "stacked" if _beside(layout().two, node.get_tree().root.get_visible_rect().size) else "beside")
+	else: config.set_value("split", "three", THREE[posmod(int(max(0, THREE.find(layout().three))) + direction, THREE.size())])
+	config.save("user://settings.cfg")
+	for split in node.get_tree().get_nodes_in_group("split_screen"): split.arrange()
+
+# From three on everybody has a quarter, unless one of three is favoured with a whole half.
+static func places(count, size, two = "", three = "grid"):
 	if count <= 1: return [Rect2(Vector2.ZERO, size)]
 	if count == 2:
-		if size.x >= size.y * 2.2: return [Rect2(0, 0, size.x / 2, size.y), Rect2(size.x / 2, 0, size.x / 2, size.y)]
+		if _beside(two, size): return [Rect2(0, 0, size.x / 2, size.y), Rect2(size.x / 2, 0, size.x / 2, size.y)]
 		return [Rect2(0, 0, size.x, size.y / 2), Rect2(0, size.y / 2, size.x, size.y / 2)]
 	var half = size / 2
 	var found = [Rect2(Vector2.ZERO, half), Rect2(Vector2(half.x, 0), half), Rect2(Vector2(0, half.y), half), Rect2(half, half)]
+	if count == 3 and three == "top": return [Rect2(0, 0, size.x, half.y), found[2], found[3]]
+	if count == 3 and three == "bottom": found[2] = Rect2(0, half.y, size.x, half.y)
 	return found.slice(0, count - 1)
 
 func arrange():
 	var root = get_tree().root
 	var logical = root.get_visible_rect().size
 	var pixels = root.size
-	var spots = places(seats.size(), logical)
+	var chosen = layout()
+	var spots = places(seats.size(), logical, chosen.two, chosen.three)
+	# The empty quarter of three shows our name and how the game stands.
+	if is_instance_valid(panel):
+		panel.visible = alone < 0 and seats.size() == 3 and chosen.three == "grid"
+		panel.rect_position = logical / 2
+		panel.rect_size = logical / 2
 	if alone >= 0:
 		for i in range(seats.size()): spots[i] = Rect2(Vector2.ZERO, logical)
 	for i in range(seats.size()):
@@ -249,9 +297,13 @@ func _share():
 	arrange()
 
 func _tell():
+	counter.visible = seats[0].game.performance_options.show_fps
+	counter.text = "%d FPS" % Engine.get_frames_per_second()
+	counter.rect_size = Vector2(120, 25)
+	counter.rect_position = Vector2(get_tree().root.get_visible_rect().size.x - 132, 8)
 	var said = []
 	for seat in seats:
-		if seat.device >= 0 and not Input.get_connected_joypads().has(seat.device) and not Engine.has_meta("no_controllers"): said.append("Player %d: controller disconnected" % (seat.number + 1))
+		if seat.device >= 0 and not Input.get_connected_joypads().has(seat.device) and not Engine.has_meta("no_controllers"): said.append("Player %d: controller disconnected. Press a button on a spare one" % (seat.number + 1))
 		elif together and seat.number > 0 and not seat.game.network_session.active: said.append("Player %d is joining..." % (seat.number + 1))
 	var text = PoolStringArray(said).join("   ")
 	if note.text != text: note.text = text
@@ -269,7 +321,23 @@ func _mouse():
 		wanted = Input.MOUSE_MODE_CAPTURED if game.map_active and not game.player.menu_open and not game.in_frontend() else Input.MOUSE_MODE_VISIBLE
 	if Input.get_mouse_mode() != wanted: Input.set_mouse_mode(wanted)
 
+# A player whose controller dropped out is taken over by a button on any controller that nobody holds.
+func take_over(event, connected):
+	if not (event is InputEventJoypadButton and event.pressed): return false
+	for seat in seats: if seat.device == event.device: return false
+	for seat in seats:
+		if seat.device < 0 or seat.device in connected: continue
+		seat.device = event.device
+		seat.game.seat_pad = event.device
+		seat.game.player.pad = event.device
+		_bind(seat.number, event.device)
+		return true
+	return false
+
 func _input(event):
+	if not Engine.has_meta("no_controllers") and take_over(event, Input.get_connected_joypads()):
+		get_tree().set_input_as_handled() # that press only picks the player up
+		return
 	var device = event.device if event is InputEventJoypadButton or event is InputEventJoypadMotion else -1
 	for i in range(seats.size()):
 		var seat = seats[i]

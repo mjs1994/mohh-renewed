@@ -201,6 +201,7 @@ func open_menu():
 
 func close_menu(apply_selection = false):
 	if deployment:
+		_keep_to_side()
 		deployment=false
 		visible=false
 		game.player.pending_uniform_index = selected_uniform
@@ -263,6 +264,9 @@ func cycle_option(direction):
 		selected_uniform = game.player.next_uniform(selected_uniform, direction, _team())
 	elif selection == 2:
 		selected_weapon = _next_option_weapon(selected_weapon, direction)
+	elif selection == 3 and _team_row():
+		game.network_session.cycle_local_team(direction)
+		_keep_to_side() # at once where we are the host; a guest hears back in a moment
 	elif selection == 3:
 		if not started and game.available_maps.size() > 0:
 			selected_map = posmod(selected_map + direction, game.open_map_count)
@@ -277,7 +281,7 @@ func randomize_selection():
 		selected_weapon = randi() % weapons.size()
 		if not preload("res://scripts/model_tools.gd").is_player_option_weapon(weapons[selected_weapon]):
 			selected_weapon = _next_option_weapon(selected_weapon, 1)
-	if _row_count() == 4 and selection != 1 and selection != 2 and game.available_maps.size() > 0:
+	if _row_count() == 4 and not _team_row() and selection != 1 and selection != 2 and game.available_maps.size() > 0:
 		selected_map = randi() % game.open_map_count
 	refresh()
 
@@ -308,15 +312,16 @@ func refresh():
 	var show_map = _row_count() == 4
 	row_labels[3].visible = show_map
 	map_value.visible = show_map
+	row_labels[3].text = "Team" if _team_row() else "Map"
 	row_labels[0].text = "Deploy" if deployment else ("Resume Game" if started else "Start Game")
 	set_value_text(uniform_value, uniforms[selected_uniform].name, 184)
 	set_value_text(weapon_value, weapons[selected_weapon].name, 222)
 	var map_id = game.available_maps[selected_map] if game.available_maps.size() > selected_map else "2_285"
 	var map_name = game.get_map_label(map_id)
-	set_value_text(map_value, map_name, 260)
+	set_value_text(map_value, "< %s >" % _team() if _team_row() else map_name, 260)
 
 	# Flipping through the list loads nothing: the pictures follow once the choice rests. The models wait for the confirmation.
-	var wanted = [selection == 3, selected_uniform, selected_weapon, selected_map]
+	var wanted = [_map_row(), selected_uniform, selected_weapon, selected_map]
 	if wanted != shown_choice:
 		if shown_choice.empty(): _show_pictures()
 		else: picture_wait = PICTURE_DELAY
@@ -358,16 +363,32 @@ func refresh():
 	TexturePolicy.apply(self)
 	update()
 
+# Joining a team game: everybody picks a side before deploying (also all on the same one, while bots can make room).
+func _team_row(): return deployment and _team() != "" and game.network_session.active and game.network_session.allowed_teams().size() > 1
+func _map_row(): return selection == 3 and not _team_row()
+var shown_team = ""
+
+# A side can be given after this screen is already open (a match being joined): the uniform offered then follows it.
+func _keep_to_side():
+	if not visible or uniforms.empty() or game.player.mission_kit: return
+	var team = _team()
+	var wanted = game.player.uniform_for_team(selected_uniform, team)
+	if wanted == selected_uniform and team == shown_team: return
+	shown_team = team
+	selected_uniform = wanted
+	refresh()
+
 func _process(delta):
+	_keep_to_side()
 	if picture_wait <= 0.0 or not visible: return
 	picture_wait -= delta
 	if picture_wait <= 0.0: _show_pictures()
 
 func _show_pictures():
 	picture_wait = 0.0
-	shown_choice = [selection == 3, selected_uniform, selected_weapon, selected_map]
+	shown_choice = [_map_row(), selected_uniform, selected_weapon, selected_map]
 	var map_id = game.available_maps[selected_map] if game.available_maps.size() > selected_map else "2_285"
-	if selection == 3:
+	if _map_row():
 		var map_preview_path = "res://assets/maps/" + map_id + "/preview.png"
 		if ResourceLoader.exists(map_preview_path):
 			uniform_preview.texture = load(map_preview_path)
@@ -499,7 +520,7 @@ func _pointer(event):
 		cycle_option(-1 if point.x >= 266 and point.x < 434 else 1)
 
 func _row_count():
-	if deployment: return 3
+	if deployment: return 4 if _team_row() else 3
 	if is_instance_valid(game) and is_instance_valid(game.main_menu) and is_instance_valid(game.main_menu.campaign_setup) and game.main_menu.campaign_setup.pending_launch: return 3
 	if is_instance_valid(game) and is_instance_valid(game.main_menu) and is_instance_valid(game.main_menu.skirmish_setup):
 		if game.main_menu.skirmish_setup.pending_launch:
@@ -568,7 +589,7 @@ func _draw():
 
 	# Highlight and brackets on preview box when editing options
 	if selection in [1, 2, 3]:
-		var preview = Rect2(630, 98, 306, 290) if (selection == 1 or selection == 3) else Rect2(630, 388, 306, 74)
+		var preview = Rect2(630, 98, 306, 290) if (selection == 1 or _map_row()) else Rect2(630, 388, 306, 74)
 		draw_rect(preview, Color(0.65, 0.65, 0.62, 0.4))
 		brackets(preview)
 

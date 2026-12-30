@@ -105,10 +105,10 @@ static func _seats(menu, pen):
 		if i == menu.selection: highlight(pen, 72, y - 4, 330, 16)
 		var joined = i < menu.people.size() or i == menu.START_ROW
 		var ink = Color.white if joined else Color(1, 1, 1, 0.45)
-		if i == menu.START_ROW: pen.words("moh_10", card.rows[i][0], 56, y, ink, 362, 2)
+		if i == menu.START_ROW: pen.words("moh_10", card.rows[i][0], 56, y - 3, ink, 362, 2) # 3 up: level with the middle of its bar
 		else:
-			pen.words("moh_10", card.rows[i][0], 84, y, ink)
-			pen.words("moh_10", card.rows[i][1], 200, y, ink, 190, 1)
+			pen.words("moh_10", card.rows[i][0], 84, y - 3, ink)
+			pen.words("moh_10", card.rows[i][1], 200, y - 3, ink, 190, 1)
 		pen.spot(56, y - 5, 362, 18, "row", i)
 	line(pen, 56, 164, 362)
 	pen.paragraph("moh_10", card.note, 70, 172, Color.white, 334, 12, 2)

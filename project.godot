@@ -18,7 +18,7 @@ boot_splash/bg_color=Color( 0.04, 0.05, 0.04, 1 )
 config/icon="res://platform/artwork/application.png"
 config/macos_native_icon="res://platform/artwork/generated/macos.icns"
 config/windows_native_icon="res://platform/artwork/generated/windows.ico"
-config/version="0.1.3"
+config/version="0.1.4"
 config/features=PoolStringArray( "3.5", "GLES2" )
 
 [autoload]
