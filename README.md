@@ -1,5 +1,7 @@
 # Heroes Renewed
 
+A native port of Medal of Honor: Heroes 1 & 2 (PSP), rebuilt in Godot 3, for PC (Windows), Mac, Linux, PS Vita, Switch, Android and iOS, with a dedicated server for community servers.
+
 This contains **no files of the original games**. To play, you need your own copies of both games as `.iso` files:
 
 - Medal of Honor: Heroes, US, ULUS-10141
